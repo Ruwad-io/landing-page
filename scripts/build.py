@@ -121,50 +121,28 @@ def inner_hero(current, svg, h1, ar, label, lede):
 BAND = '<div class="band" aria-hidden="true"></div>'
 
 # ---------------------------------------------------------------- papers
-PAPERS = [
-    dict(k="a", short="Tropical circuits", pages=34, date="Draft of 17 December 2026 · ",
-         title="Undirected spanning trees are hard for tropical circuits with scalar multiplication gates",
-         blurb="Finding the heaviest spanning tree with only max and + gates takes exponentially many additions.",
-         claim="A circuit that computes the maximum weight of a spanning tree of K<sub>n</sub> with max, + and positive scalar gates needs at least 1.04<sup>n</sup>/(80n<sup>1/4</sup>) additions.",
-         shows=["At least (9/8)<sup>n/3</sup>/(80n<sup>1/4</sup>) addition gates, even on 0/1 inputs. Hertrich and Stargalla (SODA 2027) had named this case as open.",
-                "The same bound holds for (min,+) circuits and for K<sub>n,n</sub>. Graphs of maximum degree 65 exist that force an exponential count.",
-                "Without scalar gates: factor 2 is reachable with fewer than n<sup>2</sup> gates for maximisation, and any factor below 2 needs 2<sup>Ω(n)</sup>. For minimisation, every constant factor needs 2<sup>Ω(n)</sup>."],
-         limits=["Whether the approximation bounds survive scalar gates is open.",
-                 "Tests built on Hamiltonian paths cannot prove inapproximability within a factor 3/2."]),
-    dict(k="b", short="Analog SAT trap", pages=29, date="",
-         title="Rigorous traps at the centre for parity formulas in the continuous-time SAT solver of Ercsey-Ravasz and Toroczkai",
-         blurb="An analog solver that replaces search by a flow can get stuck: open sets of starting points send every spin to zero.",
-         claim="An analog solver that replaces search by a flow can get stuck: open sets of starting points send every spin to zero.",
-         shows=["A trap for the four clauses of x<sub>1</sub> ⊕ x<sub>2</sub> ⊕ x<sub>3</sub> = 1.",
-                "Traps for parity systems that start with |s<sub>i</sub>(0)| ≤ 1/(2·10<sup>6</sup>Δ).",
-                "A trap for a connected formula of 16 clauses. Every hypothesis is checked in exact rational and interval arithmetic."],
-         limits=["The third trap is minute, with |s<sub>i</sub>| &lt; 1.7·10<sup>−7</sup>, and its size is not explicit."]),
-    dict(k="c", short="Unions and XOR-sums", pages=26, date="Draft of 17 December 2026 · ",
-         title="Circuits of unions and XOR-sums of sets of binary words: exponential lower bounds for permutation matrices and expanders, and the effect of resets",
-         blurb="Permutation matrices need exponentially many nodes in this model: an analogue of Jerrum and Snir.",
-         claim="Permutation matrices need at least ½(2<sup>n/8</sup> − 1) nodes, while n2<sup>n</sup> + n<sup>2</sup> suffice: an analogue of Jerrum and Snir.",
-         shows=["Permutation matrices: at least ½(2<sup>n/8</sup> − 1) nodes; n2<sup>n</sup> + n<sup>2</sup> suffice.",
-                "Expanders need 2<sup>Ω(k)</sup> nodes. Polynomial size is possible exactly when k = O(log N)."],
-         limits=["Both bounds are fragile under swaps and resets.",
-                 "Open: polynomial size with sums and resets for every satisfiable 3-CNF."]),
-    dict(k="d", short="Lines of 𝔽<sub>p</sub><sup>k</sup>", pages=31, date="",
-         title="Satisfiability on the lines of 𝔽<sub>p</sub><sup>k</sup>: tri-coloured sum-free and cap-set exponents, and nearly complete instances",
-         blurb="Satisfiability on these lines is NP-complete, and the algorithm’s exponent is optimal under a weak exponential-time hypothesis.",
-         claim="Satisfiability on these lines is NP-complete, and the algorithm’s exponent is optimal under a weak exponential-time hypothesis.",
-         shows=["NP-complete; solvable in time exp(O(√p · N<sup>σ</sup> · log<sup>11</sup>N)), with σ optimal under a weak exponential-time hypothesis.",
-                "Resolution width and polynomial-calculus degree are N<sup>σ±o(1)</sup>.",
-                "NAE-3-SAT with q missing triples: O(n<sup>4</sup> · 2<sup>√(6q/n)</sup>)."],
-         limits=["The algorithms beat the trivial bound only for k ≥ 1579 and k ≥ 6255.",
-                 "The cap-set exponent itself is unknown."]),
-]
+# Editorial notes live in content/papers.json; titles, pages, dates and PDFs come
+# from the paper repositories through scripts/sync_papers.py (content/papers.lock.json).
+import json  # noqa: E402
+
+NOTES = json.load(open(os.path.join(ROOT, "content/papers.json"), encoding="utf-8"))
+LOCK = json.load(open(os.path.join(ROOT, "content/papers.lock.json"), encoding="utf-8"))
+THEMES = dict(NOTES["themes"], other="More drafts")
+PAPERS = [dict(n, **LOCK[n["slug"]]) for n in NOTES["papers"] if n["slug"] in LOCK]
+PAPERS += [dict(slug=k, theme="other", short=v["title"], blurb="", **v)
+           for k, v in LOCK.items() if k not in {x["slug"] for x in PAPERS}]
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen".split()
+COUNT = WORDS[len(PAPERS)] if len(PAPERS) < len(WORDS) else str(len(PAPERS))
 
 
-def first_page(p):
-    """A typeset stand-in for the first page of a draft: title, author, summary."""
-    return (f'<div class="sheet page" aria-hidden="true"><p class="t">{p["title"]}</p>'
-            f'<p class="a">Sameh Mohamed · Ruwad<br><i>Working draft, not yet refereed</i></p>'
-            f'<p class="abs"><b>Summary.</b>{p["claim"]} {" ".join(p["shows"])}</p>'
-            f'<p class="abs" style="margin-top:1em"><b>Open.</b>{" ".join(p["limits"])}</p></div>')
+def pdf(x):
+    return f"/papers/{x['slug']}.pdf"
+
+
+def cover(x, cls=""):
+    """The real first page of the latest draft, linked to its PDF."""
+    return (f'<a class="cover {cls}" href="{pdf(x)}" aria-label="First page of the draft (PDF)">'
+            f'<img src="/papers/{x["slug"]}.png" alt="" width="640" height="829" loading="lazy" decoding="async"></a>')
 
 
 # ---------------------------------------------------------------- pages
@@ -174,7 +152,7 @@ def home():
               label="An astrolabe. Its rete points to bright stars whose names come from Arabic: Vega, Altair, Deneb, Aldebaran, Rigel and others.")
     quick = "".join(
         f'<a href="{h}">{icon(i, 16)}<b>{n}</b><span class="mute" style="font-size:14px">{s}</span></a>'
-        for n, h, i, s in [("Research", "/research/", "research", "4 papers"),
+        for n, h, i, s in [("Research", "/research/", "research", f"{len(PAPERS)} papers"),
                            ("Technology", "/technology/", "technology", "4 open tools"),
                            ("Society", "/society/", "society", "3 projects"),
                            ("White paper", "/white-paper/", "paper", "Vibe coding in healthcare")])
@@ -184,10 +162,11 @@ def home():
                      ("Technology", "We turn it into open tools that anyone can use and change."),
                      ("Society", "We take them into the field: hospitals, families, the diaspora, villages."),
                      ("Care", "We stay with what we build. We listen to the people who use it, keep it working, and ask whether it still does good.")])
+    feat = [next(x for x in PAPERS if x["theme"] == t) for t in NOTES["themes"] if any(x["theme"] == t for x in PAPERS)]
     papers = "".join(
-        f'<a class="paper-l" href="/research/#paper-{x["k"]}"><span class="ui accent" style="font-weight:600">{x["k"].upper()}</span>'
+        f'<a class="paper-l" href="/research/#{x["slug"]}">{icon("research", 14, "#B4472E")}'
         f'<span><span class="h3" style="display:block;font-size:21px">{x["short"]}</span><span class="mute" style="display:block;font-size:16px;line-height:1.5;margin-top:4px">{x["blurb"]}</span></span>'
-        f'<span class="ui mute">{x["pages"]} pp</span></a>' for x in PAPERS)
+        f'<span class="ui mute">{x["pages"]} pp</span></a>' for x in feat)
     tools = "".join(
         f'<a class="tool" href="{h}"><span><span class="h3" style="display:block;font-size:24px">{n}</span><span class="mute" style="display:block;font-size:17px;margin-top:6px;max-width:52ch">{d}</span>{c}</span><span class="ui mute r" style="padding-top:6px">{l}</span></a>'
         for n, h, d, c, l in [
@@ -217,12 +196,12 @@ def home():
 </div></section>
 <section class="w sec">
 <div class="row c75">
-<figure>{first_page(PAPERS[0])}<figcaption class="ui mute" style="margin-top:16px">Paper A, title and summary. Draft of 17 December 2026, 34 pages.</figcaption></figure>
+<figure>{cover(PAPERS[0])}<figcaption class="ui mute" style="margin-top:16px">First page of “{PAPERS[0]["short"]}”, latest draft, {PAPERS[0]["pages"]} pages.</figcaption></figure>
 <div>
-<h2 class="h2">Four papers on what computers cannot do fast.</h2>
-<p style="margin-top:24px;max-width:40ch">Lower bounds for circuits, and traps for satisfiability solvers. Each paper states what it proves and what it leaves open. They are working drafts, shared before peer review.</p>
+<h2 class="h2">{COUNT.capitalize()} papers on what can be computed, and how fast.</h2>
+<p style="margin-top:24px;max-width:40ch">Lower bounds for circuits, hard cases for satisfiability, and a few questions from graphs and dynamical systems. Each paper states what it proves and what it leaves open. They are working drafts, shared before peer review.</p>
 <div class="list" style="margin-top:40px">{papers}</div>
-<p class="ui" style="margin-top:28px"><a class="lk" href="/research/">See the four papers and their limits</a></p>
+<p class="ui" style="margin-top:28px"><a class="lk" href="/research/">See all {COUNT} papers</a></p>
 </div></div></section>
 <section class="dark" style="overflow:hidden">
 <div class="w sec">
@@ -261,26 +240,27 @@ def home():
 def research():
     p = "/research/"
     arts = ""
-    for x in PAPERS:
-        shows = "".join(f"<li>{s}</li>" for s in x["shows"])
-        lim = "".join(f"<li>{s}</li>" for s in x["limits"])
-        arts += f"""<article class="row paper" id="paper-{x["k"]}" style="scroll-margin-top:24px">
-<figure class="sticky">{first_page(x)}<figcaption class="ui mute" style="margin-top:14px">Title and summary.</figcaption></figure>
+    for t, name in THEMES.items():
+        xs = [x for x in PAPERS if x["theme"] == t]
+        if not xs:
+            continue
+        arts += f'<h2 class="h3 theme" id="{t}">{name}</h2><div class="pp-grid">'
+        for x in xs:
+            blurb = f'<p class="blurb">{x["blurb"]}</p>' if x["blurb"] else ""
+            arts += f"""<article class="pp" id="{x["slug"]}">
+{cover(x)}
 <div>
-<h2 class="h2" style="font-size:36px">{x["title"]}</h2>
-<p class="ui meta">{icon("research", 14, "#B4472E")}Paper {x["k"].upper()} · {x["date"]}{x["pages"]} pages</p><p class="ui" style="margin-top:14px"><a class="lk" href="mailto:{MAIL}?subject=Draft%20of%20paper%20{x["k"].upper()}">Ask for the full draft (PDF)</a></p>
-<p class="claim">{x["claim"]}</p>
-<h3 class="h3" style="font-size:18px;margin-top:40px">What it shows</h3>
-<ul>{shows}</ul>
-<h3 class="h3" style="font-size:18px;margin-top:28px">Limits and open questions</h3>
-<ul class="mute">{lim}</ul>
+<h3 class="h3 pt"><a href="{pdf(x)}">{x["title"]}</a></h3>
+{blurb}<p class="ui meta">{icon("research", 14, "#B4472E")}<span>{x["pages"]} pages · Updated <time datetime="{x["iso"]}">{x["updated"]}</time></span></p>
+<p class="ui links"><a class="lk" href="{pdf(x)}">Read the latest draft (PDF)</a><a class="lk mute" href="mailto:{MAIL}?subject={x["short"].split("<")[0].strip().replace(" ", "%20")}%20(draft)">Write to us about it</a></p>
 </div></article>"""
-    body = inner_hero(p, sky(1150, 480, 230, -70, uid="h"), "What computers cannot do fast.", "بحث", "Research",
-                      "Four drafts in complexity theory, by Sameh Mohamed. Lower bounds for circuits, and hard cases for satisfiability. Not yet refereed.")
+        arts += "</div>"
+    body = inner_hero(p, sky(1150, 480, 230, -70, uid="h"), "What can be computed, and how fast.", "بحث", "Research",
+                      f"{COUNT.capitalize()} working drafts by Sameh Mohamed: lower bounds for circuits, hard cases for satisfiability, and questions from graphs and dynamical systems. Not yet refereed.")
     body += f"""<section class="w" style="padding-bottom:96px"><div class="row c66" style="gap:80px;padding:72px 0 24px">
-<h2 class="h2" style="font-size:44px">Four drafts, each with its limits stated.</h2>
-<p class="mute">The proofs are written in full. They have not been reviewed by a referee yet. We publish the open questions with the results, so a reader knows where each argument stops.</p></div>{arts}</section>{BAND}"""
-    return p, head("Research — Ruwad", "Four drafts in complexity theory: lower bounds for circuits and hard cases for satisfiability, each with its limits and open questions stated.", p) + body + footer()
+<h2 class="h2" style="font-size:44px">{COUNT.capitalize()} drafts, shared as they evolve.</h2>
+<p class="mute">The proofs are written in full, and each paper states what it leaves open. None has been reviewed by a referee yet, and some were written with the help of AI systems, as their first page says. Each link opens the latest version of the draft.</p></div>{arts}</section>{BAND}"""
+    return p, head("Research — Ruwad", f"{COUNT.capitalize()} working drafts: lower bounds for circuits, hard cases for satisfiability, graphs and dynamical systems. Each PDF is the latest version.", p) + body + footer()
 
 
 def technology():
@@ -436,3 +416,7 @@ if __name__ == "__main__":
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(html)
         print("wrote", out, len(html))
+    # What is live, so the scheduled sync can tell whether a draft changed.
+    os.makedirs(os.path.join(ROOT, "public/papers"), exist_ok=True)
+    with open(os.path.join(ROOT, "public/papers/lock.json"), "w", encoding="utf-8") as fh:
+        json.dump(LOCK, fh, indent=1, ensure_ascii=False)

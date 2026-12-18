@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "papers": "python3 scripts/sync_papers.py --src ../papers",
     "pages": "python3 scripts/build.py",
     "dev": "vite",
     "build": "vite build",

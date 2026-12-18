@@ -1,0 +1,33 @@
+{
+  "_doc": "Editorial notes for the Research page. Titles, page counts, dates and PDFs come from the paper repositories (scripts/sync_papers.py). Order here is the order on the site.",
+  "themes": {
+    "circuits": "Lower bounds for circuits",
+    "sat": "Satisfiability",
+    "graphs": "Graphs and spin systems",
+    "dynamics": "Dynamical systems"
+  },
+  "papers": [
+    {"repo": "paper-tropical-spanning-trees", "slug": "tropical-spanning-trees", "theme": "circuits", "short": "Tropical circuits",
+     "blurb": "Finding the heaviest spanning tree with max, + and positive scalar gates takes exponentially many additions. Hertrich and Stargalla had left this case open."},
+    {"repo": "paper-xor-union-circuits", "slug": "xor-union-circuits", "theme": "circuits", "short": "Unions and XOR-sums",
+     "blurb": "Circuits that build sets of binary words by unions and XOR-sums need exponential size for permutation matrices and for expanders."},
+    {"repo": "paper-minkowski-summands", "slug": "minkowski-summands", "theme": "circuits", "short": "Minkowski summands",
+     "blurb": "A (max,+,−) circuit or a ReLU network for the assignment problem subtracts something. We show which subtracted parts cannot help."},
+    {"repo": "paper-monotone-real-sat", "slug": "monotone-real-sat", "theme": "circuits", "short": "Monotone real circuits",
+     "blurb": "Telling a 3-CNF with exactly one model from one with none takes monotone real circuits of size 2<sup>Ω(n<sup>3/4</sup>/log n)</sup>."},
+    {"repo": "paper-analog-sat-trap", "slug": "analog-sat-trap", "theme": "sat", "short": "Analog SAT trap",
+     "blurb": "An analog solver that replaces search by a flow can get stuck: open sets of starting points send every spin to zero."},
+    {"repo": "paper-complete-instances", "slug": "complete-instances", "theme": "sat", "short": "Lines of 𝔽<sub>p</sub><sup>k</sup>",
+     "blurb": "Satisfiability with one clause on every line of 𝔽<sub>p</sub><sup>k</sup> is NP-complete, and the exponent of our algorithm is optimal under a weak exponential-time hypothesis."},
+    {"repo": "paper-or-in-3cnf", "slug": "or-in-3cnf", "theme": "sat", "short": "Long disjunctions in 3-CNF",
+     "blurb": "Writing x<sub>1</sub> ∨ … ∨ x<sub>n</sub> in 3-CNF needs about √(2n) auxiliary variables, not the textbook n − 3."},
+    {"repo": "paper-parity-sets", "slug": "parity-sets", "theme": "graphs", "short": "Induced-degree parities",
+     "blurb": "Every graph without isolated vertices has at least 2<sup>n/2</sup> vertex sets with prescribed induced-degree parities, and stars show this is tight."},
+    {"repo": "paper-ising-minus-two", "slug": "ising-minus-two", "theme": "graphs", "short": "Ising near −2",
+     "blurb": "Ising ground states and Max-Cut are solvable in polynomial time when the smallest adjacency eigenvalue is at least −2, and stay tractable close to it."},
+    {"repo": "paper-effective-bautin", "slug": "effective-bautin", "theme": "dynamics", "short": "Effective Bautin",
+     "blurb": "Bautin’s theorem with an explicit radius: at most three limit cycles of a quadratic focus meet the disc |z| ≤ 1/(360K)."},
+    {"repo": "paper-kinetic-representations", "slug": "kinetic-representations", "theme": "dynamics", "short": "Kinetic realizations",
+     "blurb": "When can a polynomial vector field on a polytope be written as a chemical reaction network? A classification in three levels."}
+  ]
+}
