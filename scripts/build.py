@@ -40,8 +40,9 @@ def head(title, desc, path):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
-<link rel="icon" type="image/png" href="/logo-192.png">
-<link rel="apple-touch-icon" href="/logo-192.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#13203F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ruwad">
@@ -70,7 +71,7 @@ def header(current):
     links = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{name}</a>' for name, href in NAV)
     return f"""<header class="w ui top">
-<a class="brand" href="/" aria-label="Ruwad, home"><img src="/logo-192.png" alt="" width="44" height="44"><span>Ruwad</span></a>
+<a class="brand" href="/" aria-label="Ruwad, home"><img src="/logo-light.svg" alt="" width="44" height="44"><span>Ruwad</span></a>
 <nav class="nav" aria-label="Main">{links}<a class="btn" href="{WORK}">Work with us</a></nav>
 </header>"""
 
