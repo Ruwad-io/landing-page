@@ -77,8 +77,10 @@ def header(current):
 
 def sky(cx, cy, re, rot, w=1440, h=780, op=.7, labels=False, uid="h", label=None):
     aria = f'role="img" aria-label="{label}"' if label else 'aria-hidden="true"'
+    cap = ('<text class="star cap" x="640" y="784">An astrolabe, computed and drawn in code.</text>'
+           '<text class="star cap" x="640" y="802">Its stars still carry their Arabic names.</text>') if labels else ''
     return (f'<svg class="sky" width="{w}" height="{h}" viewBox="0 0 {w} {h}" {aria}>'
-            + astrolabe(cx, cy, re, rot, op, labels=labels, uid=uid) + '</svg>')
+            + astrolabe(cx, cy, re, rot, op, labels=labels, uid=uid) + cap + '</svg>')
 
 
 FOOTER_SVG = ('<svg width="1440" height="420" viewBox="0 0 1440 420" aria-hidden="true">'
@@ -105,7 +107,7 @@ def footer():
 
 
 def inner_hero(current, svg, h1, ar, label, lede):
-    return f"""<section class="dark hero">
+    return f"""<section class="dark hero still">
 {svg}
 {header(current)}
 <div class="w hero-in" id="main">
@@ -198,13 +200,12 @@ def home():
                      ("Caregivers who build", "For hospitals: the organisation and starter kit from our white paper, so caregivers can build their own apps safely.")])
     body = f"""<section class="dark hero">
 {svg}
-<p class="ui caption-sky">An astrolabe, computed and drawn in code.<br>Its stars still carry their Arabic names.</p>
 {header(p)}
 <div class="w home-hero" id="main">
 <h1 class="d">We do the maths, then we build the tool.</h1>
 <div class="tag" style="gap:20px;margin-top:36px"><span class="ar" lang="ar" style="font-size:52px">رُوَّاد</span><span class="ui mute" style="font-size:15px">Ruwad, “pioneers”</span></div>
 <p class="mute" style="font-size:21px;margin-top:28px;max-width:40ch">Ruwad is an R&amp;D lab. We prove what is possible, turn it into open tools, and take them to people who need them: hospitals, families, the diaspora. We admire the scholars of the House of Wisdom for working carefully and sharing what they found. We try to do the same, at our own small scale.</p>
-<div class="ui" style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin-top:40px"><a class="btn" href="{WORK}">Work with us</a><a class="lk" href="/technology/">See what we build</a></div>
+<div class="ui cta" style="display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin-top:40px"><a class="btn" href="{WORK}">Work with us</a><a class="lk" href="/technology/">See what we build</a></div>
 <nav class="ui quick" aria-label="Our work">{quick}</nav>
 </div></section>
 {BAND}
@@ -215,7 +216,7 @@ def home():
 </div></section>
 <section class="w sec">
 <div class="row c75">
-<figure class="sticky">{first_page(PAPERS[0])}<figcaption class="ui mute" style="margin-top:16px">Paper A, title and summary. Draft of 17 December 2026, 34 pages.</figcaption></figure>
+<figure>{first_page(PAPERS[0])}<figcaption class="ui mute" style="margin-top:16px">Paper A, title and summary. Draft of 17 December 2026, 34 pages.</figcaption></figure>
 <div>
 <h2 class="h2">Four papers on what computers cannot do fast.</h2>
 <p style="margin-top:24px;max-width:40ch">Lower bounds for circuits, and traps for satisfiability solvers. Each paper states what it proves and what it leaves open. They are working drafts, shared before peer review.</p>
@@ -242,7 +243,7 @@ def home():
 </div></section>
 <section class="wine">
 <div class="w sec">
-<h2 class="d" style="font-size:96px;max-width:none">Vibe coding in healthcare</h2>
+<h2 class="d xl">Vibe coding in healthcare</h2>
 <div class="ui" style="display:flex;align-items:center;gap:12px;margin-top:24px;color:rgba(243,244,241,.78)">{icon("paper")}<span>White paper by Thomas Gharmoul and Sameh Mohamed · CC BY 4.0</span></div>
 <p style="color:rgba(243,244,241,.85);font-size:23px;line-height:1.55;margin-top:40px;max-width:52ch">How a hospital can organise itself so that caregivers build their own apps, and the minimal package they need to start.</p>
 <div class="ui" style="margin-top:36px"><a class="btn" href="/white-paper/">Read about the white paper</a></div>
@@ -385,8 +386,8 @@ def moon_diagram():
     s.append('<circle cx="280" cy="280" r="190" stroke="#B4472E" stroke-dasharray="3 5"/></g>')
     t = 'style="font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;fill:#221B14"'
     # Research: full (light) moon on top; Technology: half lit on the right; Society: new moon; Care: half lit on the left
-    for (x, y, lx, ly, name, kind) in [(280, 90, 280, 52, "Research", "full"), (470, 280, 470, 334, "Technology", "right"),
-                                       (280, 470, 280, 522, "Society", "new"), (90, 280, 90, 334, "Care", "left")]:
+    for (x, y, lx, ly, name, kind) in [(280, 90, 280, 52, "Research", "full"), (470, 280, 470, 334, "Technology", "left"),
+                                       (280, 470, 280, 522, "Society", "new"), (90, 280, 90, 334, "Care", "right")]:
         s.append(f'<line x1="280" y1="280" x2="{280 + (x - 280) * 166 / 190:.1f}" y2="{280 + (y - 280) * 166 / 190:.1f}" stroke="#B4472E" stroke-width="1.1"/>')
         fill = "#FBF4E6" if kind == "full" else "#13203F"
         s.append(f'<circle cx="{x}" cy="{y}" r="24" fill="{fill}" stroke="#221B14" stroke-width="1.2"/>')
