@@ -72,7 +72,7 @@ def find(src, repo):
     for name in (repo, repo.removeprefix("paper-")):
         if (src / name / "main.tex").exists():
             return src / name
-    raise SystemExit(f"{repo}: no checkout with main.tex in {src}")
+    return None
 
 
 def main():
@@ -82,6 +82,7 @@ def main():
     notes = json.loads((ROOT / "content/papers.json").read_text())
     out_dir = ROOT / "public/papers"
     out_dir.mkdir(parents=True, exist_ok=True)
+    old = json.loads((ROOT / "content/papers.lock.json").read_text()) if (ROOT / "content/papers.lock.json").exists() else {}
     lock = {}
     papers = list(notes["papers"])
     known = {p["repo"].removeprefix("paper-") for p in papers}
@@ -92,6 +93,11 @@ def main():
             known.add(name)
     for p in papers:
         d = find(a.src, p["repo"])
+        if d is None:  # not fetched: keep the version already on the site
+            if p["slug"] in old:
+                lock[p["slug"]] = old[p["slug"]]
+            print(f"::warning::{p['repo']}: not fetched, keeping the published version")
+            continue
         pdf = d / "main.pdf"
         info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
         pages = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
@@ -106,7 +112,7 @@ def main():
                                updated=f"{dd} {MONTHS[m - 1]} {y}", iso=f"{y:04d}-{m:02d}-{dd:02d}", commit=commit)
         print(f"{p['slug']}: {pages} pp, {lock[p['slug']]['updated']}, {lock[p['slug']]['title']}")
     for f in out_dir.iterdir():  # drop the files of a paper that is gone
-        if f.stem not in lock:
+        if f.stem not in lock and f.name != "lock.json":
             f.unlink()
     (ROOT / "content/papers.lock.json").write_text(json.dumps(lock, indent=1, ensure_ascii=False) + "\n")
 

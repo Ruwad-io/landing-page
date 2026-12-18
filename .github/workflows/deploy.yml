@@ -41,9 +41,13 @@ jobs:
         run: |
           sudo apt-get install -y -qq poppler-utils > /dev/null
           mkdir -p "$RUNNER_TEMP/papers"
-          repos=$(gh api "orgs/${{ github.repository_owner }}/repos?type=all&per_page=100" --jq '.[] | select(.name | startswith("paper-")) | select(.archived | not) | .name')
+          # Repositories named in content/papers.json, plus any other paper-* the token can see.
+          repos=$( (jq -r '.papers[].repo' content/papers.json;
+                    gh api "orgs/${{ github.repository_owner }}/repos?type=all&per_page=100" \
+                      --jq '.[] | select(.name | startswith("paper-")) | select(.archived | not) | .name' || true) | sort -u)
           for r in $repos; do
-            git clone -q --depth 20 "https://x-access-token:${PAPERS_TOKEN}@github.com/${{ github.repository_owner }}/$r" "$RUNNER_TEMP/papers/$r"
+            git clone -q --depth 20 "https://x-access-token:${PAPERS_TOKEN}@github.com/${{ github.repository_owner }}/$r" "$RUNNER_TEMP/papers/$r" \
+              || echo "::warning::Could not fetch $r with PAPERS_TOKEN"
           done
           python3 scripts/sync_papers.py --src "$RUNNER_TEMP/papers"
 
