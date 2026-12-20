@@ -1,5 +1,5 @@
 {
- "_doc": "Editorial notes for the Research page. Titles, page counts, dates and PDFs come from the paper repositories (scripts/sync_papers.py). Order here is the order on the site. Each entry also has a plain-language title and summary, and a figure drawn by public/research-figures.js (keyed by slug). 'notes' are findings without a PDF yet.",
+ "_doc": "Editorial notes for the Research page. Titles, page counts, dates and PDFs come from the paper repositories (scripts/sync_papers.py). Order here is the order on the site. Each entry also has a plain-language title and summary, and a figure drawn by public/research-figures.js (keyed by slug). Only published papers appear (each has a Zenodo DOI); 'notes' stays empty.",
  "themes": {
   "computation": {
    "name": "Limits of computation",
@@ -40,7 +40,37 @@
    "alt": "Star chart of fourteen towns joined by possible roads; the most valuable spanning tree is drawn in gold.",
    "plain_title": "The best road network is hard for simple neural networks",
    "btn": "Draw the tree",
-   "dark": true
+   "dark": true,
+   "doi": "10.5281/zenodo.25435817"
+  },
+  {
+   "repo": "paper-matroids-branch-width",
+   "slug": "matroids-branch-width",
+   "theme": "computation",
+   "short": "Tropical circuits for matroids",
+   "blurb": "For matroids representable over a finite field, a minor-closed class has tropical circuits of linear size if its branch-width is bounded, and needs 2<sup>Ω(√m)</sup> additions otherwise. The exponent in the branch-width is quadratic: the binary projective geometry of rank r needs 2<sup>2r²/9−O(r)</sup> additions, and 2<sup>r²/2+O(r)</sup> suffice.",
+   "ar": "قاعدة",
+   "plain_title": "Beyond road networks, the cost grows faster",
+   "plain": "Picking the most valuable road network is one example of a wider family of choice problems, called matroids. Another example: from a list of points, pick the heaviest set of three that do not lie on one line. We show when the same simple neural networks stay small for these problems: exactly when the problem has a “narrow” structure. But in one well-known family, the cost grows like 2 to the power of the square of the width, not just 2 to the power of the width as for roads.",
+   "why": "it marks where the picture for road networks carries over to the whole family, and where it does not.",
+   "alt": "The Fano plane: seven numbered points on six straight lines and a circle; three points not on one line are joined in gold.",
+   "btn": "New weights",
+   "doi": "10.5281/zenodo.25435979"
+  },
+  {
+   "repo": "paper-tropical-approximation",
+   "slug": "tropical-approximation",
+   "theme": "computation",
+   "short": "Approximating spanning trees",
+   "dark": true,
+   "blurb": "Answers to questions of Jukna and Seiwert: for the minimum spanning tree every constant factor needs 2<sup>Ω(n)</sup> gates and Θ(log n) is the best factor at polynomial size; for the maximum spanning tree factor 2 takes fewer than n² gates and every factor below 2 needs 2<sup>Ω(n)</sup> gates; bipartite perfect matchings within factor r need 2<sup>Θ(n/r²)</sup> gates, up to polynomial factors.",
+   "ar": "تقريب",
+   "plain_title": "Half the best road network is easy, more is hard",
+   "plain": "Same towns, same roads, same simple calculator as for the best road network. Now we only ask for a network that is nearly as good. A quick trick gives at least half the best value: each town keeps its best road to a town with a smaller number, or each keeps its best road to a larger one, and we take the better of the two. We prove that asking for anything better than half needs a number of steps that doubles every few towns. For the cheapest network, even a rough answer is just as hard.",
+   "why": "it shows exactly how much of the answer these networks can give for a small price, and where the price explodes.",
+   "alt": "Eight towns on a circle; a wide gold tree is the best network, a thin coloured tree is the quick one, which is at least half as good.",
+   "btn": "New weights",
+   "doi": "10.5281/zenodo.25446041"
   },
   {
    "repo": "paper-xor-union-circuits",
@@ -53,7 +83,8 @@
    "why": "it shows where these set-building circuits, a model behind several lower-bound methods, run out of power.",
    "alt": "Eight rooks on a patterned board, one in each row and column.",
    "plain_title": "Building every rook placement takes an exponential machine",
-   "btn": "Another placement"
+   "btn": "Another placement",
+   "doi": "10.5281/zenodo.25446063"
   },
   {
    "repo": "paper-minkowski-summands",
@@ -66,7 +97,8 @@
    "why": "it says what any small network for this classic problem must secretly contain.",
    "alt": "Two polygons and their Minkowski sum, the shape obtained by adding every point of one to every point of the other.",
    "plain_title": "What a network for the assignment problem has to hide",
-   "btn": "Another shape"
+   "btn": "Another shape",
+   "doi": "10.5281/zenodo.25446093"
   },
   {
    "repo": "paper-monotone-real-sat",
@@ -79,7 +111,22 @@
    "why": "a strong limit for a broad family of machines; it does not bear on P versus NP.",
    "alt": "Nine unknowns on a circle, each rule drawn as a triangle joining three of them.",
    "plain_title": "Telling one solution from none takes a huge monotone machine",
-   "btn": "Delete a rule"
+   "btn": "Delete a rule",
+   "doi": "10.5281/zenodo.25446130"
+  },
+  {
+   "repo": "paper-bounded-coefficients",
+   "slug": "bounded-coefficients",
+   "theme": "computation",
+   "short": "Degree thresholds",
+   "blurb": "Every exact (max,+,−) circuit for the assignment problem on ℝ<sup>n×n</sup> of formal degree below (3−ε)n has superpolynomial size; on 0/1 inputs the threshold is 2n, and it is tight. Monotone separators, piece counting and every Boolean-input argument stop at degree 3n (respectively 65n). Writing a (max,+,−) circuit as a difference of two (max,+) circuits costs degree exponential in the nesting depth of negations, and this is optimal.",
+   "ar": "درجة",
+   "plain_title": "Subtraction helps, but only with big numbers",
+   "plain": "Four workers, four jobs, and a value for each pairing: which assignment gives the most? Allow the simple neural network to subtract as well, and recent work claims it can solve this with few steps. Those solutions use very large numbers inside. We show the numbers must be large: below a precise size, about 3 times the number of workers, the network again needs a huge number of steps. On yes/no inputs the limit is 2 times, and that limit is exact.",
+   "why": "it tells which part of the speed-up from subtraction comes from big numbers, and where current proof methods stop.",
+   "alt": "A four-by-four table of values with the best assignment in gold, above a scale of sizes marked 2n and 3n.",
+   "btn": "New weights",
+   "doi": "10.5281/zenodo.25435963"
   },
   {
    "repo": "paper-analog-sat-trap",
@@ -92,7 +139,8 @@
    "why": "analog and physics-inspired hardware is being built on this idea; we show one place where it provably fails.",
    "alt": "Sketch of a flow in a square in which a region of paths spirals into the centre.",
    "plain_title": "A solver that flows instead of searching can get trapped",
-   "sketch": true
+   "sketch": true,
+   "doi": "10.5281/zenodo.25458766"
   },
   {
    "repo": "paper-complete-instances",
@@ -105,7 +153,8 @@
    "why": "it ties the speed of solvers to an open question of additive combinatorics.",
    "alt": "The nine points and twelve lines of the smallest affine plane over three elements; four points with no three in a line are marked.",
    "plain_title": "Puzzles with a rule on every line",
-   "btn": "Show a cap set"
+   "btn": "Show a cap set",
+   "doi": "10.5281/zenodo.25458093"
   },
   {
    "repo": "paper-or-in-3cnf",
@@ -118,7 +167,8 @@
    "why": "shorter encodings for one of the most common rules given to SAT solvers.",
    "alt": "One hundred detectors on a ring; fifteen helper switches inside, each detector tied to a pair of helpers.",
    "plain_title": "Fewer helpers for a long “or”",
-   "btn": "Relay race"
+   "btn": "Relay race",
+   "doi": "10.5281/zenodo.25435859"
   },
   {
    "repo": "paper-parity-sets",
@@ -131,7 +181,8 @@
    "why": "such even/odd rules appear in error-correcting codes and in puzzles like Lights Out.",
    "alt": "Ten guests drawn as a ten-pointed figure; friendships are lines; a group that grants every wish is shown in vermilion.",
    "plain_title": "Even or odd: how many groups grant every wish?",
-   "btn": "New wishes"
+   "btn": "New wishes",
+   "doi": "10.5281/zenodo.25435431"
   },
   {
    "repo": "paper-ising-minus-two",
@@ -144,7 +195,8 @@
    "why": "a single, easy-to-compute number draws the line between easy and hard.",
    "alt": "Rosette of the 240 roots of the E8 lattice, projected on a plane with thirtyfold symmetry.",
    "plain_title": "One number tells when splitting a network into two teams is easy",
-   "scale": true
+   "scale": true,
+   "doi": "10.5281/zenodo.25435834"
   },
   {
    "repo": "paper-kinetic-representations",
@@ -157,7 +209,8 @@
    "why": "a ready-made way to prove that a system never leaves its safe zone.",
    "alt": "Sketch of a motion that circles inside a triangle without ever crossing its walls; dashed lines show the distances to the walls.",
    "plain_title": "When a motion can be rewritten as chemistry",
-   "sketch": true
+   "sketch": true,
+   "doi": "10.5281/zenodo.25446109"
   },
   {
    "repo": "paper-effective-bautin",
@@ -170,7 +223,8 @@
    "why": "a step on the road of Hilbert’s 16th problem, with every constant checked in exact arithmetic.",
    "alt": "Sketch of a spiralling flow with three closed loops drawn in gold around a central point.",
    "plain_title": "At most three loops, and now we know how close",
-   "sketch": true
+   "sketch": true,
+   "doi": "10.5281/zenodo.25458756"
   },
   {
    "repo": "paper-automatic-isolating-blocks",
@@ -183,7 +237,8 @@
    "plain": "The Lorenz model is a toy weather forecast with three numbers, famous for chaos. At one setting it also hides a loop: a motion that repeats forever. The loop is unstable, so any simulation drifts away from it and proves nothing. We build a box around it from four curved walls and three cuts, and prove that the flow crosses each wall the right way, which forces a loop inside. The computer finds each wall by itself, and every check uses exact fractions. The previous proof needed 3,200 cuts.",
    "why": "proving that a motion repeats becomes a task a computer can carry out on its own, and check exactly.",
    "alt": "Side view of the Lorenz system: a gold band around a closed loop, three short vermilion cuts across it, a star at the resting point the loop winds around, and thin paths started near the loop that drift away.",
-   "btn": "Trace the loop"
+   "btn": "Trace the loop",
+   "doi": "10.5281/zenodo.25458172"
   },
   {
    "repo": "paper-learning-cycles",
@@ -196,7 +251,8 @@
    "plain": "Two players repeat the same game, three moves each, and keep switching to whatever would have paid better. Play often settles into a loop of moves. It was believed that in such a loop the two players always take turns: one switches, then the other. We give a small game with whole-number payoffs where the loop has seven steps and one player switches twice in a row, and we prove that play is drawn into it. We also prove that a famous example of learning, by Sato, Akiyama and Farmer, is truly chaotic.",
    "why": "what learning settles into is richer than expected, already in the smallest games where it can happen.",
    "alt": "A three-by-three board of move pairs; a seven-step loop joins seven squares, with two consecutive steps by the same player drawn in gold.",
-   "btn": "Play the loop"
+   "btn": "Play the loop",
+   "doi": "10.5281/zenodo.25458190"
   },
   {
    "repo": "paper-relativistic-chaos",
@@ -210,52 +266,9 @@
    "plain": "A charged particle circles a black hole that sits in a magnetic field. Simulations suggested its path is chaotic, but simulations can mislead. We prove it at explicit values: the particle can follow any pattern of two kinds of swings, so its long-term future cannot be predicted. The same method proves chaos in a model of the early universe from a modified theory of gravity, Hořava–Lifshitz gravity.",
    "why": "chaos in gravity was mostly seen in simulations; here it becomes a theorem with explicit numbers, checked by rigorous computation in about a minute.",
    "alt": "Side view of a black hole as a dark disc on a night-blue ground, faint vertical lines of a magnetic field, and the tangled path of a charged particle swinging around it.",
-   "btn": "Release the particle"
+   "btn": "Release the particle",
+   "doi": "10.5281/zenodo.25458202"
   }
  ],
- "notes": [
-  {
-   "slug": "toric-dulac",
-   "theme": "chemistry",
-   "title": "Three reactions that can never tick like a clock",
-   "blurb": "In two classes of planar three-reaction mass-action networks, a periodic orbit exists for some rate constants if and only if the Hopf condition holds; toric Dulac certificates, found by a convex search, cover all 84,723 networks of molecularity at most 7.",
-   "meta": "Draft in preparation",
-   "subject": "Toric%20Dulac%20(draft)",
-   "ar": "ميزان",
-   "plain": "Two chemicals in a stirred tank, three reactions. Can the amounts swing up and down forever? Banaji, Boros and Hofbauer left this open for two families. We show they can oscillate exactly when the usual test (Hopf) says so, never otherwise, by finding for each system a “weighing function” that forbids closed loops.",
-   "why": "the weighing functions are found by a computer search that always answers, one way or the other.",
-   "alt": "Flow lines of the reaction network 2X → 3X + 2Y, X + Y → 0, Y → X + Y in the quarter plane; no line closes on itself.",
-   "plain_title": "Three reactions that can never tick like a clock",
-   "status": "Draft, not yet online"
-  },
-  {
-   "slug": "gradient-descent-chaos",
-   "theme": "chaos",
-   "title": "Training with a large step: from swings to chaos",
-   "blurb": "Exact reduction of gradient descent for O(m)-invariant losses; for a quadratic network with two non-orthogonal data, certified topological entropy ≥ 0.25 on a box of (step, angle), a transverse homoclinic orbit at the global minimiser, and certified attracting orbits of periods 2 to 16.",
-   "meta": "Research notes · 20 December 2026",
-   "subject": "Gradient%20descent%20chaos",
-   "ar": "انحدار",
-   "plain": "Train a network by gradient descent with a large step: the loss starts to swing, the swing doubles its period, then turns chaotic. This was proved only when everything reduces to one number. For a small network with two data points that are not at right angles, we prove the chaos for whole ranges of step sizes and angles, and certify the orbits of periods 2, 4, 8 and 16.",
-   "why": "the “edge of stability” seen in deep learning finally has a rigorous chaotic regime.",
-   "alt": "Loss values visited by gradient descent as the step size grows: one value, then two, four, then a chaotic band.",
-   "plain_title": "Training with a large step: from swings to chaos",
-   "status": "Work in progress, not yet a paper"
-  },
-  {
-   "slug": "learning-games-chaos",
-   "theme": "chaos",
-   "title": "Two drivers who learn can wander chaotically",
-   "blurb": "Multiplicative weights in a 2×2 congestion game: certified topological entropy ≥ 0.3222 on a full-dimensional box of games and step sizes, also for three agents; certified bound P(no convergence) ≤ 0.176.",
-   "meta": "Research notes · 20 December 2026",
-   "subject": "Learning%20in%20games%20chaos",
-   "ar": "لعبة",
-   "plain": "Each day two drivers pick one of two roads and learn from yesterday’s traffic. Chaos was known when both learn at the same rate, where everything reduces to one number. We prove it when they learn at different rates, for a whole open set of games and rates, and for three drivers. The chaos is passing: we prove the chance of never settling is at most 17.6%.",
-   "why": "learning agents, from traders to algorithms, need not settle; now there is a proof with explicit numbers.",
-   "alt": "Day by day, the chance that each driver takes the first road: erratic swings, then settling on one driver per road.",
-   "plain_title": "Two drivers who learn can wander chaotically",
-   "btn": "Replay",
-   "status": "Work in progress, not yet a paper"
-  }
- ]
+ "notes": []
 }

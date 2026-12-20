@@ -134,8 +134,8 @@ def pdf(x):
 
 
 def cover(x, cls=""):
-    """The real first page of the latest draft, linked to its PDF."""
-    return (f'<a class="cover {cls}" href="{pdf(x)}" aria-label="First page of the draft (PDF)">'
+    """The real first page of the paper, linked to its PDF."""
+    return (f'<a class="cover {cls}" href="{pdf(x)}" aria-label="First page of the paper (PDF)">'
             f'<img src="/papers/{x["slug"]}.png" alt="" width="640" height="829" loading="lazy" decoding="async"></a>')
 
 
@@ -199,7 +199,7 @@ def research():
         for x in xs:
             s = x["slug"]
             note = x.get("note")
-            subj = (x.get("subject") or (x.get("short", s).split("<")[0].strip().replace(" ", "%20") + "%20(draft)"))
+            subj = (x.get("subject") or (x.get("short", s).split("<")[0].strip().replace(" ", "%20")))
             sk = '<em>Sketch.</em>' if x.get("sketch") else ""
             btn = f'<button id="{s}-btn" type="button">{x["btn"]}</button>' if x.get("btn") else ""
             scale = ""
@@ -214,7 +214,7 @@ def research():
                 tech = x["blurb"]
             else:
                 meta = f'{x["pages"]} pages · Updated <time datetime="{x["iso"]}">{x["updated"]}</time>'
-                links = f'<a class="lk" href="{pdf(x)}">Read the latest draft (PDF)</a>'
+                links = f'<a class="lk" href="{pdf(x)}">Read the paper (PDF)</a>' + (f'<a class="lk" href="https://doi.org/{x["doi"]}">DOI {x["doi"]}</a><a class="lk" href="https://github.com/Ruwad-io/{x["repo"]}">Code and proofs</a>' if x.get("doi") else "")
                 tech = f'<strong>{x["title"]}.</strong> {x["blurb"]}'
             arts += f"""<article class="card" id="{s}">
 <div class="fplate{' dark' if x.get('dark') else ''}"><svg class="ill" id="ill-{s}" viewBox="-1.12 -1.12 2.24 2.24" role="img" aria-label="{x.get('alt', '')}"></svg><span class="ftag" lang="ar">{x.get('ar', '')}</span></div>
@@ -226,7 +226,7 @@ def research():
 </div></article>"""
         arts += "</div></section>"
     body = inner_hero(p, "What can be computed, and how much work it takes.", "بحث", "Research",
-                      "Theoretical computer science, and the mathematics and physics around it, led by Sameh Mohamed. Working papers, shared before peer review; research notes are marked as such.")
+                      "Theoretical computer science, and the mathematics and physics around it, led by Sameh Mohamed. Published papers, each with a DOI and its code, shared before peer review.")
     body += f"""{BAND}<section class="w" style="padding-bottom:96px"><div class="row c57" style="padding:96px 0 24px">
 <h2 class="h2" style="font-size:44px">What we work on</h2>
 <div class="prose"><p>Most of our questions are simple to state: how much work does a problem really need? We look for lower bounds, proofs that no circuit or algorithm of a certain kind can do better, and for hard cases where solvers get stuck. Sometimes the same tools reach a question from graphs, spin systems or dynamical systems, and we follow it.</p>
