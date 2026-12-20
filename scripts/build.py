@@ -120,7 +120,8 @@ def plate(key, cls=""):
 
 NOTES = json.load(open(os.path.join(ROOT, "content/papers.json"), encoding="utf-8"))
 LOCK = json.load(open(os.path.join(ROOT, "content/papers.lock.json"), encoding="utf-8"))
-THEMES = dict(NOTES["themes"], other="More drafts")
+THEMES = dict(NOTES["themes"], other={"name": "More drafts", "ar": "", "lede": ""})
+NOTE_ITEMS = [dict(n, note=True) for n in NOTES.get("notes", [])]
 PAPERS = [dict(n, **LOCK[n["slug"]]) for n in NOTES["papers"] if n["slug"] in LOCK]
 PAPERS += [dict(slug=k, theme="other", short=v["title"], blurb="", **v)
            for k, v in LOCK.items() if k not in {x["slug"] for x in PAPERS}]
@@ -188,29 +189,49 @@ def home():
 
 def research():
     p = "/research/"
-    arts = ""
-    for t, name in THEMES.items():
-        xs = [x for x in PAPERS if x["theme"] == t]
+    arts = f'<nav class="catnav ui" aria-label="Topics">' + "".join(f'<a href="#{t}">{v["name"]}</a>' for t, v in THEMES.items() if any(x["theme"] == t for x in PAPERS + NOTE_ITEMS)) + "</nav>"
+    for t, th in THEMES.items():
+        xs = [x for x in PAPERS + NOTE_ITEMS if x["theme"] == t]
         if not xs:
             continue
-        arts += f'<h2 class="h3 theme" id="{t}">{name}</h2><div class="pp-grid">'
+        arts += (f'<section class="cat" id="{t}"><div class="cath"><span class="ar" lang="ar">{th["ar"]}</span><div>'
+                 f'<h2 class="h3 theme">{th["name"]}</h2><p class="mute">{th["lede"]}</p></div></div><div class="fig-grid">')
         for x in xs:
-            blurb = f'<p class="blurb">{x["blurb"]}</p>' if x["blurb"] else ""
-            arts += f"""<article class="pp" id="{x["slug"]}">
-{cover(x)}
-<div>
-<h3 class="h3 pt"><a href="{pdf(x)}">{x["title"]}</a></h3>
-{blurb}<p class="ui meta">{icon("research", 14, "#B4472E")}<span>{x["pages"]} pages · Updated <time datetime="{x["iso"]}">{x["updated"]}</time></span></p>
-<p class="ui links"><a class="lk" href="{pdf(x)}">Read the latest draft (PDF)</a><a class="lk mute" href="mailto:{MAIL}?subject={x["short"].split("<")[0].strip().replace(" ", "%20")}%20(draft)">Write to us about it</a></p>
+            s = x["slug"]
+            note = x.get("note")
+            subj = (x.get("subject") or (x.get("short", s).split("<")[0].strip().replace(" ", "%20") + "%20(draft)"))
+            sk = '<em>Sketch.</em>' if x.get("sketch") else ""
+            btn = f'<button id="{s}-btn" type="button">{x["btn"]}</button>' if x.get("btn") else ""
+            scale = ""
+            if x.get("scale"):
+                scale = ('<div class="ui scalebox" aria-label="Smallest eigenvalue: hard below minus 2.085, unknown between minus 2.085 and minus 2.021, easy from about minus 2.021.">'
+                         '<div class="scale"><span style="flex:3;background:var(--verm)"></span><span style="flex:1.3;background:repeating-linear-gradient(45deg,var(--line) 0 4px,var(--paper) 4px 8px)"></span><span style="flex:3;background:var(--gold)"></span></div>'
+                         '<div class="sl"><span>hard</span><span>−2.085 · open · −2.021</span><span>easy</span></div></div>')
+            status = f'<p class="status ui">{x["status"]}</p>' if x.get("status") else ""
+            if note:
+                meta = x["meta"]
+                links = ""
+                tech = x["blurb"]
+            else:
+                meta = f'{x["pages"]} pages · Updated <time datetime="{x["iso"]}">{x["updated"]}</time>'
+                links = f'<a class="lk" href="{pdf(x)}">Read the latest draft (PDF)</a>'
+                tech = f'<strong>{x["title"]}.</strong> {x["blurb"]}'
+            arts += f"""<article class="card" id="{s}">
+<div class="fplate{' dark' if x.get('dark') else ''}"><svg class="ill" id="ill-{s}" viewBox="-1.12 -1.12 2.24 2.24" role="img" aria-label="{x.get('alt', '')}"></svg><span class="ftag" lang="ar">{x.get('ar', '')}</span></div>
+<div class="fcap ui"><span id="{s}-cap">{sk}</span>{btn}</div>
+<div class="body">{status}<h3 class="h3 pt">{x.get('plain_title', x['title'])}</h3><p class="plain">{x.get('plain', x.get('blurb', ''))}</p>{scale}<p class="why">Why it matters: {x.get('why', '')}</p>
+<details><summary class="ui">Technical abstract</summary><p>{tech}</p></details>
+<p class="ui meta">{icon("research", 14, "#B4472E")}<span>{meta}</span></p>
+<p class="ui links">{links}<a class="lk mute" href="mailto:{MAIL}?subject={subj}">Write to us about it</a></p>
 </div></article>"""
-        arts += "</div>"
+        arts += "</div></section>"
     body = inner_hero(p, "What can be computed, and how much work it takes.", "بحث", "Research",
-                      "Theoretical computer science and nearby mathematics, led by Sameh Mohamed. Working papers, shared before peer review.")
+                      "Theoretical computer science, and the mathematics and physics around it, led by Sameh Mohamed. Working papers, shared before peer review; research notes are marked as such.")
     body += f"""{BAND}<section class="w" style="padding-bottom:96px"><div class="row c57" style="padding:96px 0 24px">
 <h2 class="h2" style="font-size:44px">What we work on</h2>
 <div class="prose"><p>Most of our questions are simple to state: how much work does a problem really need? We look for lower bounds, proofs that no circuit or algorithm of a certain kind can do better, and for hard cases where solvers get stuck. Sometimes the same tools reach a question from graphs, spin systems or dynamical systems, and we follow it.</p>
 <p>This work comes before the tools. Knowing where a problem is hard tells us where to stop looking for a shortcut, and where an approximate answer, or a person in the loop, is the honest design.</p>
-<p class="mute">The proofs are written in full, and each paper states what it leaves open. None has been reviewed by a referee yet. Some were written with the help of AI systems, and their first page says so. Each link opens the latest version.</p></div></div>{arts}</section>{BAND}"""
+<p class="mute">The proofs are written in full, and each paper states what it leaves open. None has been reviewed by a referee yet. Some were written with the help of AI systems, and their first page says so. Each link opens the latest version.</p></div></div>{arts}</section>{BAND}<script src="/research-figures.js" defer></script>"""
     return p, head("Research — Ruwad", "Working papers in theoretical computer science and mathematics: lower bounds for circuits, hard cases for satisfiability, graphs and dynamical systems. Each PDF is the latest version.", p) + body + footer()
 
 
