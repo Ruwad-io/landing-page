@@ -62,6 +62,13 @@
   "iso": "2026-12-18",
   "commit": "62ee1d6"
  },
+ "kinetic-representations": {
+  "title": "Kinetic realizations of polynomial vector fields on polytopes: facet arrangements, auxiliary species and degree",
+  "pages": 15,
+  "updated": "18 December 2026",
+  "iso": "2026-12-18",
+  "commit": "31427d5"
+ },
  "effective-bautin": {
   "title": "An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci",
   "pages": 10,
@@ -69,11 +76,25 @@
   "iso": "2026-12-18",
   "commit": "d3e2fea"
  },
- "kinetic-representations": {
-  "title": "Kinetic realizations of polynomial vector fields on polytopes: facet arrangements, auxiliary species and degree",
-  "pages": 15,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "31427d5"
+ "automatic-isolating-blocks": {
+  "title": "Isolating blocks by linear programming: a periodic orbit of the Lorenz system from four polynomial faces and three slices",
+  "pages": 13,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "d7d04c2"
+ },
+ "learning-cycles": {
+  "title": "Two players need not take turns: certified cycles of learning in games",
+  "pages": 16,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "33b674a"
+ },
+ "relativistic-chaos": {
+  "title": "Certified chaos in two relativistic systems: a Hořava–Lifshitz Mixmaster universe and a charged particle around a magnetised black hole",
+  "pages": 9,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "1b85bba"
  }
 }
