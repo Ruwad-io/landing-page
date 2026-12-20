@@ -3,7 +3,7 @@
 Usage: python3 scripts/sync_papers.py --src DIR
 DIR holds one checkout per paper, named as the repository (paper-xxx) or
 without the "paper-" prefix. For each paper listed in content/papers.json it
-reads the title from main.tex, the page count from main.pdf and the date of
+looks in paper/ and then at the repository root. It reads the title from main.tex, the page count from main.pdf and the date of
 the last commit, copies main.pdf to public/papers/<slug>.pdf, renders its first
 page to public/papers/<slug>.png, and writes content/papers.lock.json.
 A checkout with a main.pdf that is not in content/papers.json is added at the
@@ -70,8 +70,9 @@ def title(tex):
 
 def find(src, repo):
     for name in (repo, repo.removeprefix("paper-")):
-        if (src / name / "main.tex").exists():
-            return src / name
+        for folder in (src / name / "paper", src / name):
+            if all((folder / f).is_file() for f in ("main.tex", "main.pdf")):
+                return folder
     return None
 
 

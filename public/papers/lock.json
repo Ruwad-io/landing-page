@@ -32,7 +32,7 @@
   "pages": 23,
   "updated": "20 December 2026",
   "iso": "2026-12-20",
-  "commit": "349bf60"
+  "commit": "86e17b5"
  },
  "monotone-real-sat": {
   "title": "Monotone real circuits for unique 3-SAT: bounds in the number of variables",
@@ -50,10 +50,10 @@
  },
  "analog-sat-trap": {
   "title": "Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai",
-  "pages": 42,
+  "pages": 43,
   "updated": "20 December 2026",
   "iso": "2026-12-20",
-  "commit": "886bc12"
+  "commit": "8fa3821"
  },
  "complete-instances": {
   "title": "Satisfiability on the lines of 𝔽<sub>p</sub><sup>k</sup> is governed by the cap-set exponent",
@@ -67,14 +67,14 @@
   "pages": 16,
   "updated": "20 December 2026",
   "iso": "2026-12-20",
-  "commit": "cac9917"
+  "commit": "d09c161"
  },
  "parity-sets": {
   "title": "Vertex sets with prescribed induced-degree parities: the optimal lower bound 2<sup>n/2</sup>",
   "pages": 19,
   "updated": "20 December 2026",
   "iso": "2026-12-20",
-  "commit": "f3d79f8"
+  "commit": "bb21548"
  },
  "ising-minus-two": {
   "title": "Max-Cut and Ising ground states near smallest eigenvalue −2: polynomial up to 2.021, NP-hard beyond 2.086",
@@ -102,20 +102,20 @@
   "pages": 13,
   "updated": "20 December 2026",
   "iso": "2026-12-20",
-  "commit": "d7d04c2"
+  "commit": "268ac1b"
  },
  "learning-cycles": {
   "title": "Two players need not take turns: certified cycles of learning in games",
   "pages": 16,
   "updated": "20 December 2026",
   "iso": "2026-12-20",
-  "commit": "33b674a"
+  "commit": "f2f37c3"
  },
  "relativistic-chaos": {
   "title": "Certified chaos in two relativistic systems: a Hořava–Lifshitz Mixmaster universe and a charged particle around a magnetised black hole",
-  "pages": 9,
+  "pages": 10,
   "updated": "20 December 2026",
   "iso": "2026-12-20",
-  "commit": "1b85bba"
+  "commit": "a805294"
  }
 }

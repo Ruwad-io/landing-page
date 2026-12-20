@@ -98,7 +98,7 @@
    "alt": "Two polygons and their Minkowski sum, the shape obtained by adding every point of one to every point of the other.",
    "plain_title": "What a network for the assignment problem has to hide",
    "btn": "Another shape",
-   "doi": "10.5281/zenodo.25446093"
+   "doi": "10.5281/zenodo.25459468"
   },
   {
    "repo": "paper-monotone-real-sat",
@@ -140,7 +140,7 @@
    "alt": "Sketch of a flow in a square in which a region of paths spirals into the centre.",
    "plain_title": "A solver that flows instead of searching can get trapped",
    "sketch": true,
-   "doi": "10.5281/zenodo.25458766"
+   "doi": "10.5281/zenodo.25459494"
   },
   {
    "repo": "paper-complete-instances",
@@ -168,7 +168,7 @@
    "alt": "One hundred detectors on a ring; fifteen helper switches inside, each detector tied to a pair of helpers.",
    "plain_title": "Fewer helpers for a long “or”",
    "btn": "Relay race",
-   "doi": "10.5281/zenodo.25435859"
+   "doi": "10.5281/zenodo.25459499"
   },
   {
    "repo": "paper-parity-sets",
@@ -182,7 +182,7 @@
    "alt": "Ten guests drawn as a ten-pointed figure; friendships are lines; a group that grants every wish is shown in vermilion.",
    "plain_title": "Even or odd: how many groups grant every wish?",
    "btn": "New wishes",
-   "doi": "10.5281/zenodo.25435431"
+   "doi": "10.5281/zenodo.25459444"
   },
   {
    "repo": "paper-ising-minus-two",
@@ -238,7 +238,7 @@
    "why": "proving that a motion repeats becomes a task a computer can carry out on its own, and check exactly.",
    "alt": "Side view of the Lorenz system: a gold band around a closed loop, three short vermilion cuts across it, a star at the resting point the loop winds around, and thin paths started near the loop that drift away.",
    "btn": "Trace the loop",
-   "doi": "10.5281/zenodo.25458172"
+   "doi": "10.5281/zenodo.25459461"
   },
   {
    "repo": "paper-learning-cycles",
@@ -252,7 +252,7 @@
    "why": "what learning settles into is richer than expected, already in the smallest games where it can happen.",
    "alt": "A three-by-three board of move pairs; a seven-step loop joins seven squares, with two consecutive steps by the same player drawn in gold.",
    "btn": "Play the loop",
-   "doi": "10.5281/zenodo.25458190"
+   "doi": "10.5281/zenodo.25459454"
   },
   {
    "repo": "paper-relativistic-chaos",
@@ -267,7 +267,7 @@
    "why": "chaos in gravity was mostly seen in simulations; here it becomes a theorem with explicit numbers, checked by rigorous computation in about a minute.",
    "alt": "Side view of a black hole as a dark disc on a night-blue ground, faint vertical lines of a magnetic field, and the tangled path of a charged particle swinging around it.",
    "btn": "Release the particle",
-   "doi": "10.5281/zenodo.25458202"
+   "doi": "10.5281/zenodo.25459508"
   }
  ],
  "notes": []
