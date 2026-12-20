@@ -1,80 +1,101 @@
 {
  "tropical-spanning-trees": {
-  "title": "Undirected spanning trees are hard for tropical circuits with scalar multiplication gates",
-  "pages": 49,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "9e2746a"
+  "title": "Spanning trees are exponentially hard for tropical circuits with scalar gates",
+  "pages": 35,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "49da414"
+ },
+ "matroids-branch-width": {
+  "title": "Tropical circuits for matroids: branch-width decides, but the exponent is quadratic",
+  "pages": 11,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "f797824"
+ },
+ "tropical-approximation": {
+  "title": "Approximating spanning trees and matchings with tropical circuits",
+  "pages": 43,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "6c05170"
  },
  "xor-union-circuits": {
-  "title": "Circuits of unions and XOR-sums of sets of binary words: exponential lower bounds for permutation matrices and expanders, and a lower bound for Sidon sets that survives resets",
-  "pages": 48,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "c341f75"
+  "title": "Exponential lower bounds for circuits of unions and XOR-sums, and a bound for Sidon sets that survives resets",
+  "pages": 50,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "6eb7cf6"
  },
  "minkowski-summands": {
-  "title": "Lower bounds for (max,+,−) circuits through Minkowski summands: which subtrahends cannot compute the assignment problem",
-  "pages": 17,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "c653ebc"
+  "title": "Which subtrahends can compute the assignment problem? Lower bounds for (max,+,−) circuits through Minkowski summands",
+  "pages": 23,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "349bf60"
  },
  "monotone-real-sat": {
-  "title": "Monotone real circuits that separate uniquely satisfiable from unsatisfiable 3-CNFs: bounds in the number of variables, their limits, and the price of one subtraction",
+  "title": "Monotone real circuits for unique 3-SAT: bounds in the number of variables",
   "pages": 12,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "5758636"
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "b335257"
+ },
+ "bounded-coefficients": {
+  "title": "How much degree does subtraction need? Thresholds 2n and 3n for (max,+,−) circuits computing the assignment problem",
+  "pages": 10,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "aa7ec53"
  },
  "analog-sat-trap": {
-  "title": "Rigorous traps at the centre for parity formulas in the continuous-time SAT solver of Ercsey-Ravasz and Toroczkai",
-  "pages": 34,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "99a0456"
+  "title": "Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai",
+  "pages": 42,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "886bc12"
  },
  "complete-instances": {
-  "title": "Satisfiability on the lines of 𝔽<sub>p</sub><sup>k</sup>: tri-coloured sum-free and cap-set exponents, and nearly complete instances",
-  "pages": 37,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "0e2a2aa"
+  "title": "Satisfiability on the lines of 𝔽<sub>p</sub><sup>k</sup> is governed by the cap-set exponent",
+  "pages": 48,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "7b319c1"
  },
  "or-in-3cnf": {
   "title": "How many auxiliary variables does a 3-CNF need to express a long disjunction?",
-  "pages": 13,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "f8dcc77"
+  "pages": 16,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "cac9917"
  },
  "parity-sets": {
-  "title": "Vertex sets with prescribed induced-degree parities: a tight 2<sup>n/2</sup> lower bound and the interlace polynomial at 4",
-  "pages": 14,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "8130f7a"
+  "title": "Vertex sets with prescribed induced-degree parities: the optimal lower bound 2<sup>n/2</sup>",
+  "pages": 19,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "f3d79f8"
  },
  "ising-minus-two": {
-  "title": "Ising ground states and Max-Cut when the smallest adjacency eigenvalue is close to −2",
-  "pages": 10,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "62ee1d6"
+  "title": "Max-Cut and Ising ground states near smallest eigenvalue −2: polynomial up to 2.021, NP-hard beyond 2.086",
+  "pages": 16,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "44fc27f"
  },
  "kinetic-representations": {
-  "title": "Kinetic realizations of polynomial vector fields on polytopes: facet arrangements, auxiliary species and degree",
-  "pages": 15,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "31427d5"
+  "title": "Kinetic realizations of polynomial vector fields on polytopes: a three-level classification, and its cost in degree",
+  "pages": 17,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "457dec2"
  },
  "effective-bautin": {
   "title": "An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci",
-  "pages": 10,
-  "updated": "18 December 2026",
-  "iso": "2026-12-18",
-  "commit": "d3e2fea"
+  "pages": 49,
+  "updated": "20 December 2026",
+  "iso": "2026-12-20",
+  "commit": "be10c3f"
  },
  "automatic-isolating-blocks": {
   "title": "Isolating blocks by linear programming: a periodic orbit of the Lorenz system from four polynomial faces and three slices",
