@@ -89,7 +89,7 @@
    "alt": "Eight rooks on a patterned board, one in each row and column.",
    "plain_title": "Building every rook placement takes an exponential machine",
    "btn": "Another placement",
-   "doi": "10.5281/zenodo.25506886"
+   "doi": "10.5281/zenodo.25521096"
   },
   {
    "repo": "paper-minkowski-summands",
@@ -118,7 +118,7 @@
    "alt": "Nine unknowns on a circle, each rule drawn as a triangle joining three of them.",
    "plain_title": "Telling one solution from none takes a huge monotone machine",
    "btn": "Delete a rule",
-   "doi": "10.5281/zenodo.25446130"
+   "doi": "10.5281/zenodo.25521056"
   },
   {
    "repo": "paper-bounded-coefficients",
@@ -218,7 +218,7 @@
    "alt": "Rosette of the 240 roots of the E8 lattice, projected on a plane with thirtyfold symmetry.",
    "plain_title": "One number tells when splitting a network into two teams is easy",
    "scale": true,
-   "doi": "10.5281/zenodo.25435834"
+   "doi": "10.5281/zenodo.25521049"
   },
   {
    "repo": "paper-kinetic-representations",
@@ -246,7 +246,7 @@
    "alt": "Sketch of a spiralling flow with three closed loops drawn in gold around a central point.",
    "plain_title": "At most three loops, and now we know how close",
    "sketch": true,
-   "doi": "10.5281/zenodo.25458756"
+   "doi": "10.5281/zenodo.25521065"
   },
   {
    "repo": "paper-automatic-isolating-blocks",
@@ -274,7 +274,7 @@
    "why": "chemical clocks drive rhythms in living cells. This tells exactly which small networks can tick, and at which speeds. The answer “no clock” for the networks outside the window was found first, in October 2026, in a public AI-generated proof.",
    "alt": "Four nested closed loops in the plane of the two amounts, one for each ratio of speeds, and a path that spirals out onto one of them.",
    "btn": "Start the reaction",
-   "doi": "10.5281/zenodo.25506518",
+   "doi": "10.5281/zenodo.25520059",
    "title": "Global classification of limit cycles in planar three-reaction quadratic mass-action systems"
   },
   {
@@ -290,7 +290,7 @@
    "alt": "Sketch: six nested closed loops around a central point, attracting loops in gold and repelling loops dashed in vermilion.",
    "btn": "Choose positions",
    "sketch": true,
-   "doi": "10.5281/zenodo.25508546",
+   "doi": "10.5281/zenodo.25520912",
    "title": "Six limit cycles in a box of planar cubic vector fields: a global bound, prescribed multiplicities and a nominal fold"
   },
   {
@@ -335,7 +335,7 @@
    "why": "these are guaranteed floors, not estimates from simulations. Earlier rigorous entropy bounds counted laps, not time.",
    "alt": "The Lorenz butterfly on a night-blue ground: a path that winds around two eyes, switching sides irregularly.",
    "btn": "Run the flow",
-   "doi": "10.5281/zenodo.25506574",
+   "doi": "10.5281/zenodo.25520939",
    "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow"
   },
   {
@@ -350,7 +350,7 @@
    "why": "it turns a numerical observation, decades old, into a theorem with an explicit constant.",
    "alt": "A cross-shaped valley bounded by four gold curves, and the long path of a ball that bounces in the centre and dives into the arms.",
    "btn": "Roll the ball",
-   "doi": "10.5281/zenodo.25508213",
+   "doi": "10.5281/zenodo.25520973",
    "title": "A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics"
   },
   {
@@ -365,7 +365,7 @@
    "why": "this learning rule runs inside many algorithms, from online advertising to machine learning. Even two players with two choices can learn chaotically.",
    "alt": "A square of starting habits split into two coloured regions by one thin rising line.",
    "btn": "Zoom in",
-   "doi": "10.5281/zenodo.25507443",
+   "doi": "10.5281/zenodo.25520907",
    "title": "Chaos on a basin boundary in exponential multiplicative weights"
   },
   {
@@ -381,7 +381,7 @@
    "alt": "A gold box of starting points in the plane of the two squared outputs, the scattered points of a training run that never settles, and below, bars showing the loss at each step.",
    "btn": "Train again",
    "title": "A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples",
-   "doi": "10.5281/zenodo.25507619"
+   "doi": "10.5281/zenodo.25521118"
   },
   {
    "repo": "paper-local-covers-time-averages",
@@ -412,7 +412,7 @@
    "alt": "Sketch: a closed loop with a few measured points as stars, a circle around each, and in vermilion the point of the loop farthest from every measurement.",
    "btn": "Add a point",
    "sketch": true,
-   "doi": "10.5281/zenodo.25507134",
+   "doi": "10.5281/zenodo.25520892",
    "title": "Information and proof for invariant averages: an exact minimax law with coupled transverse dynamics"
   },
   {
@@ -427,7 +427,7 @@
    "why": "sums along cycles are how mathematicians and physicists describe chaotic systems. Apart from one exception that the test detects, these sums almost never land on a fraction.",
    "alt": "The parabola of the rule over the unit square, a periodic cycle drawn as a staircase between the parabola and the diagonal, and below, the dust of points that never escape.",
    "btn": "Another cycle",
-   "doi": "10.5281/zenodo.25507170",
+   "doi": "10.5281/zenodo.25520833",
    "title": "Rational periodic sums on products of quadratic repellers"
   },
   {

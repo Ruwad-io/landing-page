@@ -22,10 +22,10 @@
  },
  "xor-union-circuits": {
   "title": "Exponential lower bounds for circuits of unions and XOR-sums, and a bound for Sidon sets that survives resets",
-  "pages": 55,
-  "updated": "21 December 2026",
-  "iso": "2026-12-21",
-  "commit": "7bbccd4"
+  "pages": 60,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "b107859"
  },
  "minkowski-summands": {
   "title": "Which subtrahends can compute the assignment problem? Lower bounds for (max,+,−) circuits through Minkowski summands",
@@ -36,10 +36,10 @@
  },
  "monotone-real-sat": {
   "title": "Monotone real circuits for unique 3-SAT: bounds in the number of variables",
-  "pages": 12,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "b335257"
+  "pages": 13,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "c38e490"
  },
  "bounded-coefficients": {
   "title": "How much degree does subtraction need? Thresholds 2n and 3n for (max,+,−) circuits computing the assignment problem",
@@ -85,10 +85,10 @@
  },
  "ising-minus-two": {
   "title": "Max-Cut and Ising ground states near smallest eigenvalue −2: polynomial up to 2.021, NP-hard beyond 2.086",
-  "pages": 16,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "44fc27f"
+  "pages": 17,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "090ace4"
  },
  "kinetic-representations": {
   "title": "Kinetic realizations on polytopes and stoichiometric classes: a three-level classification, its cost in degree, and its recognition",
@@ -99,10 +99,10 @@
  },
  "effective-bautin": {
   "title": "An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci",
-  "pages": 49,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "be10c3f"
+  "pages": 54,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "0109863"
  },
  "automatic-isolating-blocks": {
   "title": "Isolating blocks by linear programming: a periodic orbit of the Lorenz system from four polynomial faces and three slices",
@@ -114,16 +114,16 @@
  "three-reaction-cycles": {
   "title": "Global classification of limit cycles in planar three-reaction quadratic mass-action systems",
   "pages": 21,
-  "updated": "21 December 2026",
-  "iso": "2026-12-21",
-  "commit": "617d160"
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "8e8c910"
  },
  "six-limit-cycles-cubic": {
   "title": "Six limit cycles in a box of planar cubic vector fields: a global bound, prescribed multiplicities and a nominal fold",
-  "pages": 9,
+  "pages": 8,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "97e97dc"
+  "commit": "d7a2a4b"
  },
  "learning-cycles": {
   "title": "Two players need not take turns: certified cycles of learning in games",
@@ -142,30 +142,30 @@
  "lorenz-dimension-entropy": {
   "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow",
   "pages": 12,
-  "updated": "21 December 2026",
-  "iso": "2026-12-21",
-  "commit": "14dd90d"
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "133f502"
  },
  "yang-mills-chaos": {
   "title": "A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics",
   "pages": 9,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "c020651"
+  "commit": "d43f824"
  },
  "multiplicative-weights-chaos": {
   "title": "Chaos on a basin boundary in exponential multiplicative weights",
   "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "9fddfd2"
+  "commit": "b8a447e"
  },
  "gradient-descent-chaos": {
   "title": "A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples",
   "pages": 13,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "7da898c"
+  "commit": "71e556b"
  },
  "local-covers-time-averages": {
   "title": "The optimal exponent of uniform local covers and finite certificates for time averages",
@@ -176,17 +176,17 @@
  },
  "invariant-averages-minimax": {
   "title": "Information and proof for invariant averages: an exact minimax law with coupled transverse dynamics",
-  "pages": 7,
-  "updated": "21 December 2026",
-  "iso": "2026-12-21",
-  "commit": "91b7e8e"
+  "pages": 6,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "7c1a623"
  },
  "rational-periodic-sums": {
   "title": "Rational periodic sums on products of quadratic repellers",
-  "pages": 5,
-  "updated": "21 December 2026",
-  "iso": "2026-12-21",
-  "commit": "40c70b6"
+  "pages": 6,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "9040f70"
  },
  "positive-multipliers": {
   "title": "Positive multipliers for sums of squares at smooth nonisolated zeros",
