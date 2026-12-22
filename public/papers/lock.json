@@ -21,11 +21,11 @@
   "commit": "6c05170"
  },
  "xor-union-circuits": {
-  "title": "Exponential lower bounds for circuits of unions and XOR-sums, and a bound for Sidon sets that survives resets",
+  "title": "Exponential lower bounds for circuits of unions and XOR-sums",
   "pages": 60,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "b107859"
+  "commit": "ac69df2"
  },
  "minkowski-summands": {
   "title": "Which subtrahends can compute the assignment problem? Lower bounds for (max,+,−) circuits through Minkowski summands",
@@ -49,11 +49,11 @@
   "commit": "aa7ec53"
  },
  "price-of-subtraction": {
-  "title": "The price of subtraction for the assignment problem: degree thresholds, Minkowski subtrahends, and a dichotomy with spanning trees",
+  "title": "The price of subtraction for the assignment problem",
   "pages": 33,
-  "updated": "21 December 2026",
-  "iso": "2026-12-21",
-  "commit": "495527f"
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "a601bb5"
  },
  "analog-sat-trap": {
   "title": "Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai",
@@ -91,11 +91,11 @@
   "commit": "090ace4"
  },
  "kinetic-representations": {
-  "title": "Kinetic realizations on polytopes and stoichiometric classes: a three-level classification, its cost in degree, and its recognition",
+  "title": "When is a vector field on a polytope a mass-action system? A three-level classification",
   "pages": 23,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "e153fc9"
+  "commit": "f2315c3"
  },
  "effective-bautin": {
   "title": "An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci",
@@ -105,25 +105,25 @@
   "commit": "0109863"
  },
  "automatic-isolating-blocks": {
-  "title": "Isolating blocks by linear programming: a periodic orbit of the Lorenz system from four polynomial faces and three slices",
-  "pages": 15,
+  "title": "Isolating blocks by linear programming, with a periodic orbit of the Lorenz system",
+  "pages": 14,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "185ba2b"
+  "commit": "93e7dc9"
  },
  "three-reaction-cycles": {
   "title": "Global classification of limit cycles in planar three-reaction quadratic mass-action systems",
   "pages": 21,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "8e8c910"
+  "commit": "27bb9cf"
  },
  "six-limit-cycles-cubic": {
-  "title": "Six limit cycles in a box of planar cubic vector fields: a global bound, prescribed multiplicities and a nominal fold",
-  "pages": 8,
+  "title": "Six limit cycles and no more in a box of planar cubic vector fields",
+  "pages": 9,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "d7a2a4b"
+  "commit": "1449e0e"
  },
  "learning-cycles": {
   "title": "Two players need not take turns: certified cycles of learning in games",
@@ -133,32 +133,32 @@
   "commit": "f2f37c3"
  },
  "relativistic-chaos": {
-  "title": "Certified chaos in two relativistic systems: a Hořava–Lifshitz Mixmaster universe and a charged particle around a magnetised black hole",
+  "title": "Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole",
   "pages": 11,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "dba247f"
+  "commit": "8628fa8"
  },
  "lorenz-dimension-entropy": {
   "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow",
   "pages": 12,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "133f502"
+  "commit": "b39e453"
  },
  "yang-mills-chaos": {
   "title": "A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics",
   "pages": 9,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "d43f824"
+  "commit": "6aebb81"
  },
  "multiplicative-weights-chaos": {
   "title": "Chaos on a basin boundary in exponential multiplicative weights",
   "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "b8a447e"
+  "commit": "de029c0"
  },
  "gradient-descent-chaos": {
   "title": "Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs",
@@ -176,31 +176,31 @@
  },
  "invariant-averages-minimax": {
   "title": "Information and proof for invariant averages: an exact minimax law with coupled transverse dynamics",
-  "pages": 6,
+  "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "7c1a623"
+  "commit": "53ae472"
  },
  "rational-periodic-sums": {
   "title": "Rational periodic sums on products of quadratic repellers",
   "pages": 6,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "9040f70"
+  "commit": "eacce43"
  },
  "positive-multipliers": {
   "title": "Positive multipliers for sums of squares at smooth nonisolated zeros",
-  "pages": 6,
+  "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "bd8ca35"
+  "commit": "8dd1032"
  },
  "quadratic-double-centers": {
   "title": "Limit cycles in the whole plane near a line of quadratic double centers",
   "pages": 23,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "92a636e"
+  "commit": "fefccff"
  },
  "three-state-max-plus": {
   "title": "Positivity of max-plus automata is undecidable with three states",
