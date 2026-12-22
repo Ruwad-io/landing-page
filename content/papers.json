@@ -459,6 +459,20 @@
    "alt": "Closed loops around two centres, one above and one below a horizontal line, inside a disc that shows the whole plane. Four loops in vermilion and blue survive a small change: three around the lower centre and a large one above that hugs the line and the edge.",
    "btn": "Perturb",
    "doi": "10.5281/zenodo.25534571"
+  },
+  {
+   "repo": "paper-three-state-max-plus",
+   "slug": "three-state-max-plus",
+   "theme": "computation",
+   "short": "Three states",
+   "blurb": "It is undecidable whether a max-plus automaton with three states gives a nonnegative value to every nonempty word, over a fixed alphabet and with all states initial and final; the best earlier bound was 553 states. The sign of the tropical joint spectral radius of finite sets of 3×3 matrices is undecidable, and so is whether the lower spectral radius of a finite set of nonnegative dyadic 3×3 matrices is less than one. These three theorems are checked in Lean.",
+   "ar": "آلة",
+   "plain_title": "A machine with three counters that no program can fully check",
+   "plain": "Take a machine with three counters. Each instruction moves points between the counters, and the machine always picks the best move. The final score of a list of instructions is the best score it can reach. Does every list give at least zero? If one short list gives −1, the answer is no, and that list proves it. We show that no computer program can answer this question for all such machines. The best earlier result needed 553 states instead of three.",
+   "why": "machines like this describe schedules, costs and the running time of programs. The result shows that a fully automatic check is impossible, even for very small ones.",
+   "alt": "Three rows of circles, one row per state, with the best scores written inside. A thick line follows the best run from left to right and ends at a star with the final score, minus one.",
+   "btn": "Change one letter",
+   "doi": "10.5281/zenodo.25535621"
   }
  ],
  "notes": []
