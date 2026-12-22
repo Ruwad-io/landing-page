@@ -380,8 +380,8 @@
    "why": "people watch the loss curve to decide if training works. Erratic curves can be genuine chaos, and training can stay bounded without ever settling: it is not always a bug.",
    "alt": "A gold box of starting points in the plane of the two squared outputs, the scattered points of a training run that never settles, and below, bars showing the loss at each step.",
    "btn": "Train again",
-   "title": "A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples",
-   "doi": "10.5281/zenodo.25541405"
+   "title": "Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs",
+   "doi": "10.5281/zenodo.25541735"
   },
   {
    "repo": "paper-local-covers-time-averages",
