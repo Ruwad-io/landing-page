@@ -60,7 +60,7 @@
    "why": "it marks where the picture for road networks carries over to the whole family, and where it does not.",
    "alt": "The Fano plane: seven numbered points on six straight lines and a circle; three points not on one line are joined in gold.",
    "btn": "New weights",
-   "doi": "10.5281/zenodo.25435979"
+   "doi": "10.5281/zenodo.25545142"
   },
   {
    "repo": "paper-tropical-approximation",
@@ -103,7 +103,7 @@
    "alt": "Two polygons and their Minkowski sum, the shape obtained by adding every point of one to every point of the other.",
    "plain_title": "What a network for the assignment problem has to hide",
    "btn": "Another shape",
-   "doi": "10.5281/zenodo.25459468",
+   "doi": "10.5281/zenodo.25544872",
    "status": "Merged into “The price of subtraction for the assignment problem”, below. Please cite the merged paper."
   },
   {
@@ -118,7 +118,7 @@
    "alt": "Nine unknowns on a circle, each rule drawn as a triangle joining three of them.",
    "plain_title": "Telling one solution from none takes a huge monotone machine",
    "btn": "Delete a rule",
-   "doi": "10.5281/zenodo.25521056"
+   "doi": "10.5281/zenodo.25545127"
   },
   {
    "repo": "paper-bounded-coefficients",
@@ -132,7 +132,7 @@
    "why": "it tells which part of the speed-up from subtraction comes from big numbers, and where current proof methods stop.",
    "alt": "A four-by-four table of values with the best assignment in gold, above a scale of sizes marked 2n and 3n.",
    "btn": "New weights",
-   "doi": "10.5281/zenodo.25435963",
+   "doi": "10.5281/zenodo.25544709",
    "status": "Merged into “The price of subtraction for the assignment problem”, below. Please cite the merged paper."
   },
   {
@@ -162,7 +162,7 @@
    "alt": "Sketch of a flow in a square in which a region of paths spirals into the centre.",
    "plain_title": "A solver that flows instead of searching can get trapped",
    "sketch": true,
-   "doi": "10.5281/zenodo.25459494"
+   "doi": "10.5281/zenodo.25544735"
   },
   {
    "repo": "paper-complete-instances",
@@ -176,7 +176,7 @@
    "alt": "The nine points and twelve lines of the smallest affine plane over three elements; four points with no three in a line are marked.",
    "plain_title": "Puzzles with a rule on every line",
    "btn": "Show a cap set",
-   "doi": "10.5281/zenodo.25458093"
+   "doi": "10.5281/zenodo.25545037"
   },
   {
    "repo": "paper-or-in-3cnf",
@@ -204,7 +204,7 @@
    "alt": "Ten guests drawn as a ten-pointed figure; friendships are lines; a group that grants every wish is shown in vermilion.",
    "plain_title": "Even or odd: how many groups grant every wish?",
    "btn": "New wishes",
-   "doi": "10.5281/zenodo.25459444"
+   "doi": "10.5281/zenodo.25544801"
   },
   {
    "repo": "paper-ising-minus-two",
@@ -218,7 +218,7 @@
    "alt": "Rosette of the 240 roots of the E8 lattice, projected on a plane with thirtyfold symmetry.",
    "plain_title": "One number tells when splitting a network into two teams is easy",
    "scale": true,
-   "doi": "10.5281/zenodo.25521049"
+   "doi": "10.5281/zenodo.25544940"
   },
   {
    "repo": "paper-kinetic-representations",
