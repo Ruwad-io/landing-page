@@ -89,7 +89,7 @@
    "alt": "Eight rooks on a patterned board, one in each row and column.",
    "plain_title": "Building every rook placement takes an exponential machine",
    "btn": "Another placement",
-   "doi": "10.5281/zenodo.25543600"
+   "doi": "10.5281/zenodo.25544392"
   },
   {
    "repo": "paper-minkowski-summands",
@@ -335,7 +335,7 @@
    "why": "these are guaranteed floors, not estimates from simulations. Earlier rigorous entropy bounds counted laps, not time.",
    "alt": "The Lorenz butterfly on a night-blue ground: a path that winds around two eyes, switching sides irregularly.",
    "btn": "Run the flow",
-   "doi": "10.5281/zenodo.25543776",
+   "doi": "10.5281/zenodo.25544285",
    "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow"
   },
   {
@@ -350,7 +350,7 @@
    "why": "it turns a numerical observation, decades old, into a theorem with an explicit constant.",
    "alt": "A cross-shaped valley bounded by four gold curves, and the long path of a ball that bounces in the centre and dives into the arms.",
    "btn": "Roll the ball",
-   "doi": "10.5281/zenodo.25543902",
+   "doi": "10.5281/zenodo.25544263",
    "title": "A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics"
   },
   {
@@ -365,7 +365,7 @@
    "why": "this learning rule runs inside many algorithms, from online advertising to machine learning. Even two players with two choices can learn chaotically.",
    "alt": "A square of starting habits split into two coloured regions by one thin rising line.",
    "btn": "Zoom in",
-   "doi": "10.5281/zenodo.25543812",
+   "doi": "10.5281/zenodo.25544312",
    "title": "Chaos on a basin boundary in exponential multiplicative weights"
   },
   {
@@ -412,8 +412,8 @@
    "alt": "Sketch: a closed loop with a few measured points as stars, a circle around each, and in vermilion the point of the loop farthest from every measurement.",
    "btn": "Add a point",
    "sketch": true,
-   "doi": "10.5281/zenodo.25543753",
-   "title": "Information and proof for invariant averages: an exact minimax law with coupled transverse dynamics"
+   "doi": "10.5281/zenodo.25544240",
+   "title": "Certified bounds on invariant averages from noisy samples: an exact minimax law"
   },
   {
    "repo": "paper-rational-periodic-sums",
@@ -427,7 +427,7 @@
    "why": "sums along cycles are how mathematicians and physicists describe chaotic systems. Apart from one exception that the test detects, these sums almost never land on a fraction.",
    "alt": "The parabola of the rule over the unit square, a periodic cycle drawn as a staircase between the parabola and the diagonal, and below, the dust of points that never escape.",
    "btn": "Another cycle",
-   "doi": "10.5281/zenodo.25543886",
+   "doi": "10.5281/zenodo.25544184",
    "title": "Rational periodic sums on products of quadratic repellers"
   },
   {
@@ -443,7 +443,7 @@
    "alt": "Sketch: a ball seen in perspective, with three separate closed loops inside it.",
    "btn": "Turn the ball",
    "sketch": true,
-   "doi": "10.5281/zenodo.25543823",
+   "doi": "10.5281/zenodo.25544226",
    "title": "Positive multipliers for sums of squares at smooth nonisolated zeros"
   },
   {
@@ -458,7 +458,7 @@
    "why": "earlier results counted the loops near each hollow, or far away, separately. Here everything is counted at once. The result concerns small changes of these systems only, and one inequality is checked by a computer with guaranteed error bounds.",
    "alt": "Closed loops around two centres, one above and one below a horizontal line, inside a disc that shows the whole plane. Four loops in vermilion and blue survive a small change: three around the lower centre and a large one above that hugs the line and the edge.",
    "btn": "Perturb",
-   "doi": "10.5281/zenodo.25543835"
+   "doi": "10.5281/zenodo.25544305"
   },
   {
    "repo": "paper-three-state-max-plus",

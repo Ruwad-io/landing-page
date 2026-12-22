@@ -25,7 +25,7 @@
   "pages": 60,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "ac69df2"
+  "commit": "a78a583"
  },
  "minkowski-summands": {
   "title": "Which subtrahends can compute the assignment problem? Lower bounds for (max,+,−) circuits through Minkowski summands",
@@ -141,24 +141,24 @@
  },
  "lorenz-dimension-entropy": {
   "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow",
-  "pages": 12,
+  "pages": 13,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "b39e453"
+  "commit": "78cb83b"
  },
  "yang-mills-chaos": {
   "title": "A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics",
-  "pages": 9,
+  "pages": 10,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "6aebb81"
+  "commit": "c555cd5"
  },
  "multiplicative-weights-chaos": {
   "title": "Chaos on a basin boundary in exponential multiplicative weights",
   "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "de029c0"
+  "commit": "21098ff"
  },
  "gradient-descent-chaos": {
   "title": "Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs",
@@ -175,32 +175,32 @@
   "commit": "36ccee3"
  },
  "invariant-averages-minimax": {
-  "title": "Information and proof for invariant averages: an exact minimax law with coupled transverse dynamics",
+  "title": "Certified bounds on invariant averages from noisy samples: an exact minimax law",
   "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "53ae472"
+  "commit": "0e7a10b"
  },
  "rational-periodic-sums": {
   "title": "Rational periodic sums on products of quadratic repellers",
   "pages": 6,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "eacce43"
+  "commit": "cad28d9"
  },
  "positive-multipliers": {
   "title": "Positive multipliers for sums of squares at smooth nonisolated zeros",
   "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "8dd1032"
+  "commit": "856b15d"
  },
  "quadratic-double-centers": {
   "title": "Limit cycles in the whole plane near a line of quadratic double centers",
   "pages": 23,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "fefccff"
+  "commit": "87e3bb7"
  },
  "three-state-max-plus": {
   "title": "Positivity of max-plus automata is undecidable with three states",
