@@ -462,4 +462,23 @@ run(()=>{const id='three-state-max-plus',s=$('ill-'+id);frame(s,C.gold);const T=
  cap(id,'A machine with three states reads a word of three letters. Each circle holds the best score so far in one state, and the thick line is the best run. This word encodes a computation that halts, and its score is −1. Change one letter: the score is at least 0. Among the 399 words of at most three letters, it is the only one with a negative score. Computed with the matrices of the paper, before the initial and final weights are removed; the reset letter takes away 1.');
 });
 
+run(()=>{const id='three-colour-paris-harrington',s=$('ill-'+id);frame(s,C.gold);
+ const N=12,COL=[C.verm,C.gold,C.lapis],NAME=['vermilion','gold','blue'],R=.78,g=el(s,'g',{});
+ const P=[...Array(N)].map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/N;return[R*Math.cos(a),R*Math.sin(a)]});
+ // Largest one-coloured set with at least three members and at least as many members as its least number.
+ function find(c){let best=null;for(let m=0;m<1<<N;m++){const S=[];for(let i=0;i<N;i++)if(m>>i&1)S.push(i);
+   if(S.length<3||S.length<S[0]+1||(best&&S.length<=best.length))continue;
+   const k=c[S[0]][S[1]];if(S.every((a,i)=>S.every((b,j)=>j<=i||c[a][b]===k)))best=S;}return best;}
+ function draw(){g.innerHTML='';const c=[...Array(N)].map(()=>Array(N).fill(0));
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)c[i][j]=Math.floor(rnd()*3);
+  const S=find(c),on=new Set(S||[]);
+  const line=(i,j,a)=>el(g,'line',Object.assign({x1:P[i][0],y1:P[i][1],x2:P[j][0],y2:P[j][1],stroke:COL[c[i][j]]},a));
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(!(on.has(i)&&on.has(j)))line(i,j,{'stroke-width':.006,'stroke-opacity':.4});
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(on.has(i)&&on.has(j))line(i,j,{'stroke-width':.026,'stroke-linecap':'round'});
+  P.forEach(([x,y],i)=>{star8(g,x,y,.062,on.has(i)?'#F0DDB0':C.paper,on.has(i)?COL[c[S[0]][S[1]]]:C.ink);
+   const t=el(g,'text',{x,y:y+.024,'text-anchor':'middle','font-family':'Archivo','font-size':.068,'font-weight':on.has(i)?700:400,fill:C.ink});t.textContent=i+1;});
+  cap(id,'The simplest case: every pair of numbers from 1 to 12 gets one of three colours, at random. '+(S?`The thick lines join ${S.map(i=>i+1).join(', ')}: all their pairs are ${NAME[c[S[0]][S[1]]]}, and the set has ${S.length} members, at least as many as its smallest number, ${S[0]+1}.`:'Here no set of three or more numbers has a single colour and at least as many members as its smallest number.')+' The paper studies the same question for larger groups than pairs.');}
+ $(id+'-btn').onclick=draw;draw();
+});
+
 }

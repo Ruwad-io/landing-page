@@ -472,7 +472,21 @@
    "why": "machines like this describe schedules, costs and the running time of programs. The result shows that a fully automatic check is impossible, even for very small ones.",
    "alt": "Three rows of circles, one row per state, with the best scores written inside. A thick line follows the best run from left to right and ends at a star with the final score, minus one.",
    "btn": "Change one letter",
-   "doi": "10.5281/zenodo.25535621"
+   "doi": "10.5281/zenodo.25545419"
+  },
+  {
+   "repo": "paper-three-colour-paris-harrington",
+   "slug": "three-colour-paris-harrington",
+   "theme": "proofs",
+   "short": "Three colours",
+   "blurb": "For any fixed number of colours at least three, the codes of all IΣ<sub>n−2</sub>-proofs of the Paris–Harrington instances of arity n and minimum size n+1 eventually exceed J(F<sub>ε₀</sub>(n−3)), for every function J provably total in Peano arithmetic. This answers a question of Freund. With two colours, proofs in the same fragment can be constructed primitive recursively. The bounds on witnesses, and the bound on codes for one standard proof calculus, are checked in Lean.",
+   "ar": "لون",
+   "plain_title": "Simple true facts whose proofs are too long to write",
+   "plain": "At any party of six people, three all know each other, or three are all strangers. Order appears when a group is large enough. A stronger fact of this kind is true, and each single case can be proved. But how long is the shortest proof? In one natural part of arithmetic, we show that the proofs become absurdly long as soon as there are three labels for the groups. With two labels, a simple procedure writes a proof down.",
+   "why": "a short, true statement can have a proof that nobody could ever write in one system, although a slightly stronger system proves it easily. The paper finds the exact number of colours where this happens.",
+   "alt": "Twelve numbered stars on a circle, with a line in one of three colours between every two. Thick lines of a single colour join a few stars.",
+   "btn": "Colour again",
+   "doi": "10.5281/zenodo.25545502"
   }
  ],
  "notes": []
