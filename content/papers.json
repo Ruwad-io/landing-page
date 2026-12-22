@@ -451,14 +451,14 @@
    "slug": "quadratic-double-centers",
    "theme": "chemistry",
    "short": "Double centers",
-   "blurb": "The quadratic fields with two centers that are both reversible and of Lotka–Volterra type form a family X<sub>P</sub>, 0 &lt; P &lt; 2. For each, the largest number of limit cycles of a small quadratic perturbation in the whole plane, with multiplicity: 3 for P &lt; 3/2 and 4 for P ≥ 3/2, counting at once the cycles near the centers, in the two period annuli and near the hemicycles at infinity. At P = 1 the inverse problem is solved. One inequality is checked by interval arithmetic.",
+   "blurb": "The quadratic fields with two centers that are both reversible and of Lotka–Volterra type form a family X<sub>P</sub>, 0 &lt; P &lt; 2. For each, the largest number of limit cycles of a small quadratic perturbation in the whole plane, with multiplicity: 3 for P &lt; 3/2 and 4 for P ≥ 3/2, counting at once the cycles near the centers, in the two period annuli and near the hemicycles at infinity. Which two cycles in one nest can be prescribed with an escaping cycle in the other is decided by an explicit power law, for every P. One inequality is checked by interval arithmetic.",
    "ar": "مركز",
    "plain_title": "Every loop counted at once, around two hollows",
-   "plain": "Think of a marble that can circle around two hollows. A limit cycle is a loop the marble keeps following. Hilbert asked in 1900 how many such loops the simplest equations of motion can have, and even the quadratic case is still open. We study a family of very symmetric quadratic systems in which every path around either hollow is a closed loop. Change the equations a little, in any way: almost all loops break and only a few remain. We find the largest possible number in the whole plane: three for the first part of the family, four from a precise point on. For the most symmetric member we also say exactly which sizes of loops can be chosen together.",
+   "plain": "Think of a marble that can circle around two hollows. A limit cycle is a loop the marble keeps following. Hilbert asked in 1900 how many such loops the simplest equations of motion can have, and even the quadratic case is still open. We study a family of very symmetric quadratic systems in which every path around either hollow is a closed loop. Change the equations a little, in any way: almost all loops break and only a few remain. We find the largest possible number in the whole plane: three for the first part of the family, four from a precise point on. We also say exactly when two loops of chosen sizes around one hollow can appear together with a very large loop around the other.",
    "why": "earlier results counted the loops near each hollow, or far away, separately. Here everything is counted at once. The result concerns small changes of these systems only, and one inequality is checked by a computer with guaranteed error bounds.",
    "alt": "Closed loops around two centres, one above and one below a horizontal line, inside a disc that shows the whole plane. Four loops in vermilion and blue survive a small change: three around the lower centre and a large one above that hugs the line and the edge.",
    "btn": "Perturb",
-   "doi": "10.5281/zenodo.25534571"
+   "doi": "10.5281/zenodo.25535875"
   },
   {
    "repo": "paper-three-state-max-plus",
