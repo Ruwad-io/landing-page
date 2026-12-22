@@ -189,7 +189,7 @@ def home():
 
 
 def paper_line(x):
-    """One line of the Research list: small figure, title, main result. Opens on the summary."""
+    """One entry of the Research list: small figure, published title, then the plain title and the main result. Opens on the summary."""
     s = x["slug"]
     ix = LINES.get(s, {})
     th = f"/papers/thumbs/{s}.jpg"
@@ -214,8 +214,11 @@ def paper_line(x):
     old = [y for y in PAPERS if LINES.get(y["slug"], {}).get("merged_into") == s]
     merged = ('<p class="ui mute">Replaces ' + " and ".join(
         f'<a id="{y["slug"]}" href="https://doi.org/{y["doi"]}">{y["title"]}</a>' for y in old) + ".</p>") if old else ""
+    plain = x.get("plain_title", "")
+    if x["title"].startswith(plain):  # the published title already says it
+        plain = ""
     subj = x.get("subject") or x.get("short", s).split("<")[0].strip().replace(" ", "%20")
-    return f"""<details class="pl" id="{s}"{' data-computer' if ix.get('computer') else ''}><summary><span class="th">{thumb}</span><span class="pt">{x.get('plain_title', x['title'])}</span><span class="res ui">{ix.get('result', '')}</span></summary>
+    return f"""<details class="pl" id="{s}"{' data-computer' if ix.get('computer') else ''}><summary><span class="th">{thumb}</span><span class="pt">{x['title']}</span><span class="ex ui">{plain}</span><span class="res ui">{ix.get('result', '')}</span></summary>
 <div class="pin{'' if fig else ' nofig'}">{fig}<div class="ptx"><p>{x.get('plain', x.get('blurb', ''))}</p>{scale}<p class="why">Why it matters: {x.get('why', '')}</p>
 <details class="tech"><summary class="ui">Technical abstract</summary><p>{tech}</p></details>{merged}
 <p class="ui mute">{meta}</p>
