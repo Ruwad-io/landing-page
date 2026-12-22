@@ -13,6 +13,7 @@
  "ising-minus-two": {"result": "easy to 2.021, NP-hard past 2.086"},
  "effective-bautin": {"result": "at most 3 loops in |z| ≤ 1/(360K)", "computer": true},
  "six-limit-cycles-cubic": {"result": "at most 6 loops, sharp", "computer": true},
+ "quadratic-double-centers": {"result": "exactly 3 loops, then 4 from P = 3/2", "computer": true},
  "three-reaction-cycles": {"result": "one cycle, one interval of rates"},
  "automatic-isolating-blocks": {"result": "a loop for every r in [17.5, 19.5]", "computer": true},
  "kinetic-representations": {"result": "three exact levels"},
