@@ -20,6 +20,7 @@
  "lorenz-dimension-entropy": {"result": "entropy > 0.57696 per unit of time", "computer": true},
  "yang-mills-chaos": {"result": "entropy ≥ 0.060185 (2g²E)<sup>1/4</sup>", "computer": true},
  "multiplicative-weights-chaos": {"result": "entropy log ρ, with ρ⁴ = ρ³ + 1", "computer": true},
+ "gradient-descent-chaos": {"result": "trapped forever, almost never converges", "computer": true},
  "learning-cycles": {"result": "a stable cycle of 7 steps", "computer": true},
  "local-covers-time-averages": {"result": "the optimal exponent, exactly"},
  "invariant-averages-minimax": {"result": "exact worst-case loss"},

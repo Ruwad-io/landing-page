@@ -412,4 +412,23 @@ run(()=>{const id='positive-multipliers',s=$('ill-'+id);rays(s,C.gold);const g=e
  $(id+'-btn').onclick=draw;draw();
 });
 
+// GD: gradient descent on two nonorthogonal examples, Gram state (|Ux1|², |Ux2|², <Ux1,Ux2>), step 0.95, cosine 1/3
+run(()=>{const id='gradient-descent-chaos',s=$('ill-'+id);frame(s,C.gold);const a=.95,c=1/3,Y1=1,Y2=1.5;
+ const step=([s1,s2,b])=>{const e1=s1-Y1,e2=s2-Y2,p=1-a*e1,q=-a*c*e2,r=-a*c*e1,t=1-a*e2;return[p*p*s1+2*p*q*b+q*q*s2,r*r*s1+2*r*t*b+t*t*s2,p*r*s1+(p*t+q*r)*b+q*t*s2]};
+ const loss=x=>.25*((x[0]-Y1)**2+(x[1]-Y2)**2);const X=v=>-.8+1.6*v/1.4375,Yp=v=>.3-1.1*v/2.625;
+ el(s,'rect',{x:X(0),y:Yp(2.625),width:1.6,height:1.1,fill:C.cream,stroke:C.gold,'stroke-width':.012});
+ star8(s,X(0),Yp(0),.025,C.gold,C.ink);star8(s,X(1.4375),Yp(0),.025,C.gold,C.ink);star8(s,X(0),Yp(2.625),.025,C.gold,C.ink);star8(s,X(1.4375),Yp(2.625),.025,C.gold,C.ink);
+ txt(s,X(1.4375)+.02,Yp(0)+.1,'|Ux₁|²',{fill:C.mute,'font-size':.05,'text-anchor':'end'});txt(s,X(0)+.02,Yp(2.625)-.05,'|Ux₂|²',{fill:C.mute,'font-size':.05,'text-anchor':'start'});
+ el(s,'line',{x1:-.8,y1:.82,x2:.8,y2:.82,stroke:C.ink,'stroke-width':.004});
+ const g=el(s,'g',{}),top=el(s,'g',{});star8(top,X(Y1),Yp(Y2),.03,C.paper,C.verm);let timer=null;
+ function play(){clearTimeout(timer);g.innerHTML='';const s1=.2+1.2*rnd(),s2=.2+2.4*rnd();let x=[s1,s2,(rnd()-.5)*Math.sqrt(s1*s2)];
+  const pts=[],Ls=[];for(let i=0;i<1400;i++){x=step(x);if(!isFinite(x[0])||Math.abs(x[0])>50)break;pts.push([X(x[0]),Yp(x[1])]);Ls.push(loss(x))}
+  const dots=el(g,'g',{}),bars=el(g,'g',{});let k=0;const n=80,w=1.6/n;
+  const tick=()=>{for(let m=0;m<20&&k<pts.length;m++,k++){el(dots,'circle',{cx:pts[k][0],cy:pts[k][1],r:k<20?.012:.006,fill:k<20?C.verm:C.ink,'fill-opacity':k<20?.9:.55});
+    if(k<n){const h=Math.min(.36,.8*Ls[k]);el(bars,'rect',{x:-.8+k*w,y:.82-h,width:w*.7,height:h,fill:k%2?C.lapis:C.gold})}}
+   if(k<pts.length)timer=setTimeout(tick,30)};tick();}
+ $(id+'-btn').onclick=play;play();
+ cap(id,'Training with step size 0.95 and cosine 1/3 between the two inputs, seen through the two squared outputs. Gold box: starts covered by the theorem; from each, training stays forever in an explicit region. Vermilion: the first steps; the star marks the perfect fit. Below, the loss over the first 80 steps. Floating point, for illustration: the paper proves the trap, that almost every start never converges, and thin chaotic sets, not chaos for typical starts.');
+});
+
 }

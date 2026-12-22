@@ -113,7 +113,7 @@ def main():
                                updated=f"{dd} {MONTHS[m - 1]} {y}", iso=f"{y:04d}-{m:02d}-{dd:02d}", commit=commit)
         print(f"{p['slug']}: {pages} pp, {lock[p['slug']]['updated']}, {lock[p['slug']]['title']}")
     for f in out_dir.iterdir():  # drop the files of a paper that is gone
-        if f.stem not in lock and f.name != "lock.json":
+        if f.is_file() and f.stem not in lock and f.name != "lock.json":
             f.unlink()
     (ROOT / "content/papers.lock.json").write_text(json.dumps(lock, indent=1, ensure_ascii=False) + "\n")
 

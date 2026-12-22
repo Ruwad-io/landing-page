@@ -369,6 +369,21 @@
    "title": "Chaos on a basin boundary in exponential multiplicative weights"
   },
   {
+   "repo": "paper-gradient-descent-chaos",
+   "slug": "gradient-descent-chaos",
+   "theme": "chaos",
+   "short": "Gradient descent chaos",
+   "blurb": "Full-batch gradient descent on a quadratic-activation network trained on two nonorthogonal examples: for α ∈ [1, 6/5] and cosine c ∈ [0.30, 0.37], a rank-one invariant set with entropy above 0.2509 per update, read through the loss threshold 0.445; an explicit forward-invariant region from which almost every start neither diverges nor converges; and a rank-two horseshoe for α ∈ [0.95, 0.96] at c within 10<sup>−6</sup> of 1/3. Certificates checked by four Rust programs. No positive Lyapunov exponent is proved for typical orbits.",
+   "ar": "تدرج",
+   "plain_title": "Training that never settles, and chaos in the loss",
+   "plain": "Training a neural network repeats one simple step, gradient descent, that lowers an error called the loss. With a large step, the loss can jump up and down. In the smallest network where two training examples interact, we prove three things. The jumps can be genuine chaos: read the loss as 1 when high and 0 when low, and the record can follow any sequence of a large family. Over whole ranges of settings, training can stay in a bowl forever and, from almost every start, never settle. And the bowl also holds chaos of a second kind. The chaotic paths found are rare: we do not prove that a random start behaves chaotically.",
+   "why": "people watch the loss curve to decide if training works. Erratic curves can be genuine chaos, and training can stay bounded without ever settling: it is not always a bug.",
+   "alt": "A gold box of starting points in the plane of the two squared outputs, the scattered points of a training run that never settles, and below, bars showing the loss at each step.",
+   "btn": "Train again",
+   "title": "A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples",
+   "doi": "10.5281/zenodo.25507619"
+  },
+  {
    "repo": "paper-local-covers-time-averages",
    "slug": "local-covers-time-averages",
    "theme": "proofs",
