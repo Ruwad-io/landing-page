@@ -161,11 +161,11 @@
   "commit": "b8a447e"
  },
  "gradient-descent-chaos": {
-  "title": "A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples",
+  "title": "Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs",
   "pages": 17,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "bf7029e"
+  "commit": "d27de3f"
  },
  "local-covers-time-averages": {
   "title": "The optimal exponent of uniform local covers and finite certificates for time averages",
