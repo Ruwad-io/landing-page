@@ -22,10 +22,10 @@
  },
  "xor-union-circuits": {
   "title": "Exponential lower bounds for circuits of unions and XOR-sums, and a bound for Sidon sets that survives resets",
-  "pages": 50,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "6eb7cf6"
+  "pages": 55,
+  "updated": "21 December 2026",
+  "iso": "2026-12-21",
+  "commit": "7bbccd4"
  },
  "minkowski-summands": {
   "title": "Which subtrahends can compute the assignment problem? Lower bounds for (max,+,−) circuits through Minkowski summands",
@@ -91,11 +91,11 @@
   "commit": "44fc27f"
  },
  "kinetic-representations": {
-  "title": "Kinetic realizations of polynomial vector fields on polytopes: a three-level classification, and its cost in degree",
-  "pages": 17,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "457dec2"
+  "title": "Kinetic realizations on polytopes and stoichiometric classes: a three-level classification, its cost in degree, and its recognition",
+  "pages": 23,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "e153fc9"
  },
  "effective-bautin": {
   "title": "An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci",
@@ -106,10 +106,10 @@
  },
  "automatic-isolating-blocks": {
   "title": "Isolating blocks by linear programming: a periodic orbit of the Lorenz system from four polynomial faces and three slices",
-  "pages": 13,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "268ac1b"
+  "pages": 15,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "185ba2b"
  },
  "three-reaction-cycles": {
   "title": "Global classification of limit cycles in planar three-reaction quadratic mass-action systems",
@@ -134,10 +134,10 @@
  },
  "relativistic-chaos": {
   "title": "Certified chaos in two relativistic systems: a Hořava–Lifshitz Mixmaster universe and a charged particle around a magnetised black hole",
-  "pages": 10,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "a805294"
+  "pages": 11,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "dba247f"
  },
  "lorenz-dimension-entropy": {
   "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow",
@@ -159,6 +159,13 @@
   "updated": "22 December 2026",
   "iso": "2026-12-22",
   "commit": "9fddfd2"
+ },
+ "gradient-descent-chaos": {
+  "title": "A trapping region, almost sure non-convergence, and rank-one and rank-two horseshoes for gradient descent on two nonorthogonal examples",
+  "pages": 13,
+  "updated": "22 December 2026",
+  "iso": "2026-12-22",
+  "commit": "7da898c"
  },
  "local-covers-time-averages": {
   "title": "The optimal exponent of uniform local covers and finite certificates for time averages",
