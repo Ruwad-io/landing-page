@@ -342,11 +342,15 @@ run(()=>{const id='yang-mills-chaos',s=$('ill-'+id);frame(s,C.gold);const cl=cli
 
 // MWU: basins of the two pure outcomes, computed in the browser with the paper's central game
 run(()=>{const id='multiplicative-weights-chaos',s=$('ill-'+id);rays(s,C.gold);
- const A=.15,B=.45,e1=40,e2=34,sg=z=>1/(1+Math.exp(-z)),lg=p=>Math.log(p/(1-p));const N=90,h=1.4/N,g=el(s,'g',{});let zoom=1;
+ const A=.15,B=.45,e1=40,e2=34,sg=z=>1/(1+Math.exp(-z)),lg=p=>Math.log(p/(1-p));const N=110,h=1.4/N,g=el(s,'g',{});let zoom=1;
  const out=(p1,p2)=>{let x1=lg(p1),x2=lg(p2);for(let k=0;k<200;k++){const y1=x1+e1*(A-(A+B)*sg(x2)),y2=x2+e2*(A-(A+B)*sg(x1));x1=y1;x2=y2;if(x1-x2>60)return 0;if(x2-x1>60)return 1;}return 2};
  function draw(){g.innerHTML='';const w=1/zoom,c=zoom>1?[.25,.25]:[.5,.5];
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){const p1=c[0]+w*((i+.5)/N-.5),p2=c[1]+w*(.5-(j+.5)/N);if(p1<=0||p1>=1||p2<=0||p2>=1)continue;const r=out(p1,p2);
-   el(g,'rect',{x:-.7+i*h,y:-.7+j*h,width:h*1.02,height:h*1.02,fill:r===0?C.verm:r===1?C.lapis:C.gold,'fill-opacity':r===2?1:.55})}
+   el(g,'rect',{x:-.7+i*h,y:-.7+j*h,width:h*1.02,height:h*1.02,fill:r===0?C.verm:r===1?C.lapis:C.gold,'fill-opacity':r===2?1:.16})}
+  const bd=[];for(let i=0;i<N;i++){let prev=null;for(let j=N-1;j>=0;j--){const p1=c[0]+w*((i+.5)/N-.5),p2=c[1]+w*(.5-(j+.5)/N);if(p1<=0||p1>=1||p2<=0||p2>=1)continue;const r=out(p1,p2);if(prev!==null&&r!==prev){bd.push([-.7+(i+.5)*h,-.7+(j+1)*h]);break}prev=r}}
+  path(g,bd,{stroke:C.gold,'stroke-width':.016,'stroke-linecap':'round'});path(g,bd,{stroke:C.ink,'stroke-width':.004});
+  const ex=-.7+1.4*((.25-c[0])/w+.5),ey=-.7+1.4*(.5-(.25-c[1])/w);if(Math.abs(ex)<.7&&Math.abs(ey)<.7)star8(g,ex,ey,.03,C.paper,C.ink);
+  txt(g,.62,.8,ABJAD[0],{fill:C.verm});txt(g,-.8,-.6,ABJAD[1],{fill:C.lapis});
   el(g,'rect',{x:-.7,y:-.7,width:1.4,height:1.4,fill:'none',stroke:C.ink,'stroke-width':.006});
   cap(id,`Each small square is a starting habit: across, how often driver one takes road A; up, the same for driver two${zoom>1?` (zoomed ${zoom}× around the mixed equilibrium, where each driver takes A one time in four)`:''}. Vermilion starts end with driver one on A; blue starts with driver two on A. They meet along one rising line, where the learning can be chaotic. Computed in your browser with the paper’s central game.`);
   zoom=zoom>=64?1:zoom*4;}
@@ -355,22 +359,22 @@ run(()=>{const id='multiplicative-weights-chaos',s=$('ill-'+id);rays(s,C.gold);
 
 // GR local covers: sketch, a disc stretched and bent, covered by small circles (greedy cover, computed live)
 run(()=>{const id='local-covers-time-averages',s=$('ill-'+id);frame(s,C.gold);const g=el(s,'g',{});let a=1.6;
- function draw(){g.innerHTML='';const r0=.12,c0=[-.55,-.55];el(g,'circle',{cx:c0[0],cy:c0[1],r:r0,fill:C.cream,stroke:C.ink,'stroke-width':.008});
-  const F=(x,y)=>{const u=a*x*2.4;return[u,.3*y+1.6*u*u-.15]};const P=[];for(let i=0;i<400;i++){const t=2*Math.PI*i/400;P.push(F(r0*Math.cos(t),r0*Math.sin(t)))}
+ function draw(){g.innerHTML='';const r0=.16,c0=[-.6,-.62];el(g,'circle',{cx:c0[0],cy:c0[1],r:r0,fill:C.cream,stroke:C.ink,'stroke-width':.008});
+  const F=(x,y)=>{const u=a*x*3.4;return[u,.28*y+1.1*u*u-.05]};const P=[];for(let i=0;i<400;i++){const t=2*Math.PI*i/400;P.push(F(r0*Math.cos(t),r0*Math.sin(t)))}
   const off=[.05,.1];const Q=P.map(p=>[p[0]+off[0],p[1]+off[1]]);path(g,Q.concat([Q[0]]),{stroke:C.ink,'stroke-width':.006,fill:C.cream,'fill-opacity':.6});
-  const hr=.05,cs=[];Q.forEach(p=>{if(!cs.some(c=>Math.hypot(c[0]-p[0],c[1]-p[1])<hr*.95))cs.push(p)});
+  const hr=.045,cs=[];Q.forEach(p=>{if(!cs.some(c=>Math.hypot(c[0]-p[0],c[1]-p[1])<hr*.95))cs.push(p)});
   cs.forEach(c=>el(g,'circle',{cx:c[0],cy:c[1],r:hr,fill:'none',stroke:C.gold,'stroke-width':.006}));
-  el(g,'line',{x1:c0[0]+.14,y1:c0[1]+.05,x2:-.1,y2:.05,stroke:C.verm,'stroke-width':.006,'stroke-dasharray':'.02 .015'});
+  star8(g,c0[0],c0[1],.025,C.gold,C.ink);txt(g,c0[0],c0[1]-.17,ABJAD[0],{fill:C.verm});txt(g,.05,.55,ABJAD[1],{fill:C.verm});el(g,'line',{x1:c0[0]+.14,y1:c0[1]+.05,x2:-.1,y2:.05,stroke:C.verm,'stroke-width':.006,'stroke-dasharray':'.02 .015'});
   cap(id,`A small ball (top left) and its image after one step of stretching, covered by ${cs.length} small gold balls. Stronger stretching needs more balls; the paper gives the best possible rate.`);a=a>=2.6?1.6:a+.5;}
  $(id+'-btn').onclick=draw;draw();
 });
 
 // O invariant averages: sketch, covering radius of measured sites on a loop
 run(()=>{const id='invariant-averages-minimax',s=$('ill-'+id);rays(s,C.gold);const g=el(s,'g',{});let k=4;
- const L=t=>[.72*Math.cos(t)+.12*Math.cos(3*t),.5*Math.sin(t)-.1*Math.sin(2*t)];const M=600,P=[...Array(M)].map((_,i)=>L(2*Math.PI*i/M));
- function draw(){g.innerHTML='';path(g,P.concat([P[0]]),{stroke:C.ink,'stroke-width':.008});
+ const cl=clip(s,'oav-clip',c=>el(c,'circle',{r:.98}));const L=t=>[.72*Math.cos(t)+.12*Math.cos(3*t),.5*Math.sin(t)-.1*Math.sin(2*t)];const M=600,P=[...Array(M)].map((_,i)=>L(2*Math.PI*i/M));
+ g.setAttribute('clip-path',cl);function draw(){g.innerHTML='';path(g,P.concat([P[0]]),{stroke:C.ink,'stroke-width':.008});
   const S=[...Array(k)].map(()=>P[Math.floor(rnd()*M)]);let far=null,fd=-1;P.forEach(p=>{const d=Math.min(...S.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1])));if(d>fd){fd=d;far=p}});
-  S.forEach(q=>{el(g,'circle',{cx:q[0],cy:q[1],r:fd,fill:C.gold,'fill-opacity':.08,stroke:C.gold,'stroke-width':.004,'stroke-dasharray':'.015 .012'});star8(g,q[0],q[1],.025,C.gold,C.ink)});
+  S.forEach(q=>{el(g,'circle',{cx:q[0],cy:q[1],r:fd,fill:C.gold,'fill-opacity':.08,stroke:C.gold,'stroke-width':.004,'stroke-dasharray':'.015 .012'});star8(g,q[0],q[1],.025,C.gold,C.ink)});S.forEach((q,i)=>txt(g,q[0]*1.13,q[1]*1.13+.02,ABJAD[i],{fill:C.lapis,'font-size':.06}));
   el(g,'circle',{cx:far[0],cy:far[1],r:.03,fill:C.verm});
   cap(id,`${k} measured points (stars) on a cycle. Every state lies within the dashed radius of some measurement; the vermilion point is the farthest. This radius is the first term of the exact loss.`);k=k>=12?4:k+2;}
  $(id+'-btn').onclick=draw;draw();
@@ -398,11 +402,11 @@ run(()=>{const id='rational-periodic-sums',s=$('ill-'+id);frame(s,C.gold);const 
 
 // MZ: sketch, three disjoint closed loops in a ball, turning
 run(()=>{const id='positive-multipliers',s=$('ill-'+id);rays(s,C.gold);const g=el(s,'g',{});let th=.4;
- const loops=[[[0,.45,0],[1,0,0],[0,0,1],.28],[[-.38,-.25,.05],[0,1,0],[.6,0,.8],.22],[[.4,-.22,-.05],[.8,.2,.55],[0,1,0],.2]];
- function draw(){g.innerHTML='';el(g,'circle',{r:.85,fill:C.cream,'fill-opacity':.5,stroke:C.ink,'stroke-width':.006});el(g,'ellipse',{rx:.85,ry:.22,fill:'none',stroke:C.line,'stroke-width':.005,'stroke-dasharray':'.02 .015'});
+ const loops=[[[.05,.05,0],[.95,.25,0],[0,.35,.94],.42],[[-.48,-.42,.1],[.3,.9,.3],[.8,-.1,-.6],.2],[[.5,.38,-.1],[.2,.6,-.77],[.9,-.4,.1],.17]];
+ function draw(){g.innerHTML='';el(g,'circle',{r:.85,fill:C.lapis,'fill-opacity':.06,stroke:C.ink,'stroke-width':.006});el(g,'ellipse',{rx:.85,ry:.22,fill:'none',stroke:C.line,'stroke-width':.005,'stroke-dasharray':'.02 .015'});
   const rot=([x,y,z])=>{const c=Math.cos(th),sn=Math.sin(th);const x2=c*x+sn*z,z2=-sn*x+c*z;const ct=Math.cos(.35),st=Math.sin(.35);return[x2,ct*y-st*z2]};
   loops.forEach(([o,u,v,r],k)=>{const P=[];for(let i=0;i<=120;i++){const t=2*Math.PI*i/120,q=[0,1,2].map(j=>o[j]+r*(Math.cos(t)*u[j]+Math.sin(t)*v[j]));P.push(rot(q))}
-   path(g,P,{stroke:[C.verm,C.lapis,C.gold][k],'stroke-width':.014})});
+   path(g,P,{stroke:[C.verm,C.lapis,C.gold][k],'stroke-width':.014});[0,40,80].forEach(i=>star8(g,P[i][0],P[i][1],.022,C.paper,C.ink));txt(g,P[20][0]*1.25,P[20][1]*1.25,ABJAD[k],{fill:[C.verm,C.lapis,C.gold][k],'font-size':.08})});star8(g,0,0,.02,C.gold,C.ink);
   cap(id,'Three separate closed loops inside a ball: the places where the polynomial is zero. Near them, proofs by sums of squares need large helpers.');th+=.6;}
  $(id+'-btn').onclick=draw;draw();
 });
