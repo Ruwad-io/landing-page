@@ -89,7 +89,7 @@
    "alt": "Eight rooks on a patterned board, one in each row and column.",
    "plain_title": "Building every rook placement takes an exponential machine",
    "btn": "Another placement",
-   "doi": "10.5281/zenodo.25446063"
+   "doi": "10.5281/zenodo.25506886"
   },
   {
    "repo": "paper-minkowski-summands",
@@ -232,7 +232,7 @@
    "alt": "Sketch of a motion that circles inside a triangle without ever crossing its walls; dashed lines show the distances to the walls.",
    "plain_title": "When a motion can be rewritten as chemistry",
    "sketch": true,
-   "doi": "10.5281/zenodo.25446109"
+   "doi": "10.5281/zenodo.25508665"
   },
   {
    "repo": "paper-effective-bautin",
@@ -253,14 +253,14 @@
    "slug": "automatic-isolating-blocks",
    "theme": "chemistry",
    "short": "Isolating blocks",
-   "blurb": "The faces of an isolating block are computed by linear programs over Bernstein coefficients; a Lefschetz criterion turns a loop of blocks into a periodic orbit. Lorenz at r = 18: four polynomial faces and three slices, against 3,200 slices before; van der Pol amplitude at most 2.0598 for every μ in [1, 10].",
+   "blurb": "The faces of an isolating block are computed by linear programs over Bernstein coefficients; a Lefschetz criterion turns a loop of isolating segments into a periodic orbit. Lorenz at r = 18: four polynomial faces (degrees 3, 3, 4, 4) and three planar slices; two blocks that move with r extend the orbit to every r in [17.5, 19.5].",
    "ar": "مدار",
    "plain_title": "A hidden loop in the Lorenz weather model, boxed in by a computer",
-   "plain": "The Lorenz model is a toy weather forecast with three numbers, famous for chaos. At one setting it also hides a loop: a motion that repeats forever. The loop is unstable, so any simulation drifts away from it and proves nothing. We build a box around it from four curved walls and three cuts, and prove that the flow crosses each wall the right way, which forces a loop inside. The computer finds each wall by itself, and every check uses exact fractions. The previous proof needed 3,200 cuts.",
+   "plain": "The Lorenz model is a toy weather forecast with three numbers, famous for chaos. At one setting it also hides a loop: a motion that repeats forever. The loop is unstable, so any simulation drifts away from it and proves nothing. We build a box around it from four curved walls and three cuts, and prove that the flow crosses each wall the right way, which forces a loop inside. The computer finds each wall by itself, and every check uses exact fractions. Two boxes that move with the setting extend the proof to a whole range of settings, from 17.5 to 19.5.",
    "why": "proving that a motion repeats becomes a task a computer can carry out on its own, and check exactly.",
    "alt": "Side view of the Lorenz system: a gold band around a closed loop, three short vermilion cuts across it, a star at the resting point the loop winds around, and thin paths started near the loop that drift away.",
    "btn": "Trace the loop",
-   "doi": "10.5281/zenodo.25459461"
+   "doi": "10.5281/zenodo.25508167"
   },
   {
    "repo": "paper-three-reaction-cycles",
@@ -313,14 +313,14 @@
    "theme": "chaos",
    "short": "Relativistic chaos",
    "dark": true,
-   "blurb": "Computer-assisted proofs, at explicit parameters, of chaos in the Bianchi IX cosmology of Hořava–Lifshitz gravity (every admissible sequence of a graph on four sets) and for a charged particle around a Schwarzschild black hole in Wald's magnetic field (topological entropy at least (log 2)/9), by covering relations checked with the CAPD library.",
+   "blurb": "Computer-assisted proofs, at explicit parameters, of positive topological entropy in the Bianchi IX cosmology of Hořava–Lifshitz gravity (loops of 2 and 28 returns, freely concatenated) and for a charged particle around a Schwarzschild black hole in Wald's magnetic field (entropy above 0.19321 per return, from a fixed point and a loop of nine returns), by covering relations checked with the CAPD library.",
    "ar": "ثقب",
    "plain_title": "Chaos near a black hole, now proved",
    "plain": "A charged particle circles a black hole that sits in a magnetic field. Simulations suggested its path is chaotic, but simulations can mislead. We prove it at explicit values: the particle can follow any pattern of two kinds of swings, so its long-term future cannot be predicted. The same method proves chaos in a model of the early universe from a modified theory of gravity, Hořava–Lifshitz gravity.",
    "why": "chaos in gravity was mostly seen in simulations; here it becomes a theorem with explicit numbers, checked by rigorous computation in about a minute.",
    "alt": "Side view of a black hole as a dark disc on a night-blue ground, faint vertical lines of a magnetic field, and the tangled path of a charged particle swinging around it.",
    "btn": "Release the particle",
-   "doi": "10.5281/zenodo.25459508"
+   "doi": "10.5281/zenodo.25508676"
   },
   {
    "repo": "paper-lorenz-dimension-entropy",
