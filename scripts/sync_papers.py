@@ -3,7 +3,7 @@
 Usage: python3 scripts/sync_papers.py --src DIR
 DIR holds one checkout per paper, named as the repository (paper-xxx) or
 without the "paper-" prefix. For each paper listed in content/papers.json it
-looks in paper/ and then at the repository root. It reads the title from main.tex, the page count from main.pdf and the date of
+looks in paper/ and then at the repository root. It reads the title from main.tex (or from a "title" key in content/papers.json, for papers whose title block is unusual), the page count from main.pdf and the date of
 the last commit, copies main.pdf to public/papers/<slug>.pdf, renders its first
 page to public/papers/<slug>.png, and writes content/papers.lock.json.
 A checkout with a main.pdf that is not in content/papers.json is added at the
@@ -109,11 +109,11 @@ def main():
         shutil.copyfile(pdf, out_dir / f"{p['slug']}.pdf")
         subprocess.run(["pdftoppm", "-png", "-f", "1", "-l", "1", "-singlefile", "-scale-to-x", "640", "-scale-to-y", "-1",
                         str(pdf), str(out_dir / p["slug"])], check=True)
-        lock[p["slug"]] = dict(title=title(pdf.with_suffix(".tex").read_text()), pages=pages,
+        lock[p["slug"]] = dict(title=p.get("title") or title(pdf.with_suffix(".tex").read_text()), pages=pages,
                                updated=f"{dd} {MONTHS[m - 1]} {y}", iso=f"{y:04d}-{m:02d}-{dd:02d}", commit=commit)
         print(f"{p['slug']}: {pages} pp, {lock[p['slug']]['updated']}, {lock[p['slug']]['title']}")
     for f in out_dir.iterdir():  # drop the files of a paper that is gone
-        if f.stem not in lock and f.name != "lock.json":
+        if f.is_file() and f.stem not in lock and f.name != "lock.json":
             f.unlink()
     (ROOT / "content/papers.lock.json").write_text(json.dumps(lock, indent=1, ensure_ascii=False) + "\n")
 
