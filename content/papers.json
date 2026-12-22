@@ -24,7 +24,12 @@
   "chaos": {
    "name": "Chaos, proved by computer",
    "ar": "فوضى",
-   "lede": "Systems that look chaotic in simulations. Here a computer proof, checked by two independent programs, shows the chaos is really there."
+   "lede": "Systems that look chaotic in simulations. Here a computer-assisted proof, with every check done in rigorous arithmetic, shows the chaos is really there."
+  },
+  "proofs": {
+   "name": "Averages and certificates",
+   "ar": "برهان",
+   "lede": "What a finite computation can prove: long-run averages, sums along cycles, and certificates that a polynomial never goes negative. And how large such a proof must be."
   }
  },
  "papers": [
@@ -98,7 +103,8 @@
    "alt": "Two polygons and their Minkowski sum, the shape obtained by adding every point of one to every point of the other.",
    "plain_title": "What a network for the assignment problem has to hide",
    "btn": "Another shape",
-   "doi": "10.5281/zenodo.25459468"
+   "doi": "10.5281/zenodo.25459468",
+   "status": "Merged into “The price of subtraction for the assignment problem”, below. Please cite the merged paper."
   },
   {
    "repo": "paper-monotone-real-sat",
@@ -126,7 +132,23 @@
    "why": "it tells which part of the speed-up from subtraction comes from big numbers, and where current proof methods stop.",
    "alt": "A four-by-four table of values with the best assignment in gold, above a scale of sizes marked 2n and 3n.",
    "btn": "New weights",
-   "doi": "10.5281/zenodo.25435963"
+   "doi": "10.5281/zenodo.25435963",
+   "status": "Merged into “The price of subtraction for the assignment problem”, below. Please cite the merged paper."
+  },
+  {
+   "repo": "paper-price-of-subtraction",
+   "slug": "price-of-subtraction",
+   "theme": "computation",
+   "short": "Price of subtraction",
+   "blurb": "For the assignment problem, polynomial-size (max,+,−) circuits exact on 0/1 inputs exist iff the formal degree reaches 2n − n<sup>1−o(1)</sup>; on all real inputs they need degree 3n − n<sup>1−o(1)</sup> (checked in Lean 4). Every such circuit writes f = f<sub>R</sub> − f<sub>Q</sub>, and the subtrahend Q must be complex, while for spanning trees a simple subtrahend works. Merges two earlier papers.",
+   "ar": "طرح",
+   "plain_title": "What subtraction costs a neural network",
+   "plain": "Five workers, five jobs, a value for each pairing: which assignment gives the best total? Simple neural networks that add and take the larger number need a huge number of steps for this (Hertrich and Stargalla). A recent preprint claims that subtraction makes small networks possible. We measure the price. The numbers inside must reach about twice the number of workers on yes/no inputs, and three times on all inputs; below that, the network is huge again. And the part being subtracted must itself be very complex. For the best road network linking towns, a simple subtracted part is enough.",
+   "why": "it shows what any small network for this classic problem has to pay, and where current proof methods stop. The main threshold is checked in the proof assistant Lean.",
+   "alt": "A five-by-five table of values, the best assignment marked in gold, one cell in each row and each column.",
+   "btn": "New values",
+   "doi": "10.5281/zenodo.25506431",
+   "title": "The price of subtraction for the assignment problem: degree thresholds, Minkowski subtrahends, and a dichotomy with spanning trees"
   },
   {
    "repo": "paper-analog-sat-trap",
@@ -241,6 +263,37 @@
    "doi": "10.5281/zenodo.25459461"
   },
   {
+   "repo": "paper-three-reaction-cycles",
+   "slug": "three-reaction-cycles",
+   "theme": "chemistry",
+   "short": "Three-reaction oscillators",
+   "blurb": "For every planar three-reaction network with at most bimolecular reactants that admits a nondegenerate Hopf bifurcation, the ratio of the first two rates ranges over one bounded open interval of oscillation, with a unique, hyperbolic, attracting cycle; we give the endpoints and the behaviour at each. The networks that fail the test have no cycle, as proved earlier in a public, unrefereed repository (October 2026); our proof is independent.",
+   "ar": "ساعة",
+   "plain_title": "Exactly when three reactions make a chemical clock",
+   "plain": "Two substances, X and Y, and three reactions: two X make four X and one Y; X meets Y and the X disappears; Y turns back into X. Call λ the speed of the second reaction divided by the speed of the first. The amounts rise and fall forever, like a clock, exactly when λ is between 1 and 3. There is then one rhythm, and the mixture settles into it. At 3 the rhythm shrinks to a standstill; near 1 it grows without limit. The same holds for every network of this kind, with its own window of speeds.",
+   "why": "chemical clocks drive rhythms in living cells. This tells exactly which small networks can tick, and at which speeds. The answer “no clock” for the networks outside the window was found first, in October 2026, in a public AI-generated proof.",
+   "alt": "Four nested closed loops in the plane of the two amounts, one for each ratio of speeds, and a path that spirals out onto one of them.",
+   "btn": "Start the reaction",
+   "doi": "10.5281/zenodo.25506518",
+   "title": "Global classification of limit cycles in planar three-reaction quadratic mass-action systems"
+  },
+  {
+   "repo": "paper-six-limit-cycles-cubic",
+   "slug": "six-limit-cycles-cubic",
+   "theme": "chemistry",
+   "short": "Six limit cycles",
+   "blurb": "In explicit coefficient boxes around a rational planar cubic field, every field has at most six limit cycles in the whole plane, counted with multiplicity, and any small multiset of up to six section coordinates is realized with no other cycle. The unperturbed radial family has a unique fold between 1.96443 and 1.96446 × 10<sup>−19</sup>. The 39 computer checks are listed and replayable.",
+   "ar": "دورة",
+   "plain_title": "Six loops, and never a seventh",
+   "plain": "A limit cycle is a closed loop that a moving point keeps following, like the beat of a heart. Hilbert asked in 1900 how many such loops a plane system written with polynomials can have; this is still open. We take a small, explicit box of systems of degree three and prove that each has at most six loops in the whole plane. Six is reached, and you can choose where the loops sit: any choice of up to six small positions is made by some system of the box, with no other loop anywhere.",
+   "why": "exact counts of loops in the whole plane are rare. This is a full count for a whole box of systems, not for every system of degree three, with each computer check listed so anyone can replay it.",
+   "alt": "Sketch: six nested closed loops around a central point, attracting loops in gold and repelling loops dashed in vermilion.",
+   "btn": "Choose positions",
+   "sketch": true,
+   "doi": "10.5281/zenodo.25508546",
+   "title": "Six limit cycles in a box of planar cubic vector fields: a global bound, prescribed multiplicities and a nominal fold"
+  },
+  {
    "repo": "paper-learning-cycles",
    "slug": "learning-cycles",
    "theme": "chaos",
@@ -268,6 +321,115 @@
    "alt": "Side view of a black hole as a dark disc on a night-blue ground, faint vertical lines of a magnetic field, and the tangled path of a charged particle swinging around it.",
    "btn": "Release the particle",
    "doi": "10.5281/zenodo.25459508"
+  },
+  {
+   "repo": "paper-lorenz-dimension-entropy",
+   "slug": "lorenz-dimension-entropy",
+   "theme": "chaos",
+   "short": "Lorenz in flow time",
+   "dark": true,
+   "blurb": "One computer-assisted horseshoe for the classical Lorenz flow gives a localized subset of the attractor with positive Hausdorff measure in dimension 2 + s, s > 10/269, and topological entropy above 0.57696 per unit of time. The dimension bound is weaker than bounds announced in December 2026, but it is attained on an explicit subset. At r = 18, transient chaos with entropy above 0.296197 per unit time.",
+   "ar": "فراشة",
+   "plain_title": "The Lorenz butterfly is chaotic by the clock",
+   "plain": "The Lorenz equations are a tiny model of air rising and falling, and the classic picture of chaos: a butterfly. From one region that the flow stretches and folds twice onto itself, we prove two numbers. The number of different behaviours you can tell apart grows at least like e to the power 0.577 per unit of time, measured on the real clock, not per lap. And part of the butterfly is thicker than any surface: its dimension is above 2.037. Two public solutions from December 2026 give larger dimensions, 2.0565 and 2.0605.",
+   "why": "these are guaranteed floors, not estimates from simulations. Earlier rigorous entropy bounds counted laps, not time.",
+   "alt": "The Lorenz butterfly on a night-blue ground: a path that winds around two eyes, switching sides irregularly.",
+   "btn": "Run the flow",
+   "doi": "10.5281/zenodo.25506574",
+   "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow"
+  },
+  {
+   "repo": "paper-yang-mills-chaos",
+   "slug": "yang-mills-chaos",
+   "theme": "chaos",
+   "short": "Yang–Mills chaos",
+   "blurb": "For every energy E and coupling g ≠ 0, homogeneous classical SU(2) Yang–Mills mechanics has a compact invariant set with topological entropy at least 0.060185 (2g²E)<sup>1/4</sup>. Nine covering relations are certified by two independent programs, CAPD and dynacert; the bound holds for the record of the electric energy in one direction.",
+   "ar": "حقل",
+   "plain_title": "The simplest Yang–Mills motion is chaotic, with a number",
+   "plain": "Yang–Mills theory describes the force that holds atomic nuclei together. Its simplest classical version is a ball rolling in a valley shaped like a cross, with height x²y². Simulations have long shown that the ball moves chaotically. We prove it, with a number: at every energy, the count of different motions you can tell apart grows at least like e to the power 0.06 per unit of time (at a standard scale). Two independent programs check every step.",
+   "why": "it turns a numerical observation, decades old, into a theorem with an explicit constant.",
+   "alt": "A cross-shaped valley bounded by four gold curves, and the long path of a ball that bounces in the centre and dives into the arms.",
+   "btn": "Roll the ball",
+   "doi": "10.5281/zenodo.25508213",
+   "title": "A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics"
+  },
+  {
+   "repo": "paper-multiplicative-weights-chaos",
+   "slug": "multiplicative-weights-chaos",
+   "theme": "chaos",
+   "short": "Chaotic learning",
+   "blurb": "For multiplicative weights in every strict 2 × 2 anti-coordination game, the profiles that reach neither pure equilibrium form an increasing curve. For an explicit box of costs and unequal rates, the curve contains a set conjugate to a shift of entropy log ρ, ρ<sup>4</sup> = ρ<sup>3</sup> + 1, of dimension below 1/2; one threshold observation keeps all its entropy.",
+   "ar": "تعلم",
+   "plain_title": "Two drivers who learn, and a line of chaos",
+   "plain": "Two drivers choose each morning between two roads, and each prefers the road the other avoids. Each adjusts with a common learning rule: a road that was slow becomes a little less likely tomorrow. Almost every start ends with one driver on each road. The starts that end in neither way form a single line, and on that line the learning can be chaotic, like a random sequence of symbols. A tiny blur of the start turns the outcome into a fair coin toss.",
+   "why": "this learning rule runs inside many algorithms, from online advertising to machine learning. Even two players with two choices can learn chaotically.",
+   "alt": "A square of starting habits split into two coloured regions by one thin rising line.",
+   "btn": "Zoom in",
+   "doi": "10.5281/zenodo.25507443",
+   "title": "Chaos on a basin boundary in exponential multiplicative weights"
+  },
+  {
+   "repo": "paper-local-covers-time-averages",
+   "slug": "local-covers-time-averages",
+   "theme": "proofs",
+   "short": "Local covers",
+   "blurb": "The optimal logarithmic cost per unit of radius reduction for covering images of small balls, on a bounded closed convex subset of a Hilbert space, is given by maximal exterior volume growth. A common graph with O(h<sup>−s</sup>) vertices then bounds time averages from below and yields periodic witnesses; for a periodic Allen–Cahn equation the optimal local exponent is five at zero forcing.",
+   "ar": "غطاء",
+   "plain_title": "How many checks a computer needs to bound an average",
+   "plain": "Stir a drop of ink once: a tiny ball becomes a long thin ribbon. How many smaller balls do you need to cover the ribbon? We compute the best possible cost of this game from how fast the stirring stretches in each number of directions, even in infinite dimension, as in the equations of physics. From such covers we build one finite graph whose loops give a guaranteed floor for the long-run average of any measured quantity.",
+   "why": "a computer can only check finitely many things. This says how many checks such a proof must contain, and when a small graph is enough.",
+   "alt": "Sketch: a small disc, its image stretched into a curved ribbon, and the ribbon covered by small gold circles.",
+   "btn": "Stretch again",
+   "sketch": true,
+   "doi": "10.5281/zenodo.25507065",
+   "title": "The optimal exponent of uniform local covers and finite certificates for time averages"
+  },
+  {
+   "repo": "paper-invariant-averages-minimax",
+   "slug": "invariant-averages-minimax",
+   "theme": "proofs",
+   "short": "Averages from samples",
+   "blurb": "For a known system observed through noisy point values of an unknown Lipschitz observable, the worst loss of a certified lower bound on the minimum invariant average is an explicit transport quantity. On a cyclic section with arbitrary transverse dynamics, the adaptive minimax loss is exactly the covering radius plus twice the noise plus a phase penalty plus a transverse penalty, which vanishes beyond the least slope of a Lipschitz Lyapunov function.",
+   "ar": "متوسط",
+   "plain_title": "What you lose by measuring only a few points",
+   "plain": "A machine runs a known cycle, but you can measure a quantity only at a few points, with a small error, like a thermometer accurate to a tenth of a degree. You want a guaranteed floor for the long-run average. We find the exact loss: how far any state can be from a measured one, plus twice the error, plus two terms for timing and for motion away from the cycle.",
+   "why": "in practice we always measure a few points with noise. This says how many measurements, and how precise, a certified average needs.",
+   "alt": "Sketch: a closed loop with a few measured points as stars, a circle around each, and in vermilion the point of the loop farthest from every measurement.",
+   "btn": "Add a point",
+   "sketch": true,
+   "doi": "10.5281/zenodo.25507134",
+   "title": "Information and proof for invariant averages: an exact minimax law with coupled transverse dynamics"
+  },
+  {
+   "repo": "paper-rational-periodic-sums",
+   "slug": "rational-periodic-sums",
+   "theme": "proofs",
+   "short": "Rational periodic sums",
+   "blurb": "For T(x) = μx(1−x) with rational μ > 4 and a rational polynomial on a finite product of the repeller, an explicit polynomial test gives a dichotomy: either every period sum is the period times the value at zero, or the proportion of rational sums among points of period N decays exponentially, and the scaled sums equidistribute modulo one.",
+   "ar": "غبار",
+   "plain_title": "Sums along chaotic cycles almost never land on a fraction",
+   "plain": "Take the rule “multiply x by 5 and by 1 − x”. Most starting points between 0 and 1 soon jump out; those that stay forever form a thin dust, and some of them come back after a few steps. Add up a quantity along such a cycle. Is the total a fraction? A finite test splits every case in two: either the answer is trivially yes for every cycle, or fractions become exponentially rare as the cycles get longer.",
+   "why": "sums along cycles are how mathematicians and physicists describe chaotic systems. Apart from one exception that the test detects, these sums almost never land on a fraction.",
+   "alt": "The parabola of the rule over the unit square, a periodic cycle drawn as a staircase between the parabola and the diagonal, and below, the dust of points that never escape.",
+   "btn": "Another cycle",
+   "doi": "10.5281/zenodo.25507170",
+   "title": "Rational periodic sums on products of quadratic repellers"
+  },
+  {
+   "repo": "paper-positive-multipliers",
+   "slug": "positive-multipliers",
+   "theme": "proofs",
+   "short": "Positive multipliers",
+   "blurb": "For polynomials with a compact smooth real zero set, zero differential and positive transverse Hessian there, the strictly positive multipliers that work for the whole contact class are characterized algebraically. In a fixed ball of ℝ<sup>3</sup>, rational examples whose zeros are three disjoint closed curves have least multiplier degree exactly 2k for every k ≥ 1.",
+   "ar": "مربعات",
+   "plain_title": "When proofs by sums of squares need big helpers",
+   "plain": "A polynomial that never goes negative can often be proved so by writing it, after multiplying by a positive helper, as a sum of squares: 2x² − 2x + 1 equals x² + (x − 1)², so it is never negative. It gets hard when the polynomial touches zero along a whole curve. We say exactly which helpers work in that case. Then, in a ball, we give examples whose zeros are three separate loops, where the smallest helper needs degree 2k, for every k: no fixed size is enough.",
+   "why": "sums of squares are how computers prove inequalities in optimisation, control and robotics. This says when such proofs need large helpers, and how large.",
+   "alt": "Sketch: a ball seen in perspective, with three separate closed loops inside it.",
+   "btn": "Turn the ball",
+   "sketch": true,
+   "doi": "10.5281/zenodo.25508430",
+   "title": "Positive multipliers for sums of squares at smooth nonisolated zeros"
   }
  ],
  "notes": []
