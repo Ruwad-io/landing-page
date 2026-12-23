@@ -1,23 +1,22 @@
-/* Research page: search, topic and computer-assisted filters over the list. Without this script the full list still works. */
+/* Research page: search and filters (one topic, or the computer-assisted papers) over the list. Without this script the full list still works. */
 {
 const $=id=>document.getElementById(id),fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const list=$('plist'),lines=[...list.querySelectorAll('details.pl')],secs=[...list.querySelectorAll('section.cat')],chips=[...$('chips').children];
 const text=new Map(lines.map(l=>[l,fold(l.textContent+' '+l.closest('section').querySelector('h2').textContent)]));
-let topic='',computer=false;
+let topic='';
 function apply(){
- const words=fold($('q').value).split(/\s+/).filter(Boolean),hit=l=>(!computer||'computer' in l.dataset)&&words.every(w=>text.get(l).includes(w));
- let shown=0;const count={'':0};
- secs.forEach(s=>{const ls=lines.filter(l=>s.contains(l)),n=ls.filter(hit).length;count[s.id]=n;count['']+=n;
-  s.hidden=!n||(topic&&s.id!==topic);if(!s.hidden)shown+=n;
-  ls.forEach(l=>l.hidden=!hit(l));s.querySelector('h2 span').textContent=n});
+ const words=fold($('q').value).split(/\s+/).filter(Boolean),hit=l=>words.every(w=>text.get(l).includes(w)),on=l=>hit(l)&&(topic!=='computer'||'computer' in l.dataset);
+ let shown=0;const count={'':0,computer:lines.filter(l=>'computer' in l.dataset&&hit(l)).length};
+ secs.forEach(s=>{const ls=lines.filter(l=>s.contains(l)),n=ls.filter(on).length,all=ls.filter(hit).length;count[s.id]=all;count['']+=all;
+  s.hidden=!n||(topic&&topic!=='computer'&&s.id!==topic);if(!s.hidden)shown+=n;
+  ls.forEach(l=>l.hidden=!on(l));s.querySelector('h2 span').textContent=n});
  for(const col of list.querySelectorAll(':scope>div'))col.hidden=[...col.children].every(s=>s.hidden);
  list.classList.toggle('one',[...list.querySelectorAll(':scope>div')].some(c=>c.hidden));
  chips.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.t===topic);b.querySelector('i').textContent=count[b.dataset.t]});
- $('ca').setAttribute('aria-pressed',computer);$('count').textContent=shown+(shown===1?' paper':' papers');$('none').hidden=shown>0;
+ $('count').textContent=shown+(shown===1?' paper':' papers');$('none').hidden=shown>0;
 }
-function reset(){topic='';computer=false;$('q').value='';apply()}
+function reset(){topic='';$('q').value='';apply()}
 $('q').addEventListener('input',apply);
-$('ca').addEventListener('click',()=>{computer=!computer;apply()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){topic=b.dataset.t;apply()}});
 $('reset').addEventListener('click',()=>{reset();$('q').focus()});
 // One line open at a time; the line just clicked stays where it is on the screen.
