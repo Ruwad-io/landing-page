@@ -3,6 +3,7 @@
  "themes": {
   "computation": {
    "name": "Limits of computation",
+   "chip": "Computation",
    "ar": "حساب",
    "lede": "How many steps a simple machine needs. These papers prove that some classic problems force exponentially large circuits or networks."
   },
@@ -13,21 +14,25 @@
   },
   "networks": {
    "name": "Networks and magnets",
+   "chip": "Networks",
    "ar": "شبكة",
    "lede": "Graphs and spin systems: parties, rivalries and magnets, and the numbers that make them easy or hard."
   },
   "chemistry": {
    "name": "Chemistry and oscillations",
+   "chip": "Oscillations",
    "ar": "كيمياء",
    "lede": "Flows in the plane and reaction networks: when a system can tick like a clock, and how many ways it can."
   },
   "chaos": {
    "name": "Chaos, proved by computer",
+   "chip": "Chaos",
    "ar": "فوضى",
    "lede": "Systems that look chaotic in simulations. Here a computer-assisted proof, with every check done in rigorous arithmetic, shows the chaos is really there."
   },
   "proofs": {
    "name": "Averages and certificates",
+   "chip": "Averages",
    "ar": "برهان",
    "lede": "What a finite computation can prove: long-run averages, sums along cycles, and certificates that a polynomial never goes negative. And how large such a proof must be."
   }

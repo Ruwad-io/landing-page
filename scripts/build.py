@@ -238,8 +238,10 @@ def research():
     secs = [f'<section class="cat" id="{t}"><h2 class="h3">{th["name"]}<span class="ui mute">{len(xs)}</span></h2>' + "".join(map(paper_line, xs)) + "</section>"
             for t, th, xs in groups]
     chips = f'<button type="button" data-t="" aria-pressed="true">All<i>{total}</i></button>' + "".join(
-        f'<button type="button" data-t="{t}" aria-pressed="false">{th["name"]}<i>{len(xs)}</i></button>' for t, th, xs in groups)
-    arts = f"""<div class="lbar ui" id="lbar" hidden><div class="w"><input id="q" type="search" placeholder="Search the papers" aria-label="Search the papers"><button type="button" id="ca" aria-pressed="false">Computer-assisted</button><span class="mute" id="count" role="status">{total} papers</span><div class="chips" id="chips" role="group" aria-label="Topic">{chips}</div></div></div>
+        f'<button type="button" data-t="{t}" aria-pressed="false">{th.get("chip", th["name"])}<i>{len(xs)}</i></button>' for t, th, xs in groups)
+    ca = sum(bool(LINES.get(x["slug"], {}).get("computer")) for g in groups for x in g[2])
+    chips += f'<button type="button" data-t="computer" aria-pressed="false">Computer-assisted<i>{ca}</i></button>'
+    arts = f"""<div class="lbar ui" id="lbar" hidden><div class="w"><input id="q" type="search" placeholder="Search" aria-label="Search the papers"><div class="chips" id="chips" role="group" aria-label="Filter the papers">{chips}</div><span class="vh" id="count" role="status">{total} papers</span></div></div>
 <div class="w plist" id="plist"><div>{"".join(secs[:left])}</div><div>{"".join(secs[left:])}</div><p id="none" hidden>No paper matches. <button type="button" class="ui" id="reset">Clear the filters</button></p></div>"""
     body = inner_hero(p, "What can be computed, and how much work it takes.", "بحث", "Research",
                       "Published papers by Sameh Mohamed, each with a DOI and its code, shared before peer review. Some were written with the help of AI systems, and their first page says so.", "short")
