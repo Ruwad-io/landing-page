@@ -226,6 +226,20 @@
    "doi": "10.5281/zenodo.25544940"
   },
   {
+   "repo": "paper-inverter-network-basins",
+   "slug": "inverter-network-basins",
+   "theme": "networks",
+   "short": "Inverter networks",
+   "blurb": "For droop-controlled grid-forming inverters on lossy lines of any topology, with fixed voltages, a synchronous state whose coupling angles are at most α &lt; π/2 attracts every state whose angle spread, corrected by the filtered frequencies, is below π − 2α, under one condition that each inverter checks alone. The spread can only shrink. Extensions cover voltage dynamics, fault clearing times and current limiters, with certificates for standard test networks of up to 13,634 buses.",
+   "ar": "تزامن",
+   "plain_title": "Will the power grid fall back into step?",
+   "plain": "Solar and wind plants feed the grid through electronic converters, called inverters, which must all turn together. After a short circuit they drift apart for a moment. We prove that they return to step if they have not drifted too far, and we say how far is too far. For example, if the largest angle across a line is 30 degrees, every start with a gap below 120 degrees returns to step, whether the network has ten nodes or ten thousand. The only other condition is one that each inverter can check alone.",
+   "why": "grids with few large rotating machines need guarantees, not only simulations. The model is simplified, and it has not been compared with measurements.",
+   "alt": "A network of 39 dots and ten stars, each with a needle. Pale needles point in many directions, dark needles all point up. Below, a curve falls from 96 degrees to almost zero.",
+   "btn": "New start",
+   "doi": "10.5281/zenodo.25577969"
+  },
+  {
    "repo": "paper-kinetic-representations",
    "slug": "kinetic-representations",
    "theme": "chemistry",
