@@ -248,8 +248,7 @@ def research():
     body += f"""{BAND}{arts}<section class="w line" style="padding-bottom:96px"><div class="row c57" style="padding:96px 0 24px">
 <h2 class="h2" style="font-size:44px">What we work on</h2>
 <div class="prose"><p>Most of our questions are simple to state: how much work does a problem really need? We look for lower bounds, proofs that no circuit or algorithm of a certain kind can do better, and for hard cases where solvers get stuck. Sometimes the same tools reach a question from graphs, spin systems or dynamical systems, and we follow it.</p>
-<p>This work comes before the tools. Knowing where a problem is hard tells us where to stop looking for a shortcut, and where an approximate answer, or a person in the loop, is the honest design.</p>
-<p class="mute">The proofs are written in full, and each paper states what it leaves open. None has been reviewed by a referee yet. Some were written with the help of AI systems, and their first page says so. Each link opens the latest version.</p></div></div></section>{BAND}<script src="/research-figures.js" defer></script><script src="/research-list.js" defer></script>"""
+<p>This work comes before the tools. Knowing where a problem is hard tells us where to stop looking for a shortcut, and where an approximate answer, or a person in the loop, is the honest design.</p></div></div></section>{BAND}<script src="/research-figures.js" defer></script><script src="/research-list.js" defer></script>"""
     return p, head("Research — Ruwad", "Working papers in theoretical computer science and mathematics: lower bounds for circuits, hard cases for satisfiability, graphs and dynamical systems. Each PDF is the latest version.", p) + body + footer()
 
 
