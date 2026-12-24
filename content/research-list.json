@@ -30,5 +30,6 @@
  "minkowski-summands": {"merged_into": "price-of-subtraction"},
  "bounded-coefficients": {"merged_into": "price-of-subtraction"},
  "three-state-max-plus": {"result": "undecidable with 3 states (was 553)"},
- "one-layer-attention-safety": {"result": "decidable with 1 head, not with 2"}
+ "one-layer-attention-safety": {"result": "decidable with 1 head, not with 2"},
+ "henon-branched-tree": {"result": "≥ 5 forks for a natural family of measures", "computer": true}
 }

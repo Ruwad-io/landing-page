@@ -417,6 +417,21 @@
    "doi": "10.5281/zenodo.25541735"
   },
   {
+   "repo": "paper-henon-branched-tree",
+   "slug": "henon-branched-tree",
+   "title": "A branched tree model for the classical Hénon map",
+   "theme": "chaos",
+   "short": "Hénon tree",
+   "blurb": "At the classical parameters a = 1.4, b = 0.3, the one-dimensional model of the Hénon map given by an ergodic measure can be taken to be a dendrite with a branch point for every ergodic measure of entropy above ½ log 2, and with at least five for a natural family of measures. For b = 0.3 and some a within 10⁻¹⁰⁰ of 1.4 it has infinitely many. The proofs are computer-assisted; the topological part of the last step is checked in Lean. Preprint, not peer reviewed.",
+   "ar": "غصن",
+   "plain_title": "Behind Hénon’s famous curve, a tree with forks",
+   "plain": "Take a point (x, y) and apply the same rule again and again: go to (1 − 1.4x² + y, 0.3x). In 1976 Michel Hénon saw the points draw a thin, folded curve that never seems to repeat. To simplify the picture, glue together points that have the same future. One might hope that a simple segment remains. We prove that, for suitable choices, it is a tree with forks: at least five for a natural family of measures. For some values closer to 1.4 than 10⁻¹⁰⁰, the tree has infinitely many forks.",
+   "why": "it shows what a one-dimensional picture of this map can look like, and what it cannot see. Whether Hénon’s picture is really chaotic remains open.",
+   "alt": "A four-sided region holds the thin folded curve of the Hénon attractor. Stable curves cut it into pieces; three of them, A on the left, C on the right and K at the top, are tinted. Below, a fork with three branches ends at A, C and K.",
+   "btn": "Trace further back",
+   "doi": "10.5281/zenodo.25602506"
+  },
+  {
    "repo": "paper-local-covers-time-averages",
    "slug": "local-covers-time-averages",
    "theme": "proofs",

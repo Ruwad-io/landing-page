@@ -181,6 +181,13 @@
   "iso": "2026-12-22",
   "commit": "d27de3f"
  },
+ "henon-branched-tree": {
+  "title": "A branched tree model for the classical Hénon map",
+  "pages": 27,
+  "updated": "24 December 2026",
+  "iso": "2026-12-24",
+  "commit": "3c61bfc"
+ },
  "local-covers-time-averages": {
   "title": "The optimal exponent of uniform local covers and finite certificates for time averages",
   "pages": 10,
