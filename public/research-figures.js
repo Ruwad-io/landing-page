@@ -527,4 +527,37 @@ run(()=>{const id='one-layer-attention-safety',s=$('ill-'+id);frame(s,C.gold);
  $(id+'-btn').onclick=draw;draw();
 });
 
+// Henon tree: arcs f^-i(V) of the stable manifold of the fixed point in Henon's quadrilateral (floating point), and one fork
+run(()=>{const id='henon-branched-tree',s=$('ill-'+id);frame(s,C.gold);
+ const A=1.4,B=.3,Q=[[-1.33,.42],[1.32,.133],[1.245,-.14],[-1.06,-.5]],M=600,y0=-.42,dy=.86/M;let T=Array(M+1).fill(.5);
+ const S=y=>{const t=Math.min(M-1e-9,Math.max(0,(y-y0)/dy)),i=Math.floor(t);return T[i]+(t-i)*(T[i+1]-T[i])};
+ for(let k=0;k<80;k++)T=T.map((_,i)=>Math.sqrt(Math.max(0,1+y0+i*dy-S(B*T[i]))/A));
+ const P=x=>A*x*x-1+S(B*x),f=([x,y])=>[1-A*x*x+y,B*x],G=(z,i)=>{if(!i)return z[0]-S(z[1]);for(let k=1;k<i;k++)z=f(z);return z[1]-P(z[0])};
+ const X=x=>.7*x,Y=y=>-.25-1.15*y,edge=(p,q,x)=>p[1]+(q[1]-p[1])*(x-p[0])/(q[0]-p[0]);
+ const top=x=>x<-1.33||x>1.32?-9:edge(Q[0],Q[1],x),bot=x=>x<-1.06?edge(Q[0],Q[3],x):x<1.245?edge(Q[3],Q[2],x):edge(Q[2],Q[1],x);
+ const inK=z=>{if(z[1]<=P(z[0]))return 0;const w=f(f(z));return w[0]<0&&w[1]<P(w[0])};
+ const col={a:'#C9CFDC',c:'#F0DDB0',k:'#E3A78F'},N=330,h=2.65/N,reg=el(s,'g',{'shape-rendering':'crispEdges'}),orb=el(s,'g',{}),arcs=el(s,'g',{});
+ for(let i=0;i<N;i++){const x=-1.33+(i+.5)*h,b=bot(x),t=top(x),p=Math.min(t,P(x));
+  const r=(u,v,c)=>v>u&&el(reg,'rect',{x:X(x-h/2),y:Y(v),width:.7*h*1.08,height:Y(u)-Y(v),fill:c});
+  r(b,p,x<0?col.a:col.c);let u=null;for(let j=0;j<=160;j++){const y=b+(t-b)*j/160;if(inK([x,y])){if(u===null)u=y}else if(u!==null){r(u,y,col.k);u=null}}if(u!==null)r(u,t,col.k);}
+ let z=[.1,.1],d='';for(let i=0;i<4500;i++){z=f(z);if(i>50)d+=`M${X(z[0]).toFixed(4)} ${Y(z[1]).toFixed(4)}h.001`;}
+ el(orb,'path',{d,stroke:C.ink,'stroke-width':.0065,'stroke-linecap':'round',fill:'none'});
+ path(s,Q.concat([Q[0]]).map(([x,y])=>[X(x),Y(y)]),{stroke:C.ink,'stroke-width':.01});
+ function contour(i,a){const n=420,m=210;let d='';const g=[];for(let r=0;r<=m;r++){g.push([]);for(let c=0;c<=n;c++){const x=-1.33+2.65*c/n,b=bot(x),t=top(x);g[r].push([x,b+(t-b)*r/m])}}
+  const v=g.map(r=>r.map(p=>G(p,i)));
+  for(let r=0;r<m;r++)for(let c=0;c<n;c++){const q=[[r,c],[r,c+1],[r+1,c+1],[r+1,c]],e=[];
+   for(let k=0;k<4;k++){const[p,o]=[q[k],q[(k+1)%4]],u=v[p[0]][p[1]],w=v[o[0]][o[1]];if((u>0)!==(w>0)){const t=u/(u-w),F=g[p[0]][p[1]],H=g[o[0]][o[1]];e.push([X(F[0]+t*(H[0]-F[0])),Y(F[1]+t*(H[1]-F[1]))])}}
+   for(let k=0;k+1<e.length;k+=2)d+=`M${e[k].map(t=>t.toFixed(4)).join(' ')}L${e[k+1].map(t=>t.toFixed(4)).join(' ')}`;}
+  el(arcs,'path',Object.assign({d,fill:'none','stroke-linecap':'round'},a));}
+ const lab=(x,y,t,c)=>{el(s,'circle',{cx:x,cy:y,r:.055,fill:C.paper,stroke:c,'stroke-width':.008});txt(s,x,y+.024,t,{'font-size':.07,fill:C.ink})};
+ lab(X(-1.0),Y(-.12),'A',C.lapis);lab(X(1.02),Y(-.07),'C',C.gold);lab(X(.02),Y(.195),'K',C.verm);
+ // the fork: three points of the tree, none between the other two
+ const O=[0,.7],E=[[-.5,.9,'A',C.lapis],[.5,.9,'C',C.gold],[0,.45,'K',C.verm]];
+ E.forEach(([x,y])=>path(s,[O,[x,y]],{stroke:C.ink,'stroke-width':.014}));star8(s,O[0],O[1],.04,C.goldl,C.ink);E.forEach(e=>lab(...e));
+ const st=[{stroke:C.lapis,'stroke-width':.009},{stroke:C.lapis,'stroke-width':.016},{stroke:C.verm,'stroke-width':.009},{stroke:C.verm,'stroke-width':.009},{stroke:C.gold,'stroke-width':.006},{stroke:C.gold,'stroke-width':.005},{stroke:C.mute,'stroke-width':.004}];let k=2;
+ function draw(){k=k===6?3:k+1;arcs.innerHTML='';for(let i=k;i>=0;i--)contour(i,st[i]);
+  cap(id,`Dots: Hénon’s attractor. Curves: points whose orbits tend to the same fixed point, traced back ${k} steps. They cut the region into pieces, and none of the pieces A, C and K lies between the other two. So once each curve is glued to a point, a fork remains (below).`);}
+ $(id+'-btn').onclick=draw;draw();
+});
+
 }
