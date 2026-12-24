@@ -29,5 +29,6 @@
  "positive-multipliers": {"result": "least degree exactly 2k, for every k"},
  "minkowski-summands": {"merged_into": "price-of-subtraction"},
  "bounded-coefficients": {"merged_into": "price-of-subtraction"},
- "three-state-max-plus": {"result": "undecidable with 3 states (was 553)"}
+ "three-state-max-plus": {"result": "undecidable with 3 states (was 553)"},
+ "one-layer-attention-safety": {"result": "decidable with 1 head, not with 2"}
 }

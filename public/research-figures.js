@@ -505,4 +505,26 @@ run(()=>{const id='inverter-network-basins',s=$('ill-'+id);frame(s,C.gold);
  $(id+'-btn').onclick=play;play();
 });
 
+// ATT one attention layer: the trained one-head transformer of the paper, evaluated here from its exact weights
+run(()=>{const id='one-layer-attention-safety',s=$('ill-'+id);frame(s,C.gold);
+ const R={"E":[[[-6,-7,8,-5],[4,8,0,10],[-1,-4,-11,-4],[-3,3,-4,0]],8],"Q":[[[-3,6,0,5],[-1,1,-2,2],[1,3,-5,-5],[-1,-3,-3,1]],8],"K":[[[0,2,5,1],[-2,0,7,6],[-3,4,8,1],[1,-1,10,7]],8],"O":[[[20,23,-4,7],[6,10,-14,27],[-6,-26,5,-30],[-17,-29,27,-23]],16],"W":[[[-15,-18,23,73],[10,-22,3,5],[31,3,3,-94],[-12,3,8,58],[4,14,-20,-46],[-16,0,17,29],[-8,56,-26,-43],[-7,-11,12,17]],16],"b":[[5,-6,0,-8,11,2,14,-10],16],"u":[[62,-12,-86,32,-57,14,-32,5],16],"c":[[-7],16]},W={};for(const k in R)W[k]=R[k][0].map(r=>Array.isArray(r)?r.map(v=>v/R[k][1]):r/R[k][1]);
+ const dot=(u,v)=>u.reduce((a,x,i)=>a+x*v[i],0),mv=(A,v)=>A.map(r=>dot(r,v)),q=mv(W.Q,W.E[3]);
+ const w=W.E.map(e=>Math.exp(dot(mv(W.K,e),q)/2)),Z=W.W.map((r,j)=>W.E.map(e=>dot(r,mv(W.O,e).map((v,i)=>v+W.E[3][i]))+W.b[j]));
+ const out=(a,b,c)=>{const t=[a*w[0],b*w[1],c*w[2],w[3]],n=t[0]+t[1]+t[2]+t[3];return W.c[0]+Z.reduce((o,r,j)=>o+W.u[j]*Math.max(0,dot(r,t)/n),0)};
+ const N=60,x0=-.64,y0=.78,h=1.34/(N+1),X=a=>x0+(a+.5)*h,Y=b=>y0-(b+.5)*h,g=el(s,'g',{});
+ el(s,'rect',{x:x0,y:y0-1.34,width:1.34,height:1.34,fill:'none',stroke:C.ink,'stroke-width':.01});
+ [0,20,40,60].forEach(v=>{txt(s,X(v),y0+.07,v,{'font-size':.05});txt(s,x0-.03,Y(v)+.018,v,{'text-anchor':'end','font-size':.05})});
+ txt(s,.03,y0+.15,'letters a',{'font-size':.055,fill:C.mute});
+ txt(s,0,0,'letters b',{'font-size':.055,fill:C.mute,transform:'translate(-.82 .11) rotate(-90)'});
+ const CS=[5,15,30,60,90];let k=-1;
+ function draw(){k=(k+1)%CS.length;const c=CS[k];g.innerHTML='';let bad=0;
+  for(let a=0;a<=N;a++)for(let b=0;b<=N;b++){const err=(out(a,b,c)>0)!==(a>b),ok=c<=3*(a+b)&&(b>=a+1||100*a>=113*b+100);
+   if(err)bad++;if(err||ok)el(g,'rect',{x:x0+a*h,y:y0-(b+1)*h,width:h*1.03,height:h*1.03,fill:err?C.verm:b>a?'#D5D3D0':'#F0DDB0'});}
+  path(g,[[X(0),Y(0)],[X(N),Y(N)]],{stroke:C.lapis,'stroke-width':.005,'stroke-dasharray':'.02 .015'});
+  txt(g,-.3,-.2,'proved: “no”',{'font-size':.065,fill:C.lapis});txt(g,.36,.48,'proved: “yes”',{'font-size':.065,fill:C.ink});
+  if(c===5){star8(g,X(24),Y(23),.028,C.gold,C.ink);}
+  cap(id,`Does a text contain more a than b? A small trained transformer answers. Each square is one mix of letters, here with ${c} neutral letters c. Red: a wrong answer (${bad} squares). Pale: proved correct. White: not covered by the proof.${c===5?' The star marks its shortest error: 24 a, 23 b and 5 c.':''}`);}
+ $(id+'-btn').onclick=draw;draw();
+});
+
 }

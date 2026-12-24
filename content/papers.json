@@ -156,6 +156,20 @@
    "title": "The price of subtraction for the assignment problem"
   },
   {
+   "repo": "paper-one-layer-attention-safety",
+   "slug": "one-layer-attention-safety",
+   "theme": "computation",
+   "short": "One attention layer",
+   "blurb": "For transformers with one softmax attention layer, no positional encoding and rational parameters, it is decidable with one head whether the output is positive on every text, and whether it is positive on some text. With two heads the first question is undecidable; with eleven heads the second one is too, and with two or three heads the second one is open. A fixed margin restores decidability for any number of heads. The two-head encoding is checked in Lean.",
+   "ar": "انتباه",
+   "plain_title": "Can a transformer be checked on every text at once?",
+   "plain": "A transformer reads texts of any length, but it is only tested on some. Can we check its answers for all texts at once? With one attention layer and one head, yes: we give a method that always works. With two heads, no method can work for all such models. For example, we trained a small transformer to say whether a text has more a than b. It is right on every text of up to 51 letters, and wrong on one of 52.",
+   "why": "tests cannot cover every text. The paper shows where a full check is possible and where it is not. The models are very small: one layer, and no use of the order of the letters.",
+   "alt": "A square grid. Across, the number of letters a; up, the number of letters b. Two pale regions, proved correct, are separated by a thin band around the diagonal with red squares. A star marks the first red square.",
+   "btn": "More letters c",
+   "doi": "10.5281/zenodo.25586196"
+  },
+  {
    "repo": "paper-analog-sat-trap",
    "slug": "analog-sat-trap",
    "theme": "sat",
