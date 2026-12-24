@@ -14,11 +14,11 @@
   "commit": "f69bc3a"
  },
  "tropical-approximation": {
-  "title": "Approximating spanning trees and matchings with tropical circuits",
-  "pages": 43,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "6c05170"
+  "title": "Thresholds for approximating spanning trees and matchings with tropical circuits",
+  "pages": 22,
+  "updated": "24 December 2026",
+  "iso": "2026-12-24",
+  "commit": "1f564ac"
  },
  "xor-union-circuits": {
   "title": "Exponential lower bounds for circuits of unions and XOR-sums",
