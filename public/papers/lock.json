@@ -188,6 +188,13 @@
   "iso": "2026-12-24",
   "commit": "3c61bfc"
  },
+ "sextupole-beam-losses": {
+  "title": "A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map",
+  "pages": 12,
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "2e348dc"
+ },
  "local-covers-time-averages": {
   "title": "The optimal exponent of uniform local covers and finite certificates for time averages",
   "pages": 10,

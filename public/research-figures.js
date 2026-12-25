@@ -560,4 +560,35 @@ run(()=>{const id='henon-branched-tree',s=$('ill-'+id);frame(s,C.gold);
  $(id+'-btn').onclick=draw;draw();
 });
 
+// Sextupole: one orbit of the noiseless map with and without the sextupole at the same action 0.962 a^2, and the proved losses after 4e8 turns
+run(()=>{const id='sextupole-beam-losses',s=$('ill-'+id);frame(s,C.gold);
+ const a=.045,nu=2*Math.PI*.31,c=Math.cos(nu),n=Math.sin(nu),R=.56,cx=0,cy=-.36,X=x=>cx+R*x/a,Y=p=>cy-R*p/a;
+ // orbit in the invariant plane y=q=0: x'=x cos+P sin, p'=P cos-x sin, P=p+x^2 (with) or p (without)
+ const orbit=(x,k)=>{let p=0;const o=[];for(let i=0;i<1400;i++){const P=p+k*x*x,u=c*x+n*P;p=c*P-n*x;x=u;o.push([x,p])}return o};
+ const W=orbit(.96125851*a,1),L=orbit(Math.sqrt(.962)*a,0),T=[W.reduce((m,z)=>z[0]<m[0]?z:m),-a];
+ const jaw=(g,x,y,w,h)=>el(g,'rect',{x,y,width:w,height:h,fill:C.lapis,stroke:C.gold,'stroke-width':.006});
+ jaw(s,X(-a)-.16,cy-.5,.16,1);jaw(s,X(a),cy-.5,.16,1);
+ const g=el(s,'g',{}),z=el(s,'g',{});
+ // lens: contact with the left collimator, x enlarged 12 times and p enlarged 3 times
+ const lx=cx+.03,ly=cy,lr=.27,clip=el(s,'clipPath',{id:'lens-'+id});el(clip,'circle',{cx:lx,cy:ly,r:lr});
+ const p0=T[0][1],ZX=x=>lx-.09+12*R*(x+a)/a,ZY=p=>ly-3*R*(p-p0)/a;
+ path(s,[[X(-a)+.01,Y(p0)],[lx-lr,ly]],{stroke:C.mute,'stroke-width':.005,'stroke-dasharray':'.02 .015'});
+ el(s,'circle',{cx:lx,cy:ly,r:lr,fill:C.paper,stroke:C.gold,'stroke-width':.012});
+ const w=el(s,'g',{'clip-path':`url(#lens-${id})`});el(w,'rect',{x:lx-lr,y:ly-lr,width:ZX(-a)-lx+lr,height:2*lr,fill:C.lapis});const wo=el(w,'g',{});
+ el(s,'circle',{cx:lx,cy:ly,r:lr,fill:'none',stroke:C.gold,'stroke-width':.012});
+ const dots=(G,o,f,h,col,r)=>el(G,'path',{d:o.map(q=>`M${f(q[0]).toFixed(4)} ${h(q[1]).toFixed(4)}h.001`).join(''),stroke:col,'stroke-width':r,'stroke-linecap':'round',fill:'none'});
+ const circle=(G,f,h)=>path(G,Array.from({length:721},(_,i)=>{const t=i*Math.PI/360,r=Math.sqrt(.962)*a;return[f(r*Math.cos(t)).toFixed(4),h(r*Math.sin(t)).toFixed(4)]}),{stroke:'#7E89A3','stroke-width':.006});
+ // one dot = one proton in a million, bounds of Theorem 2.1 rounded in the safe direction
+ const row=(y,m,col,t)=>{for(let i=0;i<m;i++)el(z,'circle',{cx:-.86+.0352*(i%50),cy:y+.045*Math.floor(i/50),r:.0125,fill:col});const e=el(z,'text',{x:-.875,y:y-.045,'font-size':.062,fill:C.ink,'font-family':'Archivo'});e.textContent=t};
+ let on=false;
+ function draw(){on=!on;g.innerHTML='';wo.innerHTML='';z.innerHTML='';
+  circle(g,X,Y);circle(wo,ZX,ZY);dots(g,L,X,Y,'#7E89A3',on?.008:.016);dots(wo,L,ZX,ZY,'#7E89A3',.02);
+  if(on){dots(g,W,X,Y,C.verm,.012);dots(wo,W,ZX,ZY,C.verm,.018)}
+  row(.47,79,C.lapis,'without: at most 79 lost per million');
+  if(on)row(.71,99,C.verm,'with the sextupole: at least 99');
+  $(id+'-btn').textContent=on?'Switch the sextupole off':'Switch the sextupole on';
+  cap(id,on?'Position and momentum of a proton, turn after turn, between two collimators (dark blocks). Red: with the sextupole. Grey: without it, at the same action. In the lens, the red path enters the block and the grey one does not. Below: losses proved for 400 million turns with noise.':'Without the sextupole the proton moves on a circle and stays clear of the blocks. Below: the proved upper bound of the losses after 400 million turns with noise.');}
+ $(id+'-btn').onclick=draw;draw();
+});
+
 }

@@ -432,6 +432,21 @@
    "doi": "10.5281/zenodo.25602506"
   },
   {
+   "repo": "paper-sextupole-beam-losses",
+   "slug": "sextupole-beam-losses",
+   "title": "A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map",
+   "theme": "chaos",
+   "short": "Beam losses",
+   "blurb": "For the four-dimensional Hénon map of accelerator physics with Gaussian noise at every turn, loss probabilities over 10⁸ to 10⁹ turns are bounded rigorously. In one case, with a horizontal collimator, the sextupole increases the losses by at least 31 % after 3.4·10⁸ turns and by at least 26 % after 4·10⁸. The proofs are computer-assisted. Preprint, not peer reviewed.",
+   "ar": "حزمة",
+   "plain_title": "One magnet makes a ring lose more protons, and it can be proved",
+   "plain": "In a collider such as the LHC, protons go around about 11,000 times per second, for hours. Small random disturbances push them, and a proton that drifts too far hits a block called a collimator. We study a simplified ring with one sextupole, a magnet that bends the paths of the protons. In one precise case we prove that it increases the losses: after 400 million turns, about ten hours, at least 99 protons in a million are lost with it, and at most 79 without it.",
+   "why": "rare losses are usually estimated with simulations and approximate formulas. Here the error is bounded. It is a model with one magnet, not the LHC.",
+   "alt": "A closed path of dots between two dark blocks, the collimators. A lens enlarges the left contact: the red path, with the sextupole, enters the block and the grey circle does not. Below, 79 dark dots and 99 red dots show the proved losses per million.",
+   "btn": "Switch the sextupole off",
+   "doi": "10.5281/zenodo.25627475"
+  },
+  {
    "repo": "paper-local-covers-time-averages",
    "slug": "local-covers-time-averages",
    "theme": "proofs",
