@@ -2,30 +2,30 @@
  "tropical-spanning-trees": {
   "title": "Spanning trees are exponentially hard for tropical circuits with scalar gates",
   "pages": 35,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "49da414"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "matroids-branch-width": {
   "title": "Tropical circuits for matroids: branch-width decides, but the exponent is quadratic",
   "pages": 11,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "f69bc3a"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "tropical-approximation": {
   "title": "Thresholds for approximating spanning trees and matchings with tropical circuits",
   "pages": 22,
   "updated": "24 December 2026",
   "iso": "2026-12-24",
-  "commit": "1f564ac"
+  "commit": "7cca855"
  },
  "xor-union-circuits": {
   "title": "Exponential lower bounds for circuits of unions and XOR-sums",
   "pages": 60,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "a78a583"
+  "commit": "a6831cf"
  },
  "minkowski-summands": {
   "title": "Which subtrahends can compute the assignment problem?",
@@ -37,9 +37,9 @@
  "monotone-real-sat": {
   "title": "Monotone real circuits for unique 3-SAT: bounds in the number of variables",
   "pages": 13,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "2d76937"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "bounded-coefficients": {
   "title": "How much degree does subtraction need for the assignment problem?",
@@ -53,195 +53,195 @@
   "pages": 33,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "a601bb5"
+  "commit": "7459d1c"
  },
  "one-layer-attention-safety": {
   "title": "Safety of one softmax attention layer: decidable with one head, undecidable with two",
   "pages": 26,
   "updated": "24 December 2026",
   "iso": "2026-12-24",
-  "commit": "d323e72"
+  "commit": "bf9a379"
  },
  "analog-sat-trap": {
   "title": "Rigorous traps for parity formulas in the analog SAT solver of Ercsey-Ravasz and Toroczkai",
   "pages": 43,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "9ec26b7"
+  "commit": "ff570f1"
  },
  "complete-instances": {
   "title": "Satisfiability on the lines of 𝔽<sub>p</sub><sup>k</sup> is governed by the cap-set exponent",
   "pages": 48,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "6cc404b"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "or-in-3cnf": {
   "title": "How many auxiliary variables does a 3-CNF need to express a long disjunction?",
   "pages": 16,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "d09c161"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "parity-sets": {
   "title": "Vertex sets with prescribed induced-degree parities: the optimal lower bound 2<sup>n/2</sup>",
   "pages": 19,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "f83d721"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "ising-minus-two": {
   "title": "Max-Cut and Ising ground states near smallest eigenvalue −2: polynomial up to 2.021, NP-hard beyond 2.086",
   "pages": 17,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "e3a2a49"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "inverter-network-basins": {
   "title": "Explicit basins of attraction for lossy networks of grid-forming inverters",
   "pages": 19,
   "updated": "23 December 2026",
   "iso": "2026-12-23",
-  "commit": "0786454"
+  "commit": "e59649a"
  },
  "kinetic-representations": {
   "title": "When is a vector field on a polytope a mass-action system? A three-level classification",
   "pages": 23,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "f2315c3"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "effective-bautin": {
   "title": "An effective Bautin theorem: an explicit radius for the local cyclicity of quadratic foci",
   "pages": 54,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "0109863"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "automatic-isolating-blocks": {
   "title": "Isolating blocks by linear programming, with a periodic orbit of the Lorenz system",
   "pages": 14,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "93e7dc9"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "three-reaction-cycles": {
   "title": "Global classification of limit cycles in planar three-reaction quadratic mass-action systems",
   "pages": 21,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "27bb9cf"
+  "commit": "a988285"
  },
  "six-limit-cycles-cubic": {
   "title": "Six limit cycles and no more in a box of planar cubic vector fields",
   "pages": 9,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "1449e0e"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "835bef4"
  },
  "learning-cycles": {
   "title": "Two players need not take turns: certified cycles of learning in games",
   "pages": 16,
-  "updated": "20 December 2026",
-  "iso": "2026-12-20",
-  "commit": "f2f37c3"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "relativistic-chaos": {
   "title": "Certified chaos in a Hořava–Lifshitz Mixmaster universe and around a magnetised black hole",
   "pages": 11,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "8628fa8"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "lorenz-dimension-entropy": {
   "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow",
   "pages": 13,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "78cb83b"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "835bef4"
  },
  "yang-mills-chaos": {
   "title": "A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics",
   "pages": 10,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "c555cd5"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "835bef4"
  },
  "multiplicative-weights-chaos": {
   "title": "Chaos on a basin boundary in exponential multiplicative weights",
   "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "21098ff"
+  "commit": "20ed2f9"
  },
  "gradient-descent-chaos": {
   "title": "Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs",
   "pages": 17,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "d27de3f"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "henon-branched-tree": {
   "title": "A branched tree model for the classical Hénon map",
   "pages": 27,
   "updated": "24 December 2026",
   "iso": "2026-12-24",
-  "commit": "3c61bfc"
+  "commit": "80c4301"
  },
  "sextupole-beam-losses": {
   "title": "A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map",
   "pages": 12,
   "updated": "25 December 2026",
   "iso": "2026-12-25",
-  "commit": "2e348dc"
+  "commit": "eda890a"
  },
  "local-covers-time-averages": {
   "title": "The optimal exponent of uniform local covers and finite certificates for time averages",
   "pages": 10,
   "updated": "21 December 2026",
   "iso": "2026-12-21",
-  "commit": "36ccee3"
+  "commit": "7905b55"
  },
  "invariant-averages-minimax": {
   "title": "Certified bounds on invariant averages from noisy samples: an exact minimax law",
   "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "0e7a10b"
+  "commit": "b3b1788"
  },
  "rational-periodic-sums": {
   "title": "Rational periodic sums on products of quadratic repellers",
   "pages": 6,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "cad28d9"
+  "commit": "9fa59e6"
  },
  "positive-multipliers": {
   "title": "Positive multipliers for sums of squares at smooth nonisolated zeros",
   "pages": 7,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "856b15d"
+  "commit": "8a6f3f5"
  },
  "quadratic-double-centers": {
   "title": "Limit cycles in the whole plane near a line of quadratic double centers",
   "pages": 23,
   "updated": "22 December 2026",
   "iso": "2026-12-22",
-  "commit": "87e3bb7"
+  "commit": "cfba1b9"
  },
  "three-state-max-plus": {
   "title": "Positivity of max-plus automata is undecidable with three states",
   "pages": 10,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": "2717301"
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  },
  "three-colour-paris-harrington": {
   "title": "Three colours suffice for long proofs of Paris–Harrington instances",
   "pages": 21,
-  "updated": "22 December 2026",
-  "iso": "2026-12-22",
-  "commit": ""
+  "updated": "25 December 2026",
+  "iso": "2026-12-25",
+  "commit": "eda890a"
  }
 }

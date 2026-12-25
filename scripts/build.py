@@ -207,7 +207,7 @@ def paper_line(x):
         meta, links, tech = x["meta"], "", x["blurb"]
     else:
         meta = f'{x["pages"]} pages · Updated <time datetime="{x["iso"]}">{x["updated"]}</time>'
-        links = f'<a class="lk" href="{pdf(x)}">Read the paper (PDF)</a>' + (f'<a class="lk" href="https://doi.org/{x["doi"]}">DOI {x["doi"]}</a><a class="lk" href="https://github.com/Ruwad-io/{x["repo"]}">Code and proofs</a>' if x.get("doi") else "")
+        links = f'<a class="lk" href="{pdf(x)}">Read the paper (PDF)</a>' + (f'<a class="lk" href="https://doi.org/{x["doi"]}">DOI {x["doi"]}</a><a class="lk" href="https://github.com/Ruwad-io/papers/tree/main/{x["repo"].removeprefix("paper-")}">Code and proofs</a>' if x.get("doi") else "")
         tech = f'<strong>{x["title"]}.</strong> {x["blurb"]}'
     if ix.get("computer"):
         meta += " · Computer-assisted proof"

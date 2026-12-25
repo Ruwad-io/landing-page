@@ -293,6 +293,7 @@ details.pl[open]>summary .pt{font-weight:600}
 .pfig .fcap{margin:10px 0 0;min-height:0;flex-direction:column;align-items:flex-start;font-size:13px}
 @media (max-width:1260px){.lbar input{width:150px}}
 @media (max-width:1200px){.lbar input{width:130px}.lbar button{padding:0 8px;font-size:13.5px}.chips{gap:4px}.chips i{margin-left:4px}.pin{grid-template-columns:minmax(0,1fr)}.pfig{max-width:300px}}
+@media (max-width:1400px){.lbar input{width:130px}.lbar button{padding:0 8px;font-size:13.5px}.chips{gap:4px}.chips i{margin-left:4px}}
 @media (max-width:900px){.plist,.hero.short .hero-in{grid-template-columns:minmax(0,1fr)}.hero.short .hero-in{padding-top:12px;padding-bottom:28px}}
 @media (pointer:coarse){.lbar input,.lbar button,#reset{min-height:44px}.lbar input{font-size:16px}}
 @media (max-width:560px){

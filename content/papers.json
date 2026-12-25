@@ -1,28 +1,29 @@
 {
  "_doc": "Editorial notes for the Research page. Titles, page counts, dates and PDFs come from the paper repositories (scripts/sync_papers.py). Order here is the order on the site. Each entry also has a plain-language title and summary, and a figure drawn by public/research-figures.js (keyed by slug). Only published papers appear (each has a Zenodo DOI); 'notes' stays empty.",
  "themes": {
-  "computation": {
-   "name": "Limits of computation",
-   "chip": "Computation",
-   "ar": "حساب",
-   "lede": "How many steps a simple machine needs. These papers prove that some classic problems force exponentially large circuits or networks."
+  "circuits": {
+   "name": "Circuit complexity",
+   "chip": "Circuits",
+   "ar": "دارة",
+   "lede": "How many operations a circuit needs. These papers prove that some classic problems force exponentially large circuits, in models that include simple neural networks."
   },
-  "sat": {
-   "name": "Logic puzzles",
+  "optimization": {
+   "name": "Satisfiability, graphs and optimization",
+   "chip": "SAT, graphs",
    "ar": "منطق",
-   "lede": "Satisfiability: deciding whether yes/no rules can all hold at once. Where solvers get stuck, and how much help they need."
+   "lede": "Rules that must all hold at once, parties and magnets: where these problems turn from easy to hard, and where solvers get stuck."
   },
-  "networks": {
-   "name": "Networks and magnets",
-   "chip": "Networks",
-   "ar": "شبكة",
-   "lede": "Graphs and spin systems: parties, rivalries and magnets, and the numbers that make them easy or hard."
+  "logic": {
+   "name": "Undecidability and proof length",
+   "chip": "Logic",
+   "ar": "برهان",
+   "lede": "Questions that no program can always answer, and true statements whose proofs must be enormous."
   },
-  "chemistry": {
-   "name": "Chemistry and oscillations",
-   "chip": "Oscillations",
-   "ar": "كيمياء",
-   "lede": "Flows in the plane and reaction networks: when a system can tick like a clock, and how many ways it can."
+  "cycles": {
+   "name": "Limit cycles and reaction networks",
+   "chip": "Cycles",
+   "ar": "دورة",
+   "lede": "Flows in the plane and chemical reactions: when a system can tick like a clock, and in how many ways."
   },
   "chaos": {
    "name": "Chaos, proved by computer",
@@ -30,10 +31,22 @@
    "ar": "فوضى",
    "lede": "Systems that look chaotic in simulations. Here a computer-assisted proof, with every check done in rigorous arithmetic, shows the chaos is really there."
   },
-  "proofs": {
+  "learning": {
+   "name": "Dynamics of learning",
+   "chip": "Learning",
+   "ar": "تعلّم",
+   "lede": "What happens when players or neural networks learn step by step: they can cycle, or behave chaotically, instead of settling."
+  },
+  "engineering": {
+   "name": "Power grids and accelerators",
+   "chip": "Machines",
+   "ar": "هندسة",
+   "lede": "Rigorous guarantees for models of real machines: when a power network stays in step, and how many particles a beam loses."
+  },
+  "averages": {
    "name": "Averages and certificates",
    "chip": "Averages",
-   "ar": "برهان",
+   "ar": "متوسط",
    "lede": "What a finite computation can prove: long-run averages, sums along cycles, and certificates that a polynomial never goes negative. And how large such a proof must be."
   }
  },
@@ -41,7 +54,7 @@
   {
    "repo": "paper-tropical-spanning-trees",
    "slug": "tropical-spanning-trees",
-   "theme": "computation",
+   "theme": "circuits",
    "short": "Tropical circuits",
    "blurb": "Finding the heaviest spanning tree with max, + and positive scalar gates takes exponentially many additions. Hertrich and Stargalla had left this case open.",
    "ar": "شجرة",
@@ -51,12 +64,12 @@
    "plain_title": "The best road network is hard for simple neural networks",
    "btn": "Draw the tree",
    "dark": true,
-   "doi": "10.5281/zenodo.25435817"
+   "doi": "10.5281/zenodo.25435816"
   },
   {
    "repo": "paper-matroids-branch-width",
    "slug": "matroids-branch-width",
-   "theme": "computation",
+   "theme": "circuits",
    "short": "Tropical circuits for matroids",
    "blurb": "For matroids representable over a finite field, a minor-closed class has tropical circuits of linear size if its branch-width is bounded, and needs 2<sup>Ω(√m)</sup> additions otherwise. The exponent in the branch-width is quadratic: the binary projective geometry of rank r needs 2<sup>2r²/9−O(r)</sup> additions, and 2<sup>r²/2+O(r)</sup> suffice.",
    "ar": "قاعدة",
@@ -65,12 +78,12 @@
    "why": "it marks where the picture for road networks carries over to the whole family, and where it does not.",
    "alt": "The Fano plane: seven numbered points on six straight lines and a circle; three points not on one line are joined in gold.",
    "btn": "New weights",
-   "doi": "10.5281/zenodo.25545142"
+   "doi": "10.5281/zenodo.25435978"
   },
   {
    "repo": "paper-tropical-approximation",
    "slug": "tropical-approximation",
-   "theme": "computation",
+   "theme": "circuits",
    "short": "Approximating spanning trees",
    "dark": true,
    "blurb": "Answers to questions of Jukna and Seiwert: for the minimum spanning tree every constant factor needs 2<sup>Ω(n)</sup> gates and Θ(log n) is the best factor at polynomial size; for the maximum spanning tree factor 2 takes fewer than n² gates and every factor below 2 needs 2<sup>Ω(n)</sup> gates; bipartite perfect matchings within factor r need 2<sup>Θ(n/r²)</sup> gates, up to polynomial factors.",
@@ -80,12 +93,12 @@
    "why": "it shows exactly how much of the answer these networks can give for a small price, and where the price explodes.",
    "alt": "Eight towns on a circle; a wide gold tree is the best network, a thin coloured tree is the quick one, which is at least half as good.",
    "btn": "New weights",
-   "doi": "10.5281/zenodo.25585696"
+   "doi": "10.5281/zenodo.25446040"
   },
   {
    "repo": "paper-xor-union-circuits",
    "slug": "xor-union-circuits",
-   "theme": "computation",
+   "theme": "circuits",
    "short": "Unions and XOR-sums",
    "blurb": "Circuits that build sets of binary words by unions and XOR-sums need exponential size for permutation matrices and for expanders.",
    "ar": "رخ",
@@ -94,12 +107,12 @@
    "alt": "Eight rooks on a patterned board, one in each row and column.",
    "plain_title": "Building every rook placement takes an exponential machine",
    "btn": "Another placement",
-   "doi": "10.5281/zenodo.25544392"
+   "doi": "10.5281/zenodo.25446062"
   },
   {
    "repo": "paper-minkowski-summands",
    "slug": "minkowski-summands",
-   "theme": "computation",
+   "theme": "circuits",
    "short": "Minkowski summands",
    "blurb": "A (max,+,−) circuit or a ReLU network for the assignment problem subtracts something. We show which subtracted parts cannot help.",
    "ar": "مجموع",
@@ -114,7 +127,7 @@
   {
    "repo": "paper-monotone-real-sat",
    "slug": "monotone-real-sat",
-   "theme": "computation",
+   "theme": "circuits",
    "short": "Monotone real circuits",
    "blurb": "Telling a 3-CNF with exactly one model from one with none takes monotone real circuits of size 2<sup>Ω(n<sup>3/4</sup>/log n)</sup>.",
    "ar": "لغز",
@@ -123,12 +136,12 @@
    "alt": "Nine unknowns on a circle, each rule drawn as a triangle joining three of them.",
    "plain_title": "Telling one solution from none takes a huge monotone machine",
    "btn": "Delete a rule",
-   "doi": "10.5281/zenodo.25545127"
+   "doi": "10.5281/zenodo.25446129"
   },
   {
    "repo": "paper-bounded-coefficients",
    "slug": "bounded-coefficients",
-   "theme": "computation",
+   "theme": "circuits",
    "short": "Degree thresholds",
    "blurb": "Every exact (max,+,−) circuit for the assignment problem on ℝ<sup>n×n</sup> of formal degree below (3−ε)n has superpolynomial size; on 0/1 inputs the threshold is 2n, and it is tight. Monotone separators, piece counting and every Boolean-input argument stop at degree 3n (respectively 65n). Writing a (max,+,−) circuit as a difference of two (max,+) circuits costs degree exponential in the nesting depth of negations, and this is optimal.",
    "ar": "درجة",
@@ -143,7 +156,7 @@
   {
    "repo": "paper-price-of-subtraction",
    "slug": "price-of-subtraction",
-   "theme": "computation",
+   "theme": "circuits",
    "short": "Price of subtraction",
    "blurb": "For the assignment problem, polynomial-size (max,+,−) circuits exact on 0/1 inputs exist iff the formal degree reaches 2n − n<sup>1−o(1)</sup>; on all real inputs they need degree 3n − n<sup>1−o(1)</sup> (checked in Lean 4). Every such circuit writes f = f<sub>R</sub> − f<sub>Q</sub>, and the subtrahend Q must be complex, while for spanning trees a simple subtrahend works. Merges two earlier papers.",
    "ar": "طرح",
@@ -152,13 +165,13 @@
    "why": "it shows what any small network for this classic problem has to pay, and where current proof methods stop. The main threshold is checked in the proof assistant Lean.",
    "alt": "A five-by-five table of values, the best assignment marked in gold, one cell in each row and each column.",
    "btn": "New values",
-   "doi": "10.5281/zenodo.25543329",
+   "doi": "10.5281/zenodo.25506430",
    "title": "The price of subtraction for the assignment problem"
   },
   {
    "repo": "paper-one-layer-attention-safety",
    "slug": "one-layer-attention-safety",
-   "theme": "computation",
+   "theme": "logic",
    "short": "One attention layer",
    "blurb": "For transformers with one softmax attention layer, no positional encoding and rational parameters, it is decidable with one head whether the output is positive on every text, and whether it is positive on some text. With two heads the first question is undecidable; with eleven heads the second one is too, and with two or three heads the second one is open. A fixed margin restores decidability for any number of heads. The two-head encoding is checked in Lean.",
    "ar": "انتباه",
@@ -167,12 +180,12 @@
    "why": "tests cannot cover every text. The paper shows where a full check is possible and where it is not. The models are very small: one layer, and no use of the order of the letters.",
    "alt": "A square grid. Across, the number of letters a; up, the number of letters b. Two pale regions, proved correct, are separated by a thin band around the diagonal with red squares. A star marks the first red square.",
    "btn": "More letters c",
-   "doi": "10.5281/zenodo.25586196"
+   "doi": "10.5281/zenodo.25586195"
   },
   {
    "repo": "paper-analog-sat-trap",
    "slug": "analog-sat-trap",
-   "theme": "sat",
+   "theme": "optimization",
    "short": "Analog SAT trap",
    "blurb": "An analog solver that replaces search by a flow can get stuck: open sets of starting points send every spin to zero.",
    "ar": "فخ",
@@ -181,12 +194,12 @@
    "alt": "Sketch of a flow in a square in which a region of paths spirals into the centre.",
    "plain_title": "A solver that flows instead of searching can get trapped",
    "sketch": true,
-   "doi": "10.5281/zenodo.25544735"
+   "doi": "10.5281/zenodo.25458765"
   },
   {
    "repo": "paper-complete-instances",
    "slug": "complete-instances",
-   "theme": "sat",
+   "theme": "optimization",
    "short": "Lines of 𝔽<sub>p</sub><sup>k</sup>",
    "blurb": "Satisfiability with one clause on every line of 𝔽<sub>p</sub><sup>k</sup> is NP-complete, and the exponent of our algorithm is optimal under a weak exponential-time hypothesis.",
    "ar": "خطوط",
@@ -195,12 +208,12 @@
    "alt": "The nine points and twelve lines of the smallest affine plane over three elements; four points with no three in a line are marked.",
    "plain_title": "Puzzles with a rule on every line",
    "btn": "Show a cap set",
-   "doi": "10.5281/zenodo.25545037"
+   "doi": "10.5281/zenodo.25458092"
   },
   {
    "repo": "paper-or-in-3cnf",
    "slug": "or-in-3cnf",
-   "theme": "sat",
+   "theme": "optimization",
    "short": "Long disjunctions in 3-CNF",
    "blurb": "Writing x<sub>1</sub> ∨ … ∨ x<sub>n</sub> in 3-CNF needs about √(2n) auxiliary variables, not the textbook n − 3.",
    "ar": "أو",
@@ -209,12 +222,12 @@
    "alt": "One hundred detectors on a ring; fifteen helper switches inside, each detector tied to a pair of helpers.",
    "plain_title": "Fewer helpers for a long “or”",
    "btn": "Relay race",
-   "doi": "10.5281/zenodo.25459499"
+   "doi": "10.5281/zenodo.25435858"
   },
   {
    "repo": "paper-parity-sets",
    "slug": "parity-sets",
-   "theme": "networks",
+   "theme": "optimization",
    "short": "Induced-degree parities",
    "blurb": "Every graph without isolated vertices has at least 2<sup>n/2</sup> vertex sets with prescribed induced-degree parities, and stars show this is tight.",
    "ar": "زوج و فرد",
@@ -223,12 +236,12 @@
    "alt": "Ten guests drawn as a ten-pointed figure; friendships are lines; a group that grants every wish is shown in vermilion.",
    "plain_title": "Even or odd: how many groups grant every wish?",
    "btn": "New wishes",
-   "doi": "10.5281/zenodo.25544801"
+   "doi": "10.5281/zenodo.25435430"
   },
   {
    "repo": "paper-ising-minus-two",
    "slug": "ising-minus-two",
-   "theme": "networks",
+   "theme": "optimization",
    "short": "Ising near −2",
    "blurb": "Ising ground states and Max-Cut are solvable in polynomial time when the smallest adjacency eigenvalue is at least −2, and stay tractable close to it.",
    "ar": "شبكة",
@@ -237,12 +250,12 @@
    "alt": "Rosette of the 240 roots of the E8 lattice, projected on a plane with thirtyfold symmetry.",
    "plain_title": "One number tells when splitting a network into two teams is easy",
    "scale": true,
-   "doi": "10.5281/zenodo.25544940"
+   "doi": "10.5281/zenodo.25435833"
   },
   {
    "repo": "paper-inverter-network-basins",
    "slug": "inverter-network-basins",
-   "theme": "networks",
+   "theme": "engineering",
    "short": "Inverter networks",
    "blurb": "For droop-controlled grid-forming inverters on lossy lines of any topology, with fixed voltages, a synchronous state whose coupling angles are at most α &lt; π/2 attracts every state whose angle spread, corrected by the filtered frequencies, is below π − 2α, under one condition that each inverter checks alone. The spread can only shrink. Extensions cover voltage dynamics, fault clearing times and current limiters, with certificates for standard test networks of up to 13,634 buses.",
    "ar": "تزامن",
@@ -251,12 +264,12 @@
    "why": "grids with few large rotating machines need guarantees, not only simulations. The model is simplified, and it has not been compared with measurements.",
    "alt": "A network of 39 dots and ten stars, each with a needle. Pale needles point in many directions, dark needles all point up. Below, a curve falls from 96 degrees to almost zero.",
    "btn": "New start",
-   "doi": "10.5281/zenodo.25577969"
+   "doi": "10.5281/zenodo.25577968"
   },
   {
    "repo": "paper-kinetic-representations",
    "slug": "kinetic-representations",
-   "theme": "chemistry",
+   "theme": "cycles",
    "short": "Kinetic realizations",
    "blurb": "When can a polynomial vector field on a polytope be written as a chemical reaction network? A classification in three levels.",
    "ar": "تفاعل",
@@ -265,12 +278,12 @@
    "alt": "Sketch of a motion that circles inside a triangle without ever crossing its walls; dashed lines show the distances to the walls.",
    "plain_title": "When a motion can be rewritten as chemistry",
    "sketch": true,
-   "doi": "10.5281/zenodo.25543463"
+   "doi": "10.5281/zenodo.25446108"
   },
   {
    "repo": "paper-effective-bautin",
    "slug": "effective-bautin",
-   "theme": "chemistry",
+   "theme": "cycles",
    "short": "Effective Bautin",
    "blurb": "Bautin’s theorem with an explicit radius: at most three limit cycles of a quadratic focus meet the disc |z| ≤ 1/(360K).",
    "ar": "دورة",
@@ -279,12 +292,12 @@
    "alt": "Sketch of a spiralling flow with three closed loops drawn in gold around a central point.",
    "plain_title": "At most three loops, and now we know how close",
    "sketch": true,
-   "doi": "10.5281/zenodo.25521065"
+   "doi": "10.5281/zenodo.25458755"
   },
   {
    "repo": "paper-automatic-isolating-blocks",
    "slug": "automatic-isolating-blocks",
-   "theme": "chemistry",
+   "theme": "chaos",
    "short": "Isolating blocks",
    "blurb": "The faces of an isolating block are computed by linear programs over Bernstein coefficients; a Lefschetz criterion turns a loop of isolating segments into a periodic orbit. Lorenz at r = 18: four polynomial faces (degrees 3, 3, 4, 4) and three planar slices; two blocks that move with r extend the orbit to every r in [17.5, 19.5].",
    "ar": "مدار",
@@ -293,12 +306,12 @@
    "why": "proving that a motion repeats becomes a task a computer can carry out on its own, and check exactly.",
    "alt": "Side view of the Lorenz system: a gold band around a closed loop, three short vermilion cuts across it, a star at the resting point the loop winds around, and thin paths started near the loop that drift away.",
    "btn": "Trace the loop",
-   "doi": "10.5281/zenodo.25543496"
+   "doi": "10.5281/zenodo.25458171"
   },
   {
    "repo": "paper-three-reaction-cycles",
    "slug": "three-reaction-cycles",
-   "theme": "chemistry",
+   "theme": "cycles",
    "short": "Three-reaction oscillators",
    "blurb": "For every planar three-reaction network with at most bimolecular reactants that admits a nondegenerate Hopf bifurcation, the ratio of the first two rates ranges over one bounded open interval of oscillation, with a unique, hyperbolic, attracting cycle; we give the endpoints and the behaviour at each. The networks that fail the test have no cycle, as proved earlier in a public, unrefereed repository (October 2026); our proof is independent.",
    "ar": "ساعة",
@@ -307,13 +320,13 @@
    "why": "chemical clocks drive rhythms in living cells. This tells exactly which small networks can tick, and at which speeds. The answer “no clock” for the networks outside the window was found first, in October 2026, in a public AI-generated proof.",
    "alt": "Four nested closed loops in the plane of the two amounts, one for each ratio of speeds, and a path that spirals out onto one of them.",
    "btn": "Start the reaction",
-   "doi": "10.5281/zenodo.25543933",
+   "doi": "10.5281/zenodo.25506517",
    "title": "Global classification of limit cycles in planar three-reaction quadratic mass-action systems"
   },
   {
    "repo": "paper-six-limit-cycles-cubic",
    "slug": "six-limit-cycles-cubic",
-   "theme": "chemistry",
+   "theme": "cycles",
    "short": "Six limit cycles",
    "blurb": "In explicit coefficient boxes around a rational planar cubic field, every field has at most six limit cycles in the whole plane, counted with multiplicity, and any small multiset of up to six section coordinates is realized with no other cycle. The unperturbed radial family has a unique fold between 1.96443 and 1.96446 × 10<sup>−19</sup>. The 39 computer checks are listed and replayable.",
    "ar": "دورة",
@@ -323,13 +336,13 @@
    "alt": "Sketch: six nested closed loops around a central point, attracting loops in gold and repelling loops dashed in vermilion.",
    "btn": "Choose positions",
    "sketch": true,
-   "doi": "10.5281/zenodo.25543170",
+   "doi": "10.5281/zenodo.25508545",
    "title": "Six limit cycles and no more in a box of planar cubic vector fields"
   },
   {
    "repo": "paper-learning-cycles",
    "slug": "learning-cycles",
-   "theme": "chaos",
+   "theme": "learning",
    "short": "Learning cycles",
    "blurb": "A 3 × 3 game with integer payoffs has a stable seven-cycle of best-response and replicator dynamics in which the column player deviates twice in a row, against a conjecture of Biggar and Papadimitriou; exact cone certificates also settle the zero-sum/coordination triangle and give a horseshoe for the Sato–Akiyama–Farmer learning dynamics.",
    "ar": "دور",
@@ -338,7 +351,7 @@
    "why": "what learning settles into is richer than expected, already in the smallest games where it can happen.",
    "alt": "A three-by-three board of move pairs; a seven-step loop joins seven squares, with two consecutive steps by the same player drawn in gold.",
    "btn": "Play the loop",
-   "doi": "10.5281/zenodo.25459454"
+   "doi": "10.5281/zenodo.25458189"
   },
   {
    "repo": "paper-relativistic-chaos",
@@ -353,7 +366,7 @@
    "why": "chaos in gravity was mostly seen in simulations; here it becomes a theorem with explicit numbers, checked by rigorous computation in about a minute.",
    "alt": "Side view of a black hole as a dark disc on a night-blue ground, faint vertical lines of a magnetic field, and the tangled path of a charged particle swinging around it.",
    "btn": "Release the particle",
-   "doi": "10.5281/zenodo.25543632"
+   "doi": "10.5281/zenodo.25458201"
   },
   {
    "repo": "paper-lorenz-dimension-entropy",
@@ -368,7 +381,7 @@
    "why": "these are guaranteed floors, not estimates from simulations. Earlier rigorous entropy bounds counted laps, not time.",
    "alt": "The Lorenz butterfly on a night-blue ground: a path that winds around two eyes, switching sides irregularly.",
    "btn": "Run the flow",
-   "doi": "10.5281/zenodo.25544285",
+   "doi": "10.5281/zenodo.25506573",
    "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow"
   },
   {
@@ -383,13 +396,13 @@
    "why": "it turns a numerical observation, decades old, into a theorem with an explicit constant.",
    "alt": "A cross-shaped valley bounded by four gold curves, and the long path of a ball that bounces in the centre and dives into the arms.",
    "btn": "Roll the ball",
-   "doi": "10.5281/zenodo.25544263",
+   "doi": "10.5281/zenodo.25508212",
    "title": "A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics"
   },
   {
    "repo": "paper-multiplicative-weights-chaos",
    "slug": "multiplicative-weights-chaos",
-   "theme": "chaos",
+   "theme": "learning",
    "short": "Chaotic learning",
    "blurb": "For multiplicative weights in every strict 2 × 2 anti-coordination game, the profiles that reach neither pure equilibrium form an increasing curve. For an explicit box of costs and unequal rates, the curve contains a set conjugate to a shift of entropy log ρ, ρ<sup>4</sup> = ρ<sup>3</sup> + 1, of dimension below 1/2; one threshold observation keeps all its entropy.",
    "ar": "تعلم",
@@ -398,13 +411,13 @@
    "why": "this learning rule runs inside many algorithms, from online advertising to machine learning. Even two players with two choices can learn chaotically.",
    "alt": "A square of starting habits split into two coloured regions by one thin rising line.",
    "btn": "Zoom in",
-   "doi": "10.5281/zenodo.25544312",
+   "doi": "10.5281/zenodo.25507442",
    "title": "Chaos on a basin boundary in exponential multiplicative weights"
   },
   {
    "repo": "paper-gradient-descent-chaos",
    "slug": "gradient-descent-chaos",
-   "theme": "chaos",
+   "theme": "learning",
    "short": "Gradient descent chaos",
    "blurb": "Full-batch gradient descent on a quadratic-activation network trained on two nonorthogonal examples: for α ∈ [1, 6/5] and cosine c ∈ [0.30, 0.37], a rank-one invariant set with entropy above 0.2509 per update, read through the loss threshold 0.445; an explicit forward-invariant region from which almost every start neither diverges nor converges; and, for every α ∈ [0.95, 0.96] and c ∈ [0.30, 0.37], a rank-two horseshoe whose orbits are uniformly hyperbolic in the Gram coordinates (cone conditions, 3871 witnesses). Certificates checked by four Rust programs. No positive Lyapunov exponent is proved for typical orbits.",
    "ar": "تدرج",
@@ -414,7 +427,7 @@
    "alt": "A gold box of starting points in the plane of the two squared outputs, the scattered points of a training run that never settles, and below, bars showing the loss at each step.",
    "btn": "Train again",
    "title": "Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs",
-   "doi": "10.5281/zenodo.25541735"
+   "doi": "10.5281/zenodo.25507618"
   },
   {
    "repo": "paper-henon-branched-tree",
@@ -429,13 +442,13 @@
    "why": "it shows what a one-dimensional picture of this map can look like, and what it cannot see. Whether Hénon’s picture is really chaotic remains open.",
    "alt": "A four-sided region holds the thin folded curve of the Hénon attractor. Stable curves cut it into pieces; three of them, A on the left, C on the right and K at the top, are tinted. Below, a fork with three branches ends at A, C and K.",
    "btn": "Trace further back",
-   "doi": "10.5281/zenodo.25602506"
+   "doi": "10.5281/zenodo.25602505"
   },
   {
    "repo": "paper-sextupole-beam-losses",
    "slug": "sextupole-beam-losses",
    "title": "A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map",
-   "theme": "chaos",
+   "theme": "engineering",
    "short": "Beam losses",
    "blurb": "For the four-dimensional Hénon map of accelerator physics with Gaussian noise at every turn, loss probabilities over 10⁸ to 10⁹ turns are bounded rigorously. In one case, with a horizontal collimator, the sextupole increases the losses by at least 31 % after 3.4·10⁸ turns and by at least 26 % after 4·10⁸. The proofs are computer-assisted. Preprint, not peer reviewed.",
    "ar": "حزمة",
@@ -444,12 +457,12 @@
    "why": "rare losses are usually estimated with simulations and approximate formulas. Here the error is bounded. It is a model with one magnet, not the LHC.",
    "alt": "A closed path of dots between two dark blocks, the collimators. A lens enlarges the left contact: the red path, with the sextupole, enters the block and the grey circle does not. Below, 79 dark dots and 99 red dots show the proved losses per million.",
    "btn": "Switch the sextupole off",
-   "doi": "10.5281/zenodo.25627475"
+   "doi": "10.5281/zenodo.25627474"
   },
   {
    "repo": "paper-local-covers-time-averages",
    "slug": "local-covers-time-averages",
-   "theme": "proofs",
+   "theme": "averages",
    "short": "Local covers",
    "blurb": "The optimal logarithmic cost per unit of radius reduction for covering images of small balls, on a bounded closed convex subset of a Hilbert space, is given by maximal exterior volume growth. A common graph with O(h<sup>−s</sup>) vertices then bounds time averages from below and yields periodic witnesses; for a periodic Allen–Cahn equation the optimal local exponent is five at zero forcing.",
    "ar": "غطاء",
@@ -459,13 +472,13 @@
    "alt": "Sketch: a small disc, its image stretched into a curved ribbon, and the ribbon covered by small gold circles.",
    "btn": "Stretch again",
    "sketch": true,
-   "doi": "10.5281/zenodo.25507065",
+   "doi": "10.5281/zenodo.25507064",
    "title": "The optimal exponent of uniform local covers and finite certificates for time averages"
   },
   {
    "repo": "paper-invariant-averages-minimax",
    "slug": "invariant-averages-minimax",
-   "theme": "proofs",
+   "theme": "averages",
    "short": "Averages from samples",
    "blurb": "For a known system observed through noisy point values of an unknown Lipschitz observable, the worst loss of a certified lower bound on the minimum invariant average is an explicit transport quantity. On a cyclic section with arbitrary transverse dynamics, the adaptive minimax loss is exactly the covering radius plus twice the noise plus a phase penalty plus a transverse penalty, which vanishes beyond the least slope of a Lipschitz Lyapunov function.",
    "ar": "متوسط",
@@ -475,13 +488,13 @@
    "alt": "Sketch: a closed loop with a few measured points as stars, a circle around each, and in vermilion the point of the loop farthest from every measurement.",
    "btn": "Add a point",
    "sketch": true,
-   "doi": "10.5281/zenodo.25544240",
+   "doi": "10.5281/zenodo.25507133",
    "title": "Certified bounds on invariant averages from noisy samples: an exact minimax law"
   },
   {
    "repo": "paper-rational-periodic-sums",
    "slug": "rational-periodic-sums",
-   "theme": "proofs",
+   "theme": "averages",
    "short": "Rational periodic sums",
    "blurb": "For T(x) = μx(1−x) with rational μ > 4 and a rational polynomial on a finite product of the repeller, an explicit polynomial test gives a dichotomy: either every period sum is the period times the value at zero, or the proportion of rational sums among points of period N decays exponentially, and the scaled sums equidistribute modulo one.",
    "ar": "غبار",
@@ -490,13 +503,13 @@
    "why": "sums along cycles are how mathematicians and physicists describe chaotic systems. Apart from one exception that the test detects, these sums almost never land on a fraction.",
    "alt": "The parabola of the rule over the unit square, a periodic cycle drawn as a staircase between the parabola and the diagonal, and below, the dust of points that never escape.",
    "btn": "Another cycle",
-   "doi": "10.5281/zenodo.25544184",
+   "doi": "10.5281/zenodo.25507169",
    "title": "Rational periodic sums on products of quadratic repellers"
   },
   {
    "repo": "paper-positive-multipliers",
    "slug": "positive-multipliers",
-   "theme": "proofs",
+   "theme": "averages",
    "short": "Positive multipliers",
    "blurb": "For polynomials with a compact smooth real zero set, zero differential and positive transverse Hessian there, the strictly positive multipliers that work for the whole contact class are characterized algebraically. In a fixed ball of ℝ<sup>3</sup>, rational examples whose zeros are three disjoint closed curves have least multiplier degree exactly 2k for every k ≥ 1.",
    "ar": "مربعات",
@@ -506,13 +519,13 @@
    "alt": "Sketch: a ball seen in perspective, with three separate closed loops inside it.",
    "btn": "Turn the ball",
    "sketch": true,
-   "doi": "10.5281/zenodo.25544226",
+   "doi": "10.5281/zenodo.25508429",
    "title": "Positive multipliers for sums of squares at smooth nonisolated zeros"
   },
   {
    "repo": "paper-quadratic-double-centers",
    "slug": "quadratic-double-centers",
-   "theme": "chemistry",
+   "theme": "cycles",
    "short": "Double centers",
    "blurb": "The quadratic fields with two centers that are both reversible and of Lotka–Volterra type form a family X<sub>P</sub>, 0 &lt; P &lt; 2. For each, the largest number of limit cycles of a small quadratic perturbation in the whole plane, with multiplicity: 3 for P &lt; 3/2 and 4 for P ≥ 3/2, counting at once the cycles near the centers, in the two period annuli and near the hemicycles at infinity. Which two cycles in one nest can be prescribed with an escaping cycle in the other is decided by an explicit power law, for every P. One inequality is checked by interval arithmetic.",
    "ar": "مركز",
@@ -521,12 +534,12 @@
    "why": "earlier results counted the loops near each hollow, or far away, separately. Here everything is counted at once. The result concerns small changes of these systems only, and one inequality is checked by a computer with guaranteed error bounds.",
    "alt": "Closed loops around two centres, one above and one below a horizontal line, inside a disc that shows the whole plane. Four loops in vermilion and blue survive a small change: three around the lower centre and a large one above that hugs the line and the edge.",
    "btn": "Perturb",
-   "doi": "10.5281/zenodo.25544305"
+   "doi": "10.5281/zenodo.25534570"
   },
   {
    "repo": "paper-three-state-max-plus",
    "slug": "three-state-max-plus",
-   "theme": "computation",
+   "theme": "logic",
    "short": "Three states",
    "blurb": "It is undecidable whether a max-plus automaton with three states gives a nonnegative value to every nonempty word, over a fixed alphabet and with all states initial and final; the best earlier bound was 553 states. The sign of the tropical joint spectral radius of finite sets of 3×3 matrices is undecidable, and so is whether the lower spectral radius of a finite set of nonnegative dyadic 3×3 matrices is less than one. These three theorems are checked in Lean.",
    "ar": "آلة",
@@ -535,12 +548,12 @@
    "why": "machines like this describe schedules, costs and the running time of programs. The result shows that a fully automatic check is impossible, even for very small ones.",
    "alt": "Three rows of circles, one row per state, with the best scores written inside. A thick line follows the best run from left to right and ends at a star with the final score, minus one.",
    "btn": "Change one letter",
-   "doi": "10.5281/zenodo.25545419"
+   "doi": "10.5281/zenodo.25535620"
   },
   {
    "repo": "paper-three-colour-paris-harrington",
    "slug": "three-colour-paris-harrington",
-   "theme": "proofs",
+   "theme": "logic",
    "short": "Three colours",
    "blurb": "For any fixed number of colours at least three, the codes of all IΣ<sub>n−2</sub>-proofs of the Paris–Harrington instances of arity n and minimum size n+1 eventually exceed J(F<sub>ε₀</sub>(n−3)), for every function J provably total in Peano arithmetic. This answers a question of Freund. With two colours, proofs in the same fragment can be constructed primitive recursively. The bounds on witnesses, and the bound on codes for one standard proof calculus, are checked in Lean.",
    "ar": "لون",
@@ -549,7 +562,7 @@
    "why": "a short, true statement can have a proof that nobody could ever write in one system, although a slightly stronger system proves it easily. The paper finds the exact number of colours where this happens.",
    "alt": "Twelve numbered stars on a circle, with a line in one of three colours between every two. Thick lines of a single colour join a few stars.",
    "btn": "Colour again",
-   "doi": "10.5281/zenodo.25545502"
+   "doi": "10.5281/zenodo.25545501"
   }
  ],
  "notes": []
