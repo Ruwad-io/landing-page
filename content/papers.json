@@ -51,7 +51,7 @@
    "plain_title": "The best road network is hard for simple neural networks",
    "btn": "Draw the tree",
    "dark": true,
-   "doi": "10.5281/zenodo.25435817"
+   "doi": "10.5281/zenodo.25435816"
   },
   {
    "repo": "paper-matroids-branch-width",
@@ -65,7 +65,7 @@
    "why": "it marks where the picture for road networks carries over to the whole family, and where it does not.",
    "alt": "The Fano plane: seven numbered points on six straight lines and a circle; three points not on one line are joined in gold.",
    "btn": "New weights",
-   "doi": "10.5281/zenodo.25545142"
+   "doi": "10.5281/zenodo.25435978"
   },
   {
    "repo": "paper-tropical-approximation",
@@ -80,7 +80,7 @@
    "why": "it shows exactly how much of the answer these networks can give for a small price, and where the price explodes.",
    "alt": "Eight towns on a circle; a wide gold tree is the best network, a thin coloured tree is the quick one, which is at least half as good.",
    "btn": "New weights",
-   "doi": "10.5281/zenodo.25585696"
+   "doi": "10.5281/zenodo.25446040"
   },
   {
    "repo": "paper-xor-union-circuits",
@@ -94,7 +94,7 @@
    "alt": "Eight rooks on a patterned board, one in each row and column.",
    "plain_title": "Building every rook placement takes an exponential machine",
    "btn": "Another placement",
-   "doi": "10.5281/zenodo.25544392"
+   "doi": "10.5281/zenodo.25446062"
   },
   {
    "repo": "paper-minkowski-summands",
@@ -123,7 +123,7 @@
    "alt": "Nine unknowns on a circle, each rule drawn as a triangle joining three of them.",
    "plain_title": "Telling one solution from none takes a huge monotone machine",
    "btn": "Delete a rule",
-   "doi": "10.5281/zenodo.25545127"
+   "doi": "10.5281/zenodo.25446129"
   },
   {
    "repo": "paper-bounded-coefficients",
@@ -152,7 +152,7 @@
    "why": "it shows what any small network for this classic problem has to pay, and where current proof methods stop. The main threshold is checked in the proof assistant Lean.",
    "alt": "A five-by-five table of values, the best assignment marked in gold, one cell in each row and each column.",
    "btn": "New values",
-   "doi": "10.5281/zenodo.25543329",
+   "doi": "10.5281/zenodo.25506430",
    "title": "The price of subtraction for the assignment problem"
   },
   {
@@ -167,7 +167,7 @@
    "why": "tests cannot cover every text. The paper shows where a full check is possible and where it is not. The models are very small: one layer, and no use of the order of the letters.",
    "alt": "A square grid. Across, the number of letters a; up, the number of letters b. Two pale regions, proved correct, are separated by a thin band around the diagonal with red squares. A star marks the first red square.",
    "btn": "More letters c",
-   "doi": "10.5281/zenodo.25586196"
+   "doi": "10.5281/zenodo.25586195"
   },
   {
    "repo": "paper-analog-sat-trap",
@@ -181,7 +181,7 @@
    "alt": "Sketch of a flow in a square in which a region of paths spirals into the centre.",
    "plain_title": "A solver that flows instead of searching can get trapped",
    "sketch": true,
-   "doi": "10.5281/zenodo.25544735"
+   "doi": "10.5281/zenodo.25458765"
   },
   {
    "repo": "paper-complete-instances",
@@ -195,7 +195,7 @@
    "alt": "The nine points and twelve lines of the smallest affine plane over three elements; four points with no three in a line are marked.",
    "plain_title": "Puzzles with a rule on every line",
    "btn": "Show a cap set",
-   "doi": "10.5281/zenodo.25545037"
+   "doi": "10.5281/zenodo.25458092"
   },
   {
    "repo": "paper-or-in-3cnf",
@@ -209,7 +209,7 @@
    "alt": "One hundred detectors on a ring; fifteen helper switches inside, each detector tied to a pair of helpers.",
    "plain_title": "Fewer helpers for a long “or”",
    "btn": "Relay race",
-   "doi": "10.5281/zenodo.25459499"
+   "doi": "10.5281/zenodo.25435858"
   },
   {
    "repo": "paper-parity-sets",
@@ -223,7 +223,7 @@
    "alt": "Ten guests drawn as a ten-pointed figure; friendships are lines; a group that grants every wish is shown in vermilion.",
    "plain_title": "Even or odd: how many groups grant every wish?",
    "btn": "New wishes",
-   "doi": "10.5281/zenodo.25544801"
+   "doi": "10.5281/zenodo.25435430"
   },
   {
    "repo": "paper-ising-minus-two",
@@ -237,7 +237,7 @@
    "alt": "Rosette of the 240 roots of the E8 lattice, projected on a plane with thirtyfold symmetry.",
    "plain_title": "One number tells when splitting a network into two teams is easy",
    "scale": true,
-   "doi": "10.5281/zenodo.25544940"
+   "doi": "10.5281/zenodo.25435833"
   },
   {
    "repo": "paper-inverter-network-basins",
@@ -251,7 +251,7 @@
    "why": "grids with few large rotating machines need guarantees, not only simulations. The model is simplified, and it has not been compared with measurements.",
    "alt": "A network of 39 dots and ten stars, each with a needle. Pale needles point in many directions, dark needles all point up. Below, a curve falls from 96 degrees to almost zero.",
    "btn": "New start",
-   "doi": "10.5281/zenodo.25577969"
+   "doi": "10.5281/zenodo.25577968"
   },
   {
    "repo": "paper-kinetic-representations",
@@ -265,7 +265,7 @@
    "alt": "Sketch of a motion that circles inside a triangle without ever crossing its walls; dashed lines show the distances to the walls.",
    "plain_title": "When a motion can be rewritten as chemistry",
    "sketch": true,
-   "doi": "10.5281/zenodo.25543463"
+   "doi": "10.5281/zenodo.25446108"
   },
   {
    "repo": "paper-effective-bautin",
@@ -279,7 +279,7 @@
    "alt": "Sketch of a spiralling flow with three closed loops drawn in gold around a central point.",
    "plain_title": "At most three loops, and now we know how close",
    "sketch": true,
-   "doi": "10.5281/zenodo.25521065"
+   "doi": "10.5281/zenodo.25458755"
   },
   {
    "repo": "paper-automatic-isolating-blocks",
@@ -293,7 +293,7 @@
    "why": "proving that a motion repeats becomes a task a computer can carry out on its own, and check exactly.",
    "alt": "Side view of the Lorenz system: a gold band around a closed loop, three short vermilion cuts across it, a star at the resting point the loop winds around, and thin paths started near the loop that drift away.",
    "btn": "Trace the loop",
-   "doi": "10.5281/zenodo.25543496"
+   "doi": "10.5281/zenodo.25458171"
   },
   {
    "repo": "paper-three-reaction-cycles",
@@ -307,7 +307,7 @@
    "why": "chemical clocks drive rhythms in living cells. This tells exactly which small networks can tick, and at which speeds. The answer “no clock” for the networks outside the window was found first, in October 2026, in a public AI-generated proof.",
    "alt": "Four nested closed loops in the plane of the two amounts, one for each ratio of speeds, and a path that spirals out onto one of them.",
    "btn": "Start the reaction",
-   "doi": "10.5281/zenodo.25543933",
+   "doi": "10.5281/zenodo.25506517",
    "title": "Global classification of limit cycles in planar three-reaction quadratic mass-action systems"
   },
   {
@@ -323,7 +323,7 @@
    "alt": "Sketch: six nested closed loops around a central point, attracting loops in gold and repelling loops dashed in vermilion.",
    "btn": "Choose positions",
    "sketch": true,
-   "doi": "10.5281/zenodo.25543170",
+   "doi": "10.5281/zenodo.25508545",
    "title": "Six limit cycles and no more in a box of planar cubic vector fields"
   },
   {
@@ -338,7 +338,7 @@
    "why": "what learning settles into is richer than expected, already in the smallest games where it can happen.",
    "alt": "A three-by-three board of move pairs; a seven-step loop joins seven squares, with two consecutive steps by the same player drawn in gold.",
    "btn": "Play the loop",
-   "doi": "10.5281/zenodo.25459454"
+   "doi": "10.5281/zenodo.25458189"
   },
   {
    "repo": "paper-relativistic-chaos",
@@ -353,7 +353,7 @@
    "why": "chaos in gravity was mostly seen in simulations; here it becomes a theorem with explicit numbers, checked by rigorous computation in about a minute.",
    "alt": "Side view of a black hole as a dark disc on a night-blue ground, faint vertical lines of a magnetic field, and the tangled path of a charged particle swinging around it.",
    "btn": "Release the particle",
-   "doi": "10.5281/zenodo.25543632"
+   "doi": "10.5281/zenodo.25458201"
   },
   {
    "repo": "paper-lorenz-dimension-entropy",
@@ -368,7 +368,7 @@
    "why": "these are guaranteed floors, not estimates from simulations. Earlier rigorous entropy bounds counted laps, not time.",
    "alt": "The Lorenz butterfly on a night-blue ground: a path that winds around two eyes, switching sides irregularly.",
    "btn": "Run the flow",
-   "doi": "10.5281/zenodo.25544285",
+   "doi": "10.5281/zenodo.25506573",
    "title": "Dimension and entropy in flow time for horseshoes of the Lorenz flow"
   },
   {
@@ -383,7 +383,7 @@
    "why": "it turns a numerical observation, decades old, into a theorem with an explicit constant.",
    "alt": "A cross-shaped valley bounded by four gold curves, and the long path of a ball that bounces in the centre and dives into the arms.",
    "btn": "Roll the ball",
-   "doi": "10.5281/zenodo.25544263",
+   "doi": "10.5281/zenodo.25508212",
    "title": "A lower bound for topological entropy in classical homogeneous SU(2) Yang–Mills mechanics"
   },
   {
@@ -398,7 +398,7 @@
    "why": "this learning rule runs inside many algorithms, from online advertising to machine learning. Even two players with two choices can learn chaotically.",
    "alt": "A square of starting habits split into two coloured regions by one thin rising line.",
    "btn": "Zoom in",
-   "doi": "10.5281/zenodo.25544312",
+   "doi": "10.5281/zenodo.25507442",
    "title": "Chaos on a basin boundary in exponential multiplicative weights"
   },
   {
@@ -414,7 +414,7 @@
    "alt": "A gold box of starting points in the plane of the two squared outputs, the scattered points of a training run that never settles, and below, bars showing the loss at each step.",
    "btn": "Train again",
    "title": "Gradient descent that neither converges nor diverges: a trapping region and hyperbolic chaos, with computer-assisted proofs",
-   "doi": "10.5281/zenodo.25541735"
+   "doi": "10.5281/zenodo.25507618"
   },
   {
    "repo": "paper-henon-branched-tree",
@@ -429,7 +429,7 @@
    "why": "it shows what a one-dimensional picture of this map can look like, and what it cannot see. Whether Hénon’s picture is really chaotic remains open.",
    "alt": "A four-sided region holds the thin folded curve of the Hénon attractor. Stable curves cut it into pieces; three of them, A on the left, C on the right and K at the top, are tinted. Below, a fork with three branches ends at A, C and K.",
    "btn": "Trace further back",
-   "doi": "10.5281/zenodo.25602506"
+   "doi": "10.5281/zenodo.25602505"
   },
   {
    "repo": "paper-sextupole-beam-losses",
@@ -444,7 +444,7 @@
    "why": "rare losses are usually estimated with simulations and approximate formulas. Here the error is bounded. It is a model with one magnet, not the LHC.",
    "alt": "A closed path of dots between two dark blocks, the collimators. A lens enlarges the left contact: the red path, with the sextupole, enters the block and the grey circle does not. Below, 79 dark dots and 99 red dots show the proved losses per million.",
    "btn": "Switch the sextupole off",
-   "doi": "10.5281/zenodo.25627475"
+   "doi": "10.5281/zenodo.25627474"
   },
   {
    "repo": "paper-local-covers-time-averages",
@@ -459,7 +459,7 @@
    "alt": "Sketch: a small disc, its image stretched into a curved ribbon, and the ribbon covered by small gold circles.",
    "btn": "Stretch again",
    "sketch": true,
-   "doi": "10.5281/zenodo.25507065",
+   "doi": "10.5281/zenodo.25507064",
    "title": "The optimal exponent of uniform local covers and finite certificates for time averages"
   },
   {
@@ -475,7 +475,7 @@
    "alt": "Sketch: a closed loop with a few measured points as stars, a circle around each, and in vermilion the point of the loop farthest from every measurement.",
    "btn": "Add a point",
    "sketch": true,
-   "doi": "10.5281/zenodo.25544240",
+   "doi": "10.5281/zenodo.25507133",
    "title": "Certified bounds on invariant averages from noisy samples: an exact minimax law"
   },
   {
@@ -490,7 +490,7 @@
    "why": "sums along cycles are how mathematicians and physicists describe chaotic systems. Apart from one exception that the test detects, these sums almost never land on a fraction.",
    "alt": "The parabola of the rule over the unit square, a periodic cycle drawn as a staircase between the parabola and the diagonal, and below, the dust of points that never escape.",
    "btn": "Another cycle",
-   "doi": "10.5281/zenodo.25544184",
+   "doi": "10.5281/zenodo.25507169",
    "title": "Rational periodic sums on products of quadratic repellers"
   },
   {
@@ -506,7 +506,7 @@
    "alt": "Sketch: a ball seen in perspective, with three separate closed loops inside it.",
    "btn": "Turn the ball",
    "sketch": true,
-   "doi": "10.5281/zenodo.25544226",
+   "doi": "10.5281/zenodo.25508429",
    "title": "Positive multipliers for sums of squares at smooth nonisolated zeros"
   },
   {
@@ -521,7 +521,7 @@
    "why": "earlier results counted the loops near each hollow, or far away, separately. Here everything is counted at once. The result concerns small changes of these systems only, and one inequality is checked by a computer with guaranteed error bounds.",
    "alt": "Closed loops around two centres, one above and one below a horizontal line, inside a disc that shows the whole plane. Four loops in vermilion and blue survive a small change: three around the lower centre and a large one above that hugs the line and the edge.",
    "btn": "Perturb",
-   "doi": "10.5281/zenodo.25544305"
+   "doi": "10.5281/zenodo.25534570"
   },
   {
    "repo": "paper-three-state-max-plus",
@@ -535,7 +535,7 @@
    "why": "machines like this describe schedules, costs and the running time of programs. The result shows that a fully automatic check is impossible, even for very small ones.",
    "alt": "Three rows of circles, one row per state, with the best scores written inside. A thick line follows the best run from left to right and ends at a star with the final score, minus one.",
    "btn": "Change one letter",
-   "doi": "10.5281/zenodo.25545419"
+   "doi": "10.5281/zenodo.25535620"
   },
   {
    "repo": "paper-three-colour-paris-harrington",
@@ -549,7 +549,7 @@
    "why": "a short, true statement can have a proof that nobody could ever write in one system, although a slightly stronger system proves it easily. The paper finds the exact number of colours where this happens.",
    "alt": "Twelve numbered stars on a circle, with a line in one of three colours between every two. Thick lines of a single colour join a few stars.",
    "btn": "Colour again",
-   "doi": "10.5281/zenodo.25545502"
+   "doi": "10.5281/zenodo.25545501"
   }
  ],
  "notes": []
