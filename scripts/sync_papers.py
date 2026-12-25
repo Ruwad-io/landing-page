@@ -1,8 +1,8 @@
-"""Sync the Research page with the paper repositories.
+"""Sync the Research page with the papers.
 
 Usage: python3 scripts/sync_papers.py --src DIR
-DIR holds one checkout per paper, named as the repository (paper-xxx) or
-without the "paper-" prefix. For each paper listed in content/papers.json it
+DIR is a clone of Ruwad-io/papers, with one folder per paper (a folder may also
+carry the "paper-" prefix of the former repositories). For each paper listed in content/papers.json it
 looks in paper/ and then at the repository root. It reads the title from main.tex (or from a "title" key in content/papers.json, for papers whose title block is unusual), the page count from main.pdf and the date of
 the last commit, copies main.pdf to public/papers/<slug>.pdf, renders its first
 page to public/papers/<slug>.png, and writes content/papers.lock.json.
@@ -104,7 +104,7 @@ def main():
         pages = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
         day = subprocess.run(["git", "-C", str(d), "log", "-1", "--format=%cs", "--", "main.tex", "main.pdf"],
                              capture_output=True, text=True).stdout.strip()
-        commit = subprocess.run(["git", "-C", str(d), "log", "-1", "--format=%h"], capture_output=True, text=True).stdout.strip()
+        commit = subprocess.run(["git", "-C", str(d), "log", "-1", "--format=%h", "--", "."], capture_output=True, text=True).stdout.strip()
         y, m, dd = map(int, day.split("-")) if day else (date.today().year, date.today().month, date.today().day)
         shutil.copyfile(pdf, out_dir / f"{p['slug']}.pdf")
         subprocess.run(["pdftoppm", "-png", "-f", "1", "-l", "1", "-singlefile", "-scale-to-x", "640", "-scale-to-y", "-1",
