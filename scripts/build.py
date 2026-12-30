@@ -244,7 +244,7 @@ def research():
     arts = f"""<div class="lbar ui" id="lbar" hidden><div class="w"><input id="q" type="search" placeholder="Search" aria-label="Search the papers"><div class="chips" id="chips" role="group" aria-label="Filter the papers">{chips}</div><span class="vh" id="count" role="status">{total} papers</span></div></div>
 <div class="w plist" id="plist"><div>{"".join(secs[:left])}</div><div>{"".join(secs[left:])}</div><p id="none" hidden>No paper matches. <button type="button" class="ui" id="reset">Clear the filters</button></p></div>"""
     body = inner_hero(p, "What can be computed, and how much work it takes.", "بحث", "Research",
-                      "Published papers by Sameh Mohamed, each with a DOI and its code, shared before peer review. Some were written with the help of AI systems, and their first page says so.", "short")
+                      "Published papers by Sameh Mohamed, each with a DOI and its code. Some were written with the help of AI systems, and their first page says so.", "short")
     body += f"""{BAND}{arts}<section class="w line" style="padding-bottom:96px"><div class="row c57" style="padding:96px 0 24px">
 <h2 class="h2" style="font-size:44px">What we work on</h2>
 <div class="prose"><p>Most of our questions are simple to state: how much work does a problem really need? We look for lower bounds, proofs that no circuit or algorithm of a certain kind can do better, and for hard cases where solvers get stuck. Sometimes the same tools reach a question from graphs, spin systems or dynamical systems, and we follow it.</p>
