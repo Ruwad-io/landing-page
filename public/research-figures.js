@@ -591,4 +591,26 @@ run(()=>{const id='sextupole-beam-losses',s=$('ill-'+id);frame(s,C.gold);
  $(id+'-btn').onclick=draw;draw();
 });
 
+// Newhouse interval: the attractor with the strip that contains the folds, and below a sketch of the two sets of curves (a comb without wide gaps, four noses)
+run(()=>{const id='henon-newhouse-interval',s=$('ill-'+id);frame(s,C.gold);
+ const A=1.4,B=.3,Q=[[-1.33,.42],[1.32,.133],[1.245,-.14],[-1.06,-.5]],f=([x,y])=>[1-A*x*x+y,B*x],X=x=>.7*x,Y=y=>-.27-1.05*y;
+ el(s,'rect',{x:X(-.12),y:Y(.31),width:.7*.24,height:Y(-.36)-Y(.31),fill:'#F0DDB0'});
+ let z=[.1,.1],d='';for(let i=0;i<5200;i++){z=f(z);if(i>50)d+=`M${X(z[0]).toFixed(4)} ${Y(z[1]).toFixed(4)}h.001`;}
+ el(s,'path',{d,stroke:C.ink,'stroke-width':.0065,'stroke-linecap':'round',fill:'none'});
+ path(s,Q.concat([Q[0]]).map(([x,y])=>[X(x),Y(y)]),{stroke:C.ink,'stroke-width':.01});
+ const tx=X(1.27),ty=Y(-.0207);el(s,'circle',{cx:tx,cy:ty,r:.03,fill:'none',stroke:C.verm,'stroke-width':.01});
+ // lens below: comb = [-.86,.86] minus narrow gaps; noses = two pairs, a thin set
+ const u0=-.86,u1=.86,top=.36,bot=.92,mid=.64,gaps=[-.71,-.58,-.47,-.33,-.21,-.12,.03,.16,.24,.37,.52,.63,.75].map((c,i)=>[c-.012-.005*(i%3),c+.012+.005*(i%3)]);
+ el(s,'path',{d:`M${tx-.02} ${ty+.03}L${u0} ${top}M${tx+.02} ${ty+.03}L${u1} ${top}`,stroke:C.verm,'stroke-width':.005,'stroke-dasharray':'.02 .015',fill:'none'});
+ el(s,'rect',{x:u0,y:top,width:u1-u0,height:bot-top,fill:C.paper,stroke:C.ink,'stroke-width':.01});
+ const inGap=x=>gaps.some(([a,b])=>x>a&&x<b);
+ for(let x=u0+.01;x<u1-.004;x+=.0105)if(!inGap(x))el(s,'line',{x1:x,y1:top+.012,x2:x,y2:bot-.012,stroke:C.lapis,'stroke-width':.0035,'stroke-opacity':.6});
+ const g=el(s,'g',{}),off=[0,.026,.19,.216];let t=-.02,dir=1;
+ function draw(){g.innerHTML='';const n=off.map(o=>t+o),ok=n.map(x=>!inGap(x));
+  n.forEach((x,i)=>{const p=[];for(let k=-24;k<=24;k++){const v=k/24*.235;p.push([(x-7*v*v).toFixed(4),(mid+v).toFixed(4)])}path(g,p,{stroke:C.verm,'stroke-width':.011,'stroke-linecap':'round'})});
+  n.forEach((x,i)=>{if(ok[i])star8(g,x,mid,.019,C.goldl,C.ink)});
+  cap(id,`Above: Hénon’s attractor; all folds used in the proof are in the gold strip. Below: the idea near the circled point. The blue curves form a set whose gaps are very narrow. The red curves turn back at their noses. When the parameter moves, the noses move, but they are never all in gaps: a star marks each contact.`);}
+ $(id+'-btn').onclick=()=>{let k=0;const go=()=>{t+=dir*.0045;if(t>.55)dir=-1;if(t<-.45)dir=1;draw();if(++k<60)requestAnimationFrame(go)};go()};draw();
+});
+
 }
