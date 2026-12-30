@@ -613,4 +613,27 @@ run(()=>{const id='henon-newhouse-interval',s=$('ill-'+id);frame(s,C.gold);
  $(id+'-btn').onclick=()=>{let k=0;const go=()=>{t+=dir*.0045;if(t>.55)dir=-1;if(t<-.45)dir=1;draw();if(++k<60)requestAnimationFrame(go)};go()};draw();
 });
 
+// Rössler: the attractor and its section, and below the key of the proof: an orbit that passes at distance t from the fold follows the orbit of the fold for a long time
+run(()=>{const id='rossler-newhouse-interval',s=$('ill-'+id);frame(s,C.gold);
+ const F=([x,y,z])=>[-y-z,x+.2*y,.2+z*(x-5.7)],ad=(p,q,h)=>p.map((v,i)=>v+h*q[i]),step=(p,h)=>{const a=F(p),b=F(ad(p,a,h/2)),c=F(ad(p,b,h/2)),d=F(ad(p,c,h));return p.map((v,i)=>v+h/6*(a[i]+2*b[i]+2*c[i]+d[i]))};
+ const X=x=>.062*x-.06,Y=y=>-.44-.05*y;
+ let p=[0,-8,.03],d='';for(let i=0;i<30000;i++){p=step(p,.02);if(i>3000&&i%5===0)d+=(d?'L':'M')+X(p[0]).toFixed(3)+' '+Y(p[1]).toFixed(3);}
+ el(s,'path',{d,stroke:C.ink,'stroke-width':.0032,'stroke-opacity':.75,fill:'none','stroke-linejoin':'round'});
+ el(s,'line',{x1:X(0),y1:Y(-3.1),x2:X(0),y2:Y(-10.575),stroke:C.verm,'stroke-width':.016});
+ // return map y -> next y on the section (fit to a numerical orbit)
+ const K=[-6.95548427,-1.330410245,3.058504902,-.007227597757,-.4675951074,.1001971657,.06602102903,-.02176510348,-.01735428921,.008726263767,.00326991125,-.002717221135,-.0006148177181,.0007775933919,.00009631929809,-.0002797735737,-.00001112806316],
+  G=y=>{const t=(2*y+13.65)/7.55;let b1=0,b2=0;for(let k=16;k>0;k--){const b=2*t*b1-b2+K[k];b2=b1;b1=b}return t*b1-b2+K[0]},FOLD=-6.7385146;
+ const x0=-.88,x1=.92,yt=.3,yb=.9,N=56,U=k=>x0+(x1-x0)*k/N,V=y=>yb-(y+10.75)/7.9*(yb-yt);
+ el(s,'rect',{x:x0-.03,y:V(FOLD+.1),width:x1-x0+.06,height:V(FOLD-.1)-V(FOLD+.1),fill:'#E9C878'});
+ el(s,'path',{d:`M${x0-.03} ${yt}V${yb}H${x1+.03}`,stroke:C.ink,'stroke-width':.008,fill:'none'});
+ const g=el(s,'g',{});let e=2;
+ function draw(){g.innerHTML='';let a=FOLD,b=FOLD+Math.pow(10,-e),A=[a],B=[b],k=0;for(let i=0;i<N;i++){a=G(a);b=G(b);A.push(a);B.push(b)}while(k<N&&Math.abs(A[k]-B[k])<.3)k++;
+  el(g,'rect',{x:U(0),y:yt,width:U(k)-U(0),height:yb-yt,fill:C.goldl,'fill-opacity':.13});
+  path(g,A.map((y,i)=>[U(i).toFixed(4),V(y).toFixed(4)]),{stroke:C.lapis,'stroke-width':.007,'stroke-opacity':.55});
+  path(g,B.map((y,i)=>[U(i).toFixed(4),V(y).toFixed(4)]),{stroke:C.verm,'stroke-width':.007});
+  B.forEach((y,i)=>el(g,'circle',{cx:U(i),cy:V(y),r:.0095,fill:i<k?C.goldl:C.verm,stroke:C.ink,'stroke-width':.002}));star8(g,U(k),V(B[k]),.02,C.goldl,C.ink);
+  cap(id,`Above: Rössler’s attractor, seen from above; it crosses the red segment once per turn. Below: the place of the crossing, turn after turn. The band is folded in the gold strip. Blue: the orbit of the fold. Red: an orbit that passes at distance 0.${'0'.repeat(e-1)}1 from the fold. They stay together for ${k} turns (star).`);}
+ $(id+'-btn').onclick=()=>{e=e%6+1;draw()};draw();
+});
+
 }

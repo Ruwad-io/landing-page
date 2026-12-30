@@ -461,6 +461,22 @@
    "sketch": true
   },
   {
+   "repo": "paper-rossler-newhouse-interval",
+   "slug": "rossler-newhouse-interval",
+   "title": "The classical parameter of the Rössler system lies inside a Newhouse interval",
+   "theme": "chaos",
+   "short": "Rössler flow",
+   "blurb": "For the Rössler system with a = b = 0.2, an open interval of parameters c around the classical value 5.7 consists of persistent tangencies: for every c in it an unstable leaf of a horseshoe of the return map is tangent to a stable leaf, homoclinic tangencies of the periodic orbit that turns once are dense, attracting periodic orbits exist for an open and dense set of parameters, and infinitely many of them coexist for a residual set. The proof is computer-assisted.",
+   "ar": "طي",
+   "plain_title": "Around Rössler’s 5.7, attracting cycles are never far away",
+   "plain": "In 1976 Otto Rössler wrote three short equations with a number c. For c = 5.7 the motion draws a band that is stretched and folded at each turn. Chaotic orbits are known to exist, but nobody has proved that a typical motion is chaotic: after a very long time it could settle into a cycle. We prove that 5.7 lies inside an interval of a special kind. As close as you want to every value c in this interval there are values for which some cycle attracts its neighbours, and values for which infinitely many cycles do so at the same time.",
+   "why": "a picture for one value says little about its neighbours, even for one of the simplest equations that look chaotic. The interval given by the proof is extremely small, and what happens at exactly 5.7 remains open.",
+   "alt": "Above, the Rössler attractor seen from above: many thin loops around an empty centre, with a short red segment that they all cross. Below, two zigzag curves over time, a blue one and a red one with dots; they coincide in a pale gold area at the left and then separate at a gold star. A thin gold strip marks the place of the fold.",
+   "btn": "Pass closer to the fold",
+   "doi": "10.5281/zenodo.25796103",
+   "sketch": true
+  },
+  {
    "repo": "paper-sextupole-beam-losses",
    "slug": "sextupole-beam-losses",
    "title": "A sextupole provably increases noise-driven beam losses in a four-dimensional Hénon map",
